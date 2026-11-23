@@ -57,12 +57,20 @@
 | `src/sprites/pack96.js` | 캐릭터 팩에서 뽑은 표정 51종 (96px, 204.5 KB) |
 | `COVER_pv.md` | 글 표지 지시문 (한국어 지시 + 영어 프롬프트 + 반영 절차) |
 | `IMG_pv.md` | 이미지 제작 명세서 (표지·아웃트로·썸네일) |
+| `assets/img/` | 표지·아웃트로·썸네일·공유 미리보기 그림 |
 | `cover_manifest.json` | 표지·장면 그림, 온톨로지, 번역 언어 현황 |
 | `docs/REVIEW_pv.md` | 점검 기록과 교수법 자가 채점 |
 
 ## 그림
 
-표지(`cover_pv`)와 아웃트로(`sc_pv_outro`) 그림은 **아직 넣지 않았습니다.** 그 자리에는 캐릭터 얼굴이 담긴 대체 상자가 나오며 페이지 기능에는 영향이 없습니다. 16비트 RPG 픽셀아트 프롬프트는 `COVER_pv.md`, `IMG_pv.md`에 있습니다.
+| 파일 | 크기 | 원래 격자 → 확대 |
+|---|---|---|
+| `assets/img/cover_pv.webp` | 1920×1080 | 480×270 → ×4 (NEAREST, 무손실 WebP) |
+| `assets/img/sc_pv_outro.webp` | 1200×800 | 300×200 → ×4 |
+| `assets/img/cover_pv_thumb.webp` | 810×540 | 표지 가운데 405×270 → ×2 |
+| `assets/img/cover_pv_og.webp` | 960×504 | 표지 480×252 → ×2 (공유 미리보기) |
+
+16비트 RPG 픽셀아트, Genspark 제작. 프롬프트는 `COVER_pv.md`, `IMG_pv.md`에 있습니다.
 
 ## 라이선스
 

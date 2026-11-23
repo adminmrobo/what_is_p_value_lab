@@ -84,3 +84,4 @@
 }
 .ctrl .group:not(:has(input)){flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px}
 .ctrl .group:not(:has(input)) .glabel{flex-basis:100%}
+.outro-fig.has-img .alt{display:none!important}

@@ -61,7 +61,12 @@
    "robot": "jupanbot-v2",
    "prompt_file": "COVER_pv.md",
    "source_of": null,
-   "status": "pending"
+   "status": "ok",
+   "grid": [
+    480,
+    270
+   ],
+   "scale": 4
   },
   {
    "id": "cover_pv_thumb",
@@ -69,11 +74,11 @@
    "path": "assets/img/cover_pv_thumb.webp",
    "embedded_in": null,
    "size": [
-    600,
-    400
+    810,
+    540
    ],
    "source_of": "cover_pv",
-   "status": "pending"
+   "status": "ok"
   },
   {
    "id": "cover_pv_og",
@@ -82,11 +87,11 @@
    "embedded_in": "index.html",
    "key": "meta[property=og:image]",
    "size": [
-    1200,
-    630
+    960,
+    504
    ],
    "source_of": "cover_pv",
-   "status": "pending"
+   "status": "ok"
   },
   {
    "id": "sc_pv_outro",
@@ -112,7 +117,12 @@
    "robot": "jupanbot-v2",
    "prompt_file": "IMG_pv.md",
    "source_of": null,
-   "status": "pending"
+   "status": "ok",
+   "grid": [
+    300,
+    200
+   ],
+   "scale": 4
   }
  ]
 }
