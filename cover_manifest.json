@@ -1,0 +1,118 @@
+{
+ "series_ko": "연구실 해설 대시보드 · 특별편",
+ "title_ko": "맞다는 건가, 틀리다는 건가?",
+ "site_title": "맞다는 건가, 틀리다는 건가? — 매번 헷갈리는 p-value, 한 번에 이해하기",
+ "site_url": "https://adminmrobo.github.io/what_is_p_value_lab/",
+ "domain": [
+  "stats",
+  "ai"
+ ],
+ "anchor_type": "B",
+ "duel_result": "C",
+ "ontology": {
+  "pages": [
+   {
+    "path": "index.html",
+    "kg": true,
+    "export": true,
+    "nodes": 71,
+    "edges": 73,
+    "references": 9
+   }
+  ],
+  "files": []
+ },
+ "i18n": {
+  "langs": [
+   "ko"
+  ],
+  "pages": {
+   "ko": 1
+  },
+  "readme_langs": [
+   "ko"
+  ]
+ },
+ "languages": [
+  "ko"
+ ],
+ "items": [
+  {
+   "id": "cover_pv",
+   "role": "cover",
+   "path": "assets/img/cover_pv.webp",
+   "embedded_in": "index.html",
+   "key": "figure[data-img=cover_pv]",
+   "size": [
+    1920,
+    1080
+   ],
+   "characters": [
+    "sia",
+    "moa",
+    "asst",
+    "x1",
+    "x2",
+    "x3",
+    "doc",
+    "fly",
+    "jupanbot"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_file": "COVER_pv.md",
+   "source_of": null,
+   "status": "pending"
+  },
+  {
+   "id": "cover_pv_thumb",
+   "role": "thumb",
+   "path": "assets/img/cover_pv_thumb.webp",
+   "embedded_in": null,
+   "size": [
+    600,
+    400
+   ],
+   "source_of": "cover_pv",
+   "status": "pending"
+  },
+  {
+   "id": "cover_pv_og",
+   "role": "og",
+   "path": "assets/img/cover_pv_og.webp",
+   "embedded_in": "index.html",
+   "key": "meta[property=og:image]",
+   "size": [
+    1200,
+    630
+   ],
+   "source_of": "cover_pv",
+   "status": "pending"
+  },
+  {
+   "id": "sc_pv_outro",
+   "role": "scene",
+   "path": "assets/img/sc_pv_outro.webp",
+   "embedded_in": "index.html",
+   "key": "figure[data-img=sc_pv_outro]",
+   "size": [
+    1200,
+    800
+   ],
+   "characters": [
+    "doc",
+    "asst",
+    "fly",
+    "jupanbot",
+    "sia",
+    "moa",
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_file": "IMG_pv.md",
+   "source_of": null,
+   "status": "pending"
+  }
+ ]
+}

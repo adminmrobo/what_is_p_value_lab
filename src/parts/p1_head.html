@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>맞다는 건가, 틀리다는 건가? — 매번 헷갈리는 p-value, 한 번에 이해하기</title>
+<meta name="description" content="p-value를 귀무가설의 참일 확률, 틀릴 가능성 5%, 효과 크기, 재현 확률로 잘못 읽는 여섯 가지 오해를 연구실 식구들이 직접 실험하며 바로잡는다. 모집단과 표본으로 현실을 검증하는 통계학과 훈련·테스트 세트로 성능을 재는 AI 모델의 차이까지.">
+<meta name="citation_title" content="맞다는 건가, 틀리다는 건가? — 매번 헷갈리는 p-value, 한 번에 이해하기">
+<meta name="citation_author" content="안상선">
+<meta name="citation_publication_date" content="2026/11/24">
+<meta name="dc.title" content="맞다는 건가, 틀리다는 건가? — 매번 헷갈리는 p-value, 한 번에 이해하기">
+<meta name="dc.creator" content="안상선">
+<meta name="dc.date" content="2026-11-24">
+<meta name="dc.language" content="ko">
+<meta property="og:title" content="맞다는 건가, 틀리다는 건가? — p-value 특별편">
+<meta property="og:description" content="여섯 가지 오해를 직접 실험하며 바로잡는 연구실 해설 대시보드">
+<meta property="og:image" content="assets/img/cover_pv_og.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*CSS_INJECT*/
+</style>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix --></head>
+<body>
+<div id="prog" aria-hidden="true"></div>
+
+<nav class="top" aria-label="페이지 목차">
+  <div class="in">
+    <span class="logo">연구실 해설 · 특별편 p-value</span>
+    <a href="#first">처음 오신 분께</a>
+    <a href="#cast">등장인물</a>
+    <a href="#act1">1막<span class="nl"> 인턴팀</span></a>
+    <a href="#act2">2막<span class="nl"> X팀</span></a>
+    <a href="#act3">3막<span class="nl"> 진정</span></a>
+    <a href="#lv1">①<span class="nl"> 귀무 세계</span></a>
+    <a href="#lv2">②<span class="nl"> 5% 경보</span></a>
+    <a href="#lv3">③<span class="nl"> 1,000개 연구</span></a>
+    <a href="#lv4">④<span class="nl"> 못 잡은 효과</span></a>
+    <a href="#lv5">⑤<span class="nl"> 효과 크기</span></a>
+    <a href="#lv6">⑥<span class="nl"> 재현·다중</span></a>
+    <a href="#lv7">⑦<span class="nl"> AI와 통계</span></a>
+    <a href="#practice">연습장</a>
+    <a href="#duel">대결</a>
+    <a href="#sum">정리</a>
+    <a href="#kg">지식 색인</a>
+    <a href="#export">꾸러미</a>
+  </div>
+</nav>
+
+<!-- lab-cover -->
+<div class="cover">
+  <figure data-img="cover_pv">
+    <!-- 표지 그림을 받으면 여기에: <img class="shot" data-src="assets/img/cover_pv.webp" width="1920" height="1080" alt="…"> (COVER_pv.md 참고) -->
+    <div class="alt" role="img" aria-label="연구실 식구 아홉 명이 p-value를 두고 다투고 말리는 픽셀아트 표지 자리. 표지 그림을 아직 넣지 않아 대체 표지가 보인다.">
+      <span class="hex" aria-hidden="true"></span>
+      <div class="ct">
+        <div class="cs">연구실 해설 · 특별편</div>
+        <div class="cm">맞다는 건가, 틀리다는 건가?</div>
+        <div class="cq">매번 헷갈리는 p-value, 한 번에 이해하기</div>
+        <div class="crew" aria-hidden="true">
+          <img data-who="sia" data-mood="think" alt="">
+          <img data-who="moa" data-mood="shock" alt="">
+          <img data-who="asst" data-mood="shock" alt="">
+          <img data-who="x1" data-mood="e03" alt="">
+          <img data-who="x2" data-mood="e03" alt="">
+          <img data-who="x3" data-mood="e03" alt="">
+          <img data-who="doc" data-mood="board" alt="">
+          <img data-who="fly" data-mood="point" alt="">
+          <img data-who="robo" data-mood="calc" alt="">
+        </div>
+      </div>
+    </div>
+    <figcaption>글 표지 — 같은 p = 0.03을 두고 여섯 사람이 여섯 가지로 읽었다. 말리는 세 사람이 오늘의 해설자다.</figcaption>
+  </figure>
+</div>
+<!-- /lab-cover -->
+
+<header class="hero">
+  <canvas class="pixelart" id="heroArt" aria-hidden="true"></canvas>
+  <span class="hex" aria-hidden="true"></span>
+  <div class="wrap hero-text">
+    <div class="kick">특별편 · 통계학 (주) + 인공지능 (보조)</div>
+    <h1>맞다는 건가, 틀리다는 건가?</h1>
+    <p class="q">매번 헷갈리는 p-value, 어떻게 한 번에 이해할까? “유의하지 않다”, “귀무가설”, “틀릴 가능성 5%”는 각각 무슨 뜻일까?</p>
+    <p class="lede">인턴 모아가 화분에 새 비료를 준 실험에서 p = 0.03이 나왔습니다. 인턴 두 사람과 조수 하루가 이 숫자를 읽었고, 셋 다 틀렸습니다. 그러자 미공개 X1~X3가 “우리를 NPC로 보지 말라”며 바로잡으러 나섰는데, 더 그럴듯하게 틀렸습니다. 두 편이 다투기 시작하자 주판봇과 초파리 연구원, 박사가 말리며 실험으로 하나씩 확인합니다. 아래 모형은 모두 직접 눌러 볼 수 있습니다.</p>
+    <div class="byline">
+      <span>글 · <b>안상선</b> (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">소개</a>) · (주)M-Robo 대표</span>
+      <span class="chip dom">분야 통계학(주) · 인공지능(보조)</span>
+      <span class="chip">기준 시점 2026-11-24</span>
+      <span class="chip">읽는 데 30분</span>
+    </div>
+    <section class="kpis">
+      <div class="kpi s"><div class="k">모아의 화분 실험</div><div class="v">p = 0.029</div><div class="n">화분 20개씩, 평균 차 1.8cm <sup>[예시값]</sup></div></div>
+      <div class="kpi a"><div class="k">효과가 전혀 없어도</div><div class="v">5%</div><div class="n">p &lt; 0.05가 나오는 실험의 비율 <sup>[정의]</sup></div></div>
+      <div class="kpi r"><div class="k">‘유의’ 결과 중 가짜</div><div class="v">36%</div><div class="n">진짜 효과 10%·검정력 80%일 때 <sup>[계산]</sup></div></div>
+      <div class="kpi g"><div class="k">유의했던 원 연구 97%</div><div class="v">재현 36%</div><div class="n">심리학 연구 100편 재현 <sup>[1]</sup></div></div>
+    </section>
+
+    <div class="first" id="first">
+      <h3>처음 오신 분께 — 이 페이지를 3줄로</h3>
+      <ol>
+        <li><b>무엇을</b> — p-value를 읽을 때 사람들이 가장 많이 하는 오해 여섯 가지를, 효과가 없는 세계를 직접 만들어 실험을 되풀이하며 하나씩 확인합니다.</li>
+        <li><b>왜 중요한가</b> — “유의하다”, “유의하지 않다”, “p &lt; 0.05”는 논문·뉴스·회사 보고서에 매일 나옵니다. 잘못 읽으면 없는 효과에 돈을 쓰거나, 있는 효과를 버리게 됩니다.</li>
+        <li><b>업무에서는</b> — A/B 테스트, 품질 검사, 설문 분석, 그리고 AI 모델 비교까지 같은 규칙을 씁니다. 마지막 단계에서 AI의 훈련·테스트 검증과 통계학의 모집단·표본 검증이 무엇이 같고 다른지 봅니다.</li>
+      </ol>
+      <p class="ok">코드와 수식을 몰라도 끝까지 읽을 수 있습니다. 필요한 식은 조수 하루가 기호 하나씩 물어보고 박사가 답하는 상자로 따로 떼어 두었고, 파이썬 코드는 접어 두었습니다.</p>
+      <details>
+        <summary>영어 약어와 기호 풀어 보기</summary>
+        <div class="tw"><table class="tb">
+          <tbody>
+            <tr><td><b>p</b></td><td>probability value · 유의확률. 귀무가설이 맞다고 칠 때, 지금만큼 또는 더 극단적인 결과가 나올 확률</td></tr>
+            <tr><td><b>H₀</b></td><td>“에이치 제로” · 귀무가설(null hypothesis). “효과가 없다”는 기본 가정</td></tr>
+            <tr><td><b>α</b></td><td>“알파” · 유의수준. 효과가 없을 때 잘못 경보를 울려도 되는 비율의 상한. 보통 0.05</td></tr>
+            <tr><td><b>SE</b></td><td>Standard Error · 표준오차. 표본에서 낸 평균 차이가 표본마다 흔들리는 폭</td></tr>
+            <tr><td><b>d</b></td><td>Cohen's d · 효과 크기. 평균 차이를 퍼짐(표준편차)으로 나눈 값</td></tr>
+            <tr><td><b>FDR</b></td><td>False Discovery Rate · 거짓 발견 비율. ‘유의’로 나온 결과 가운데 실제로는 효과가 없던 것의 비율</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<section class="level" id="cast" aria-label="등장인물">
+  <div class="wrap">
+    <h2>등장인물과 이 페이지 사용법</h2>
+    <p class="lede">오늘은 아홉 명이 나옵니다. 앞의 여섯 명이 p-value를 잘못 읽고, 뒤의 세 명이 말리며 바로잡습니다. 잘못 읽은 말에는 빨간 <b style="color:var(--eye)">오해</b> 표시가 붙습니다.</p>
+    <h3>잘못 읽는 쪽 ① — 인턴팀</h3>
+    <div class="cast">
+      <div><img data-who="sia" data-mood="smile" alt=""><div><b>인턴 시아</b><p>조용하고 꼼꼼합니다. 정리를 잘하지만, 오늘은 정리를 너무 빨리 끝내 버립니다.</p></div></div>
+      <div><img data-who="moa" data-mood="plant" alt=""><div><b>인턴 모아</b><p>화분을 돌보는 인턴. 오늘의 실험을 직접 했습니다. 결과에 따라 기쁨과 실망이 크게 오갑니다.</p></div></div>
+      <div><img data-who="asst" data-mood="smile" alt=""><div><b>조수 하루</b><p>평소에는 숫자를 꼼꼼히 발표합니다. 오늘은 인턴 편에 섰다가 “틀릴 가능성 5%”라고 말해 버립니다.</p></div></div>
+    </div>
+    <h3>잘못 읽는 쪽 ② — 미공개 X팀</h3>
+    <div class="cast">
+      <div><img data-who="x1" data-mood="hint" alt=""><div><b>미공개 X1</b><p>분홍 리본의 실루엣. “숫자가 작으면 대단한 것”이라고 믿습니다.</p></div></div>
+      <div><img data-who="x2" data-mood="hint" alt=""><div><b>미공개 X2</b><p>청록 안경의 실루엣. 확률을 뒤집어 읽는 버릇이 있습니다.</p></div></div>
+      <div><img data-who="x3" data-mood="hint" alt=""><div><b>미공개 X3</b><p>노란 방울의 실루엣. 기준선 0.05를 문턱처럼 봅니다. 그리고 여러 번 재 보면 하나는 걸린다고 생각합니다.</p></div></div>
+    </div>
+    <h3>말리고 바로잡는 쪽</h3>
+    <div class="cast">
+      <div><img data-who="robo" data-mood="calc" alt=""><div><b>주판봇</b><p>계산 담당. “말로 싸우지 말고 1,000번 돌려 보자.” 평소처럼 성급하게 확신했다가 같이 고치기도 합니다.</p></div></div>
+      <div><img data-who="fly" data-mood="magnify" alt=""><div><b>초파리 연구원</b><p>직관 담당. “같은 실험을 다시 하면?”을 묻고, 숨은 조건을 짚습니다.</p></div></div>
+      <div><img data-who="doc" data-mood="front" alt=""><div><b>박사</b><p>정리 담당. 실험이 끝나면 한 문장 정의와 “p-value로 할 수 없는 일”을 말합니다. 판정은 숫자대로 내립니다.</p></div></div>
+    </div>
+    <div class="calm">노란 점선 밑줄이 그어진 말은 누르거나 마우스를 올리면 뜻이 뜹니다. 오른쪽 아래 도우미에서 밑줄을 <b>핵심 → 전체 → 끄기</b>로 바꿀 수 있습니다. 모형의 숫자는 모두 시드를 고정한 설명용 모형입니다.</div>
+    <div class="say" data-who="doc">
+      <img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true">
+      <div><b class="name">박사</b><p>회사에서 이런 일이 생기면 어떻게 하시겠어요. 새 화면을 시험해 봤더니 보고서에 “p = 0.03, 유의함”이라고 적혀 왔습니다. 이 한 줄로 무엇을 말할 수 있고, 무엇은 말할 수 없을까요? 오늘은 그 경계를 찾습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="level" id="why">
+  <div class="wrap">
+    <h2>왜 이 주제인가</h2>
+    <div class="steps">
+      <div><div class="no">이유 ①</div><h4>가장 많이 쓰고, 가장 많이 틀린다</h4><p>미국통계학회는 2016년에 p-value 사용에 관한 공식 성명을 따로 냈습니다. 학회가 통계 실무의 특정 쟁점에 공식 입장을 낸 것은 이때가 처음이었고, 그만큼 잘못 읽는 일이 흔했다는 뜻입니다 <sup>[2]</sup>.</p></div>
+      <div><div class="no">이유 ②</div><h4>오해는 결정을 바꾼다</h4><p>“효과 없음이 증명됐다”고 읽으면 좋은 방법을 버리고, “97% 확실하다”고 읽으면 약한 결과에 예산을 겁니다. 숫자 하나의 해석이 그대로 업무 결정이 됩니다.</p></div>
+      <div><div class="no">이유 ③</div><h4>AI 시대에 더 중요해진다</h4><p>AI가 수많은 비교를 한꺼번에 돌려 p-value를 쏟아 내면, 어느 것이 우연인지 가리는 일은 사람에게 남습니다. 계산보다 해석이 더 중요해집니다.</p></div>
+    </div>
+    <div class="bridge field">
+      <h4>현장에 옮기면</h4>
+      보고서의 “p &lt; 0.05”만 보고 판단하지 말고, ① 무엇을 비교했는지 ② 표본이 몇 개인지 ③ 차이가 실제로 얼마인지(효과 크기와 구간) ④ 몇 개를 비교한 가운데 하나인지를 함께 물어보세요. 이 네 가지가 이 페이지 전체의 결론입니다.
+      <span class="limit">이 페이지는 빈도주의 검정의 p-value를 다룹니다. 베이즈 통계의 사후확률은 다른 질문에 답하는 도구이며 여기서는 비교로만 언급합니다.</span>
+    </div>
+  </div>
+</section>

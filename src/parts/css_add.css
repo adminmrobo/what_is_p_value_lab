@@ -1,0 +1,86 @@
+/* ===== 이 페이지에 더한 것 (p-value 특별편) ===== */
+:root{ --c-x:#2f3350; }
+.say[data-who=sia]{border-color:#d6d0ea}.say[data-who=sia] .name{color:var(--c-sia)}
+.say[data-who=sia] img.who{border-color:#d6d0ea}
+.say[data-who=moa]{border-color:#f0cfdc}.say[data-who=moa] .name{color:var(--c-moa)}
+.say[data-who=moa] img.who{border-color:#f0cfdc}
+.say[data-who=x1],.say[data-who=x2],.say[data-who=x3]{border-color:#c9cbd8;background:#fbfbfd}
+.say[data-who=x1] .name,.say[data-who=x2] .name,.say[data-who=x3] .name{color:var(--c-x)}
+.say[data-who=x1] img.who,.say[data-who=x2] img.who,.say[data-who=x3] img.who{border-color:#c9cbd8;background:#f1f2f7}
+.say.wrong{position:relative}
+.say.wrong::after{content:"오해";position:absolute;top:10px;right:12px;font-size:11px;font-weight:700;
+  color:var(--eye);background:var(--eye-soft);border:1px solid #efc3c1;border-radius:999px;padding:1px 8px}
+.say.wrong p{padding-right:44px}
+
+/* 오해 카드 */
+.myths{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.myth{border:1px solid var(--rule);border-radius:11px;padding:14px 15px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.myth .hd{display:flex;gap:10px;align-items:center}
+.myth .hd img{width:52px;height:52px;image-rendering:pixelated;border-radius:8px;border:1px solid var(--rule);flex:0 0 52px}
+.myth .hd b{font-size:13px;display:block}
+.myth .hd span{font-size:11.5px;color:var(--muted)}
+.myth .qt{font-size:14.5px;line-height:1.7;margin:0;padding:9px 11px;background:var(--eye-soft);border-radius:8px;color:#7a1f1c}
+.myth .fix{font-size:13px;color:var(--muted);margin:0}
+.myth .fix a{font-weight:700}
+.myth.x .hd img{background:#f1f2f7}
+.myth.x .hd b{color:var(--c-x)}
+
+/* 한 줄 정의 상자 */
+.defbox{border:2px solid var(--gfp);background:var(--gfp-soft);border-radius:12px;padding:18px 20px;margin:22px 0}
+.defbox .lb{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--gfp)}
+.defbox p.big{font-size:clamp(17px,2.1vw,21px);font-weight:700;line-height:1.6;margin:6px 0 4px;color:#0e4f28}
+.defbox p.sm{font-size:14px;color:#2b5a3c;margin:4px 0 0}
+
+/* 막 표시 */
+.actno{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#fff;background:var(--c-x);
+  border-radius:999px;padding:3px 12px;margin-bottom:8px}
+.actno.a1{background:var(--c-sia)} .actno.a3{background:var(--gfp)}
+.vs2{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:start;margin:16px 0}
+.vs2 .mid{align-self:center;font-weight:700;font-size:18px;color:var(--muted)}
+.vs2 .team{border:1px solid var(--rule);border-radius:11px;padding:12px;background:#fff}
+.vs2 .team h4{font-size:13.5px;margin-bottom:6px}
+.vs2 .team .faces{display:flex;gap:6px}
+.vs2 .team .faces img{width:48px;height:48px;image-rendering:pixelated;border-radius:8px;border:1px solid var(--rule)}
+.vs2 .team.x .faces img{background:#f1f2f7}
+.vs2 .team p{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+.roadmap td a{font-weight:700}
+
+/* 1000개 연구 격자 범례 */
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+/* 연습장 */
+.prac{display:grid;gap:10px;margin:16px 0}
+.pq{border:1px solid var(--rule);border-radius:10px;padding:12px 14px;background:#fff}
+.pq .st{font-size:14.5px;margin:0 0 8px}
+.pq .st b{color:var(--muted);font-weight:600;font-size:12px;margin-right:6px}
+.pq .ox{display:flex;gap:8px;flex-wrap:wrap}
+.pq .ox button{font:inherit;font-size:13.5px;padding:6px 16px;border-radius:8px;border:1px solid var(--rule);background:#fff;cursor:pointer}
+.pq .ox button.ok{background:var(--gfp-soft);border-color:var(--gfp);color:var(--gfp);font-weight:700}
+.pq .ox button.no{background:var(--eye-soft);border-color:var(--eye);color:var(--eye)}
+.pq .fb{font-size:13.5px;margin-top:8px;color:var(--text)}
+.pscore{font-weight:700;color:var(--gfp)}
+
+/* 두 문화 비교표 강조 */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.two > div{border:1px solid var(--rule);border-radius:11px;padding:14px 16px;background:#fff}
+.two h4{font-size:14.5px}
+.two .ml{border-top:3px solid var(--stain)} .two .st{border-top:3px solid var(--accent)}
+.two ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.two li{margin:4px 0}
+
+@media(max-width:860px){
+  .myths{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .vs2{grid-template-columns:1fr}
+  .vs2 .mid{text-align:center}
+}
+.cover .alt .crew{flex-wrap:wrap;gap:6px;max-width:640px;margin-left:auto;margin-right:auto}
+@media(max-width:620px){
+  .cover .alt{aspect-ratio:auto;min-height:280px;padding:22px 0}
+  .cover .alt .crew img{width:34px;height:34px}
+}
+.ctrl .group:not(:has(input)){flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px}
+.ctrl .group:not(:has(input)) .glabel{flex-basis:100%}

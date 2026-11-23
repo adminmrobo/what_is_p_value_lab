@@ -1,0 +1,2666 @@
+<script type="application/json" id="kg-raw">
+{
+ "version": "1.1",
+ "page": "what_is_p_value",
+ "domain": [
+  "stats",
+  "ai"
+ ],
+ "nodes": [
+  {
+   "id": "lab:question/what-p-means",
+   "type": "Question",
+   "label": {
+    "ko": "p-value는 맞다는 건가 틀리다는 건가",
+    "en": "what does a p-value say"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#first",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high"
+  },
+  {
+   "id": "lab:question/how-often-real",
+   "type": "Question",
+   "label": {
+    "ko": "‘유의’한 결과 가운데 진짜는 얼마나 되나",
+    "en": "how many significant results are real"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv3",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high"
+  },
+  {
+   "id": "lab:question/will-it-replicate",
+   "type": "Question",
+   "label": {
+    "ko": "같은 실험을 다시 하면 또 유의할까",
+    "en": "will a significant result replicate"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv6",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high"
+  },
+  {
+   "id": "lab:question/ml-and-stats",
+   "type": "Question",
+   "label": {
+    "ko": "AI 모델 평가에 통계의 구간과 보정을 어떻게 함께 쓸까",
+    "en": "combining ML evaluation with statistical inference"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv7",
+   "domain": [
+    "stats",
+    "ai"
+   ],
+   "status": "open",
+   "confidence": "high"
+  },
+  {
+   "id": "lab:concept/null-hypothesis",
+   "type": "Concept",
+   "label": {
+    "ko": "귀무가설",
+    "en": "null hypothesis"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv1",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "‘효과가 없다’는 기본 가정. 검정은 이 가정을 먼저 사실로 놓고 시작한다."
+   },
+   "level": 2,
+   "family": "testing",
+   "anchorType": "B"
+  },
+  {
+   "id": "lab:metric/p-value",
+   "type": "Metric",
+   "label": {
+    "ko": "p값 (유의확률)",
+    "en": "p-value"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv1",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "귀무가설이 참이라고 할 때, 같은 실험을 되풀이하면 관측된 결과만큼 또는 더 극단적인 결과가 나올 확률."
+   },
+   "level": 2,
+   "family": "testing",
+   "altLabel": {
+    "ko": [
+     "유의확률",
+     "p-value"
+    ],
+    "en": [
+     "significance probability"
+    ]
+   }
+  },
+  {
+   "id": "lab:metric/t-statistic",
+   "type": "Metric",
+   "label": {
+    "ko": "t 검정통계량",
+    "en": "t statistic"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv1",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "평균 차이를 표준오차로 나눈 값. 차이가 우연한 흔들림의 몇 배인지를 나타낸다."
+   },
+   "level": 2,
+   "family": "testing"
+  },
+  {
+   "id": "lab:concept/standard-error",
+   "type": "Concept",
+   "label": {
+    "ko": "표준오차",
+    "en": "standard error"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv1",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "효과가 없어도 표본 평균 차이가 표본마다 흔들리는 폭."
+   },
+   "level": 2,
+   "family": "estimation"
+  },
+  {
+   "id": "lab:method/two-sample-t-test",
+   "type": "Method",
+   "label": {
+    "ko": "두 집단 t 검정",
+    "en": "two-sample t test"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv1",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "두 집단 평균 차이를 표준오차로 나눈 t로 귀무가설을 검정하는 방법."
+   },
+   "level": 2,
+   "family": "testing"
+  },
+  {
+   "id": "lab:concept/significance-level",
+   "type": "Concept",
+   "label": {
+    "ko": "유의수준 α",
+    "en": "significance level"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv2",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "귀무가설이 참일 때 잘못 ‘유의’로 판정하는 비율의 상한. 실험 전에 정한다."
+   },
+   "level": 2,
+   "family": "testing"
+  },
+  {
+   "id": "lab:concept/type1-error",
+   "type": "Concept",
+   "label": {
+    "ko": "제1종 오류",
+    "en": "type I error"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv2",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "효과가 없는데 있다고 판정하는 잘못. 그 확률을 α로 묶는다."
+   },
+   "level": 2,
+   "family": "testing"
+  },
+  {
+   "id": "lab:concept/p-uniform-under-null",
+   "type": "Concept",
+   "label": {
+    "ko": "귀무가설 아래 p값의 고른 분포",
+    "en": "uniform p-values under the null"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv2",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "효과가 없는 세계에서 연속형 검정의 p값은 0과 1 사이에 고르게 흩어진다."
+   },
+   "level": 3,
+   "family": "testing"
+  },
+  {
+   "id": "lab:concept/base-rate",
+   "type": "Concept",
+   "label": {
+    "ko": "기저율",
+    "en": "base rate"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv3",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "시험하는 가설들 가운데 실제로 효과가 있는 것의 비율."
+   },
+   "level": 2,
+   "family": "bayes",
+   "altLabel": {
+    "ko": [
+     "사전 비율"
+    ],
+    "en": [
+     "prior probability"
+    ]
+   }
+  },
+  {
+   "id": "lab:metric/false-discovery-rate",
+   "type": "Metric",
+   "label": {
+    "ko": "거짓 발견 비율",
+    "en": "false discovery rate"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv3",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "‘유의’로 나온 결과 가운데 실제로는 효과가 없던 것의 비율. 기저율·검정력·α로 정해진다."
+   },
+   "level": 3,
+   "family": "testing"
+  },
+  {
+   "id": "lab:concept/type2-error",
+   "type": "Concept",
+   "label": {
+    "ko": "제2종 오류",
+    "en": "type II error"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv4",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "효과가 있는데 없다고 판정하는 잘못. 확률은 β."
+   },
+   "level": 2,
+   "family": "testing"
+  },
+  {
+   "id": "lab:metric/power",
+   "type": "Metric",
+   "label": {
+    "ko": "검정력",
+    "en": "statistical power"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv4",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "효과가 실제로 있을 때 그것을 유의하다고 잡아낼 확률. 1 − β."
+   },
+   "level": 2,
+   "family": "testing"
+  },
+  {
+   "id": "lab:concept/confidence-interval",
+   "type": "Concept",
+   "label": {
+    "ko": "신뢰구간",
+    "en": "confidence interval"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv4",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "같은 방법을 반복하면 정해진 비율로 참값을 포함하도록 만든 범위. 차이의 크기와 불확실성을 함께 보여 준다."
+   },
+   "level": 2,
+   "family": "estimation"
+  },
+  {
+   "id": "lab:metric/effect-size",
+   "type": "Metric",
+   "label": {
+    "ko": "효과 크기",
+    "en": "effect size"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv5",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "평균 차이를 표준편차로 나눈 값(Cohen's d). p와 달리 표본 크기에 따라 커지지 않는다."
+   },
+   "level": 2,
+   "family": "testing"
+  },
+  {
+   "id": "lab:concept/sample-size",
+   "type": "Concept",
+   "label": {
+    "ko": "표본 크기",
+    "en": "sample size"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv5",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "집단별 관측 수. 같은 효과라도 표본이 크면 t가 √n에 비례해 커진다."
+   },
+   "level": 2,
+   "family": "sampling"
+  },
+  {
+   "id": "lab:concept/threshold-dichotomy",
+   "type": "Concept",
+   "label": {
+    "ko": "0.05 문턱 이분법",
+    "en": "dichotomization at 0.05"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv5",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "p가 0.05 아래면 성공, 위면 실패로 나누는 습관. 0.049와 0.051은 거의 같은 증거다."
+   },
+   "level": 2,
+   "family": "testing"
+  },
+  {
+   "id": "lab:concept/replication",
+   "type": "Concept",
+   "label": {
+    "ko": "재현",
+    "en": "replication"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv6",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "같은 방법으로 새 표본을 모아 다시 했을 때 같은 결론이 나오는지 보는 일."
+   },
+   "level": 2,
+   "family": "design"
+  },
+  {
+   "id": "lab:concept/dance-of-p",
+   "type": "Concept",
+   "label": {
+    "ko": "p값의 춤",
+    "en": "dance of the p-values"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv6",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "같은 실험을 되풀이할 때 p값이 크게 흔들리는 현상."
+   },
+   "level": 3,
+   "family": "testing"
+  },
+  {
+   "id": "lab:concept/multiple-comparisons",
+   "type": "Concept",
+   "label": {
+    "ko": "다중 비교",
+    "en": "multiple comparisons"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv6",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "여러 개를 검정하면 효과가 없어도 적어도 하나가 ‘유의’할 확률이 커지는 문제."
+   },
+   "level": 2,
+   "family": "testing"
+  },
+  {
+   "id": "lab:method/bonferroni",
+   "type": "Method",
+   "label": {
+    "ko": "본페로니 보정",
+    "en": "Bonferroni correction"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv6",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "검정 개수 k로 α를 나눠 기준을 좁히는 가장 단순한 보정."
+   },
+   "level": 3,
+   "family": "testing"
+  },
+  {
+   "id": "lab:method/preregistration",
+   "type": "Method",
+   "label": {
+    "ko": "사전 등록",
+    "en": "preregistration"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv6",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "실험 전에 주 평가 지표와 분석 방법을 적어 두어, 나중에 좋은 결과만 고르는 일을 막는 방법."
+   },
+   "level": 3,
+   "family": "design"
+  },
+  {
+   "id": "lab:method/null-world-simulation",
+   "type": "Method",
+   "label": {
+    "ko": "귀무가설 세계 모의실험",
+    "en": "simulation under the null"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv1",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "효과가 0인 세계에서 실험을 수없이 되풀이해 검정통계량의 분포를 직접 만드는 방법."
+   },
+   "level": 2,
+   "family": "resampling"
+  },
+  {
+   "id": "lab:method/train-val-test",
+   "type": "Method",
+   "label": {
+    "ko": "훈련·검증·테스트 분할",
+    "en": "train/validation/test split"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv7",
+   "domain": [
+    "ai",
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "모델을 배우는 데이터, 고르는 데이터, 마지막에 한 번 채점하는 데이터를 나누는 방법."
+   },
+   "level": 2,
+   "family": "resampling"
+  },
+  {
+   "id": "lab:concept/test-set-reuse",
+   "type": "Concept",
+   "label": {
+    "ko": "테스트 세트 재사용",
+    "en": "test set reuse"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv7",
+   "domain": [
+    "ai",
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "같은 테스트 세트로 여러 모델을 고르면 고른 모델의 점수가 실제 실력보다 부풀려지는 문제."
+   },
+   "level": 3,
+   "family": "resampling"
+  },
+  {
+   "id": "lab:concept/overfitting",
+   "type": "Concept",
+   "label": {
+    "ko": "과적합",
+    "en": "overfitting"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv7",
+   "domain": [
+    "ai"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "데이터의 우연한 무늬까지 배워 새 데이터에서 성능이 떨어지는 현상."
+   },
+   "level": 2,
+   "family": "resampling"
+  },
+  {
+   "id": "lab:concept/distribution-shift",
+   "type": "Concept",
+   "label": {
+    "ko": "분포 이동",
+    "en": "distribution shift"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv7",
+   "domain": [
+    "ai"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "모델을 평가한 데이터와 실제로 쓰는 데이터의 출처·성질이 달라지는 일."
+   },
+   "level": 3,
+   "family": "resampling"
+  },
+  {
+   "id": "lab:concept/sampling-bias",
+   "type": "Concept",
+   "label": {
+    "ko": "표본 편향",
+    "en": "sampling bias"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv7",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "표본이 모집단을 대표하지 못해 생기는 치우침. 표본을 키워도 줄지 않는다."
+   },
+   "level": 2,
+   "family": "survey"
+  },
+  {
+   "id": "lab:concept/population-sample",
+   "type": "Concept",
+   "label": {
+    "ko": "모집단과 표본",
+    "en": "population and sample"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv7",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "알고 싶은 전체(모집단)와 실제로 관측한 일부(표본). 통계적 추론은 표본에서 모집단으로 건너간다."
+   },
+   "level": 1,
+   "family": "sampling"
+  },
+  {
+   "id": "lab:claim/misreading-1",
+   "type": "Claim",
+   "label": {
+    "ko": "오해: p는 귀무가설이 참일 확률",
+    "en": "misreading: p is the probability the null is true"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv1",
+   "domain": [
+    "stats"
+   ],
+   "status": "refuted",
+   "confidence": "high",
+   "definition": {
+    "ko": "시아가 한 해석. 페이지에서 모의실험으로 반박했다."
+   },
+   "family": "testing"
+  },
+  {
+   "id": "lab:claim/misreading-2",
+   "type": "Claim",
+   "label": {
+    "ko": "오해: α 5%는 결론이 틀릴 확률",
+    "en": "misreading: alpha is the chance the conclusion is wrong"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv3",
+   "domain": [
+    "stats"
+   ],
+   "status": "refuted",
+   "confidence": "high",
+   "definition": {
+    "ko": "하루가 한 해석. 페이지에서 모의실험으로 반박했다."
+   },
+   "family": "testing"
+  },
+  {
+   "id": "lab:claim/misreading-3",
+   "type": "Claim",
+   "label": {
+    "ko": "오해: 유의하지 않으면 효과가 없다",
+    "en": "misreading: non-significant means no effect"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv4",
+   "domain": [
+    "stats"
+   ],
+   "status": "refuted",
+   "confidence": "high",
+   "definition": {
+    "ko": "모아가 한 해석. 페이지에서 모의실험으로 반박했다."
+   },
+   "family": "testing"
+  },
+  {
+   "id": "lab:claim/misreading-4",
+   "type": "Claim",
+   "label": {
+    "ko": "오해: p가 작을수록 효과가 크다",
+    "en": "misreading: smaller p means larger effect"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv5",
+   "domain": [
+    "stats"
+   ],
+   "status": "refuted",
+   "confidence": "high",
+   "definition": {
+    "ko": "X1가 한 해석. 페이지에서 모의실험으로 반박했다."
+   },
+   "family": "testing"
+  },
+  {
+   "id": "lab:claim/misreading-5",
+   "type": "Claim",
+   "label": {
+    "ko": "오해: 1 − p는 재현 확률",
+    "en": "misreading: 1 minus p is the replication probability"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv6",
+   "domain": [
+    "stats"
+   ],
+   "status": "refuted",
+   "confidence": "high",
+   "definition": {
+    "ko": "X2가 한 해석. 페이지에서 모의실험으로 반박했다."
+   },
+   "family": "testing"
+  },
+  {
+   "id": "lab:claim/misreading-6",
+   "type": "Claim",
+   "label": {
+    "ko": "오해: 0.05 문턱과 여러 번 재기",
+    "en": "misreading: bright-line 0.05 and testing many"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv6",
+   "domain": [
+    "stats"
+   ],
+   "status": "refuted",
+   "confidence": "high",
+   "definition": {
+    "ko": "X3가 한 해석. 페이지에서 모의실험으로 반박했다."
+   },
+   "family": "testing"
+  },
+  {
+   "id": "lab:claim/moa-fertilizer",
+   "type": "Claim",
+   "label": {
+    "ko": "화분 실험 A: t = 2.28, p = 0.029",
+    "en": "worked example t = 2.28, p = 0.029"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv1",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "평균 차 1.8cm, 표준편차 2.5cm, 집단별 20개에서 계산한 값."
+   },
+   "source": [
+    {
+     "cite": "저자 계산",
+     "loc": "①단계 손계산"
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/fdr-36",
+   "type": "Claim",
+   "label": {
+    "ko": "기저율 10%·검정력 80%면 ‘유의’의 36%가 가짜",
+    "en": "36% false discoveries at 10% base rate and 80% power"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv3",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "45 ÷ (45 + 80) = 0.36."
+   },
+   "source": [
+    {
+     "cite": "저자 계산",
+     "loc": "③단계 손계산"
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/replicate-58",
+   "type": "Claim",
+   "label": {
+    "ko": "p = 0.03 결과의 재현 확률은 가장 좋게 봐도 약 58%",
+    "en": "replication probability about 58% for p = 0.03"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv6",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "Φ(2.17 − 1.96) ≈ 0.58."
+   },
+   "source": [
+    {
+     "cite": "저자 계산",
+     "loc": "⑥단계 손계산"
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/twenty-64",
+   "type": "Claim",
+   "label": {
+    "ko": "효과 없는 측정 20개 중 적어도 하나가 유의할 확률 0.64",
+    "en": "0.64 chance of at least one false positive in 20 tests"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv6",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "definition": {
+    "ko": "1 − 0.95²⁰ = 0.64."
+   },
+   "source": [
+    {
+     "cite": "저자 계산",
+     "loc": "⑥단계 손계산"
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/osc-36",
+   "type": "Claim",
+   "label": {
+    "ko": "원 연구 97%가 유의했으나 재현에서는 36%만 유의",
+    "en": "97% original vs 36% replications significant"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv6",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "evidence": [
+    "R1"
+   ],
+   "source": [
+    {
+     "cite": "osc2015",
+     "loc": "Abstract"
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/imagenet-drop",
+   "type": "Claim",
+   "label": {
+    "ko": "새 시험지에서 이미지 분류 정확도가 11~14%p 하락",
+    "en": "accuracy drops of 11-14% on a new ImageNet test set"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv7",
+   "domain": [
+    "ai"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "evidence": [
+    "R7"
+   ],
+   "source": [
+    {
+     "cite": "recht2019",
+     "loc": "Abstract"
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/test-reuse-6pt",
+   "type": "Claim",
+   "label": {
+    "ko": "실력 70%인 모델 20개 중 1등은 평균 약 76%로 보인다",
+    "en": "best of 20 equal models looks about 76%"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv7",
+   "domain": [
+    "ai",
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high",
+   "source": [
+    {
+     "cite": "저자 계산",
+     "loc": "⑦단계 모의실험"
+    }
+   ]
+  },
+  {
+   "id": "lab:analogy/courtroom",
+   "type": "Analogy",
+   "label": {
+    "ko": "재판정 ↔ 귀무가설",
+    "en": "courtroom ↔ null hypothesis"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv1",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high"
+  },
+  {
+   "id": "lab:analogy/fire-alarm",
+   "type": "Analogy",
+   "label": {
+    "ko": "화재경보기 ↔ 유의수준",
+    "en": "fire alarm ↔ significance level"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv2",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high"
+  },
+  {
+   "id": "lab:analogy/flashlight",
+   "type": "Analogy",
+   "label": {
+    "ko": "손전등 ↔ 검정력",
+    "en": "flashlight ↔ power"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv4",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high"
+  },
+  {
+   "id": "lab:analogy/scale",
+   "type": "Analogy",
+   "label": {
+    "ko": "정밀 저울 ↔ 표본 크기",
+    "en": "precision scale ↔ sample size"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv5",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high"
+  },
+  {
+   "id": "lab:analogy/darts",
+   "type": "Analogy",
+   "label": {
+    "ko": "다트 스무 개 ↔ 다중 비교",
+    "en": "darts ↔ multiple comparisons"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv6",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high"
+  },
+  {
+   "id": "lab:analogy/sealed-exam",
+   "type": "Analogy",
+   "label": {
+    "ko": "봉인된 시험지 ↔ 테스트 세트",
+    "en": "sealed exam ↔ test set"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv7",
+   "domain": [
+    "ai",
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high"
+  },
+  {
+   "id": "lab:simulation/null-world",
+   "type": "Simulation",
+   "label": {
+    "ko": "귀무가설 세계 시뮬레이터",
+    "en": "null world simulator"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv1",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high"
+  },
+  {
+   "id": "lab:simulation/p-histogram",
+   "type": "Simulation",
+   "label": {
+    "ko": "p값 분포 모형",
+    "en": "p-value histogram"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv2",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high"
+  },
+  {
+   "id": "lab:simulation/grid-1000",
+   "type": "Simulation",
+   "label": {
+    "ko": "연구 1,000개 격자",
+    "en": "1,000 studies grid"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv3",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high"
+  },
+  {
+   "id": "lab:simulation/power-ci",
+   "type": "Simulation",
+   "label": {
+    "ko": "검정력 모형",
+    "en": "power and intervals"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv4",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high"
+  },
+  {
+   "id": "lab:simulation/effect-vs-n",
+   "type": "Simulation",
+   "label": {
+    "ko": "효과·표본 분리 모형",
+    "en": "effect vs sample size"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv5",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high"
+  },
+  {
+   "id": "lab:simulation/replicate",
+   "type": "Simulation",
+   "label": {
+    "ko": "재현 버튼",
+    "en": "replication button"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv6",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high"
+  },
+  {
+   "id": "lab:simulation/darts",
+   "type": "Simulation",
+   "label": {
+    "ko": "다트 스무 개",
+    "en": "twenty darts"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv6",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high"
+  },
+  {
+   "id": "lab:simulation/test-reuse",
+   "type": "Simulation",
+   "label": {
+    "ko": "시험지 재사용 모형",
+    "en": "test reuse model"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv7",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high"
+  },
+  {
+   "id": "lab:limitation/p-not-h0-prob",
+   "type": "Limitation",
+   "label": {
+    "ko": "p는 가설이 맞을 확률을 말하지 못한다",
+    "en": "p is not the probability of the hypothesis"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#sum",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high"
+  },
+  {
+   "id": "lab:limitation/p-not-size",
+   "type": "Limitation",
+   "label": {
+    "ko": "p는 효과의 크기를 말하지 못한다",
+    "en": "p does not measure effect size"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#sum",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high"
+  },
+  {
+   "id": "lab:limitation/representativeness",
+   "type": "Limitation",
+   "label": {
+    "ko": "표본이 대표하지 못하면 어떤 검증도 현실을 보장하지 못한다",
+    "en": "no validation without representativeness"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#lv7",
+   "domain": [
+    "ai",
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high"
+  },
+  {
+   "id": "lab:work/osc2015",
+   "type": "Work",
+   "label": {
+    "ko": "재현 사업: 심리학 연구 100편 (2015)",
+    "en": "Estimating the reproducibility of psychological science"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#export",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high"
+  },
+  {
+   "id": "lab:work/asa2016",
+   "type": "Work",
+   "label": {
+    "ko": "미국통계학회 p-value 성명 (2016)",
+    "en": "The ASA statement on p-values"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#export",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high"
+  },
+  {
+   "id": "lab:work/greenland2016",
+   "type": "Work",
+   "label": {
+    "ko": "p값·신뢰구간 오해 25가지 (2016)",
+    "en": "Statistical tests, P values, confidence intervals, and power"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#export",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high"
+  },
+  {
+   "id": "lab:work/ioannidis2005",
+   "type": "Work",
+   "label": {
+    "ko": "대부분의 연구 결과가 틀린 이유 (2005)",
+    "en": "Why most published research findings are false"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#export",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high"
+  },
+  {
+   "id": "lab:work/gelman2006",
+   "type": "Work",
+   "label": {
+    "ko": "유의와 유의 아님의 차이 (2006)",
+    "en": "The difference between significant and not significant"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#export",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high"
+  },
+  {
+   "id": "lab:work/cumming2008",
+   "type": "Work",
+   "label": {
+    "ko": "재현과 p 구간 (2008)",
+    "en": "Replication and p intervals"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#export",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high"
+  },
+  {
+   "id": "lab:work/recht2019",
+   "type": "Work",
+   "label": {
+    "ko": "ImageNet 분류기의 일반화 (2019)",
+    "en": "Do ImageNet classifiers generalize to ImageNet?"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#export",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high"
+  },
+  {
+   "id": "lab:work/breiman2001",
+   "type": "Work",
+   "label": {
+    "ko": "통계 모델링의 두 문화 (2001)",
+    "en": "Statistical modeling: the two cultures"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#export",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high"
+  },
+  {
+   "id": "lab:work/dwork2015",
+   "type": "Work",
+   "label": {
+    "ko": "다시 쓸 수 있는 홀드아웃 (2015)",
+    "en": "The reusable holdout"
+   },
+   "page": "what_is_p_value",
+   "anchor": "#export",
+   "domain": [
+    "stats"
+   ],
+   "status": "known",
+   "confidence": "high"
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/null-hypothesis",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:metric/p-value",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:metric/p-value",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/significance-level",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/significance-level",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:metric/false-discovery-rate",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:metric/false-discovery-rate",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:metric/power",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:metric/power",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:metric/effect-size",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:metric/effect-size",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/replication",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/replication",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/multiple-comparisons",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/multiple-comparisons",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/test-set-reuse",
+   "anchor": "#lv7",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:question/what-p-means",
+   "p": "lab:raises",
+   "o": "lab:metric/p-value",
+   "anchor": "#first",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:metric/p-value",
+   "p": "lab:derivedFrom",
+   "o": "lab:metric/t-statistic",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:metric/t-statistic",
+   "p": "lab:derivedFrom",
+   "o": "lab:concept/standard-error",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/two-sample-t-test",
+   "p": "lab:assumes",
+   "o": "lab:concept/null-hypothesis",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/two-sample-t-test",
+   "p": "lab:partOf",
+   "o": "lab:metric/t-statistic",
+   "anchor": "#lv1",
+   "confidence": "mid"
+  },
+  {
+   "s": "lab:metric/p-value",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/null-world",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/null-world-simulation",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/null-world",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/moa-fertilizer",
+   "p": "lab:supports",
+   "o": "lab:metric/p-value",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/significance-level",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/type1-error",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/p-uniform-under-null",
+   "p": "lab:explainedIn",
+   "o": "lab:simulation/p-histogram",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/p-uniform-under-null",
+   "p": "lab:supports",
+   "o": "lab:concept/significance-level",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:metric/false-discovery-rate",
+   "p": "lab:derivedFrom",
+   "o": "lab:concept/base-rate",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:metric/false-discovery-rate",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/grid-1000",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/fdr-36",
+   "p": "lab:supports",
+   "o": "lab:metric/false-discovery-rate",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:metric/false-discovery-rate",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/significance-level",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:question/how-often-real",
+   "p": "lab:addressedBy",
+   "o": "lab:metric/false-discovery-rate",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:metric/power",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/type2-error",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:metric/power",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/power-ci",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/confidence-interval",
+   "p": "lab:explainedIn",
+   "o": "lab:simulation/power-ci",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:metric/effect-size",
+   "p": "lab:contrastsWith",
+   "o": "lab:metric/p-value",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sample-size",
+   "p": "lab:relatedTo",
+   "o": "lab:metric/power",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:metric/effect-size",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/effect-vs-n",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/threshold-dichotomy",
+   "p": "lab:explainedIn",
+   "o": "lab:simulation/effect-vs-n",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/replication",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/replicate",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/dance-of-p",
+   "p": "lab:explainedIn",
+   "o": "lab:simulation/replicate",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/multiple-comparisons",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/darts",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/multiple-comparisons",
+   "p": "lab:addressedBy",
+   "o": "lab:method/bonferroni",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/multiple-comparisons",
+   "p": "lab:addressedBy",
+   "o": "lab:method/preregistration",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/replicate-58",
+   "p": "lab:supports",
+   "o": "lab:concept/dance-of-p",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/twenty-64",
+   "p": "lab:supports",
+   "o": "lab:concept/multiple-comparisons",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/osc-36",
+   "p": "lab:supports",
+   "o": "lab:concept/replication",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:question/will-it-replicate",
+   "p": "lab:addressedBy",
+   "o": "lab:concept/replication",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/test-set-reuse",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/multiple-comparisons",
+   "anchor": "#lv7",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/test-set-reuse",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/test-reuse",
+   "anchor": "#lv7",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/test-set-reuse",
+   "p": "lab:addressedBy",
+   "o": "lab:method/train-val-test",
+   "anchor": "#lv7",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/overfitting",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/test-set-reuse",
+   "anchor": "#lv7",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/distribution-shift",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/sampling-bias",
+   "anchor": "#lv7",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/population-sample",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/representativeness",
+   "anchor": "#lv7",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/train-val-test",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/representativeness",
+   "anchor": "#lv7",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/imagenet-drop",
+   "p": "lab:supports",
+   "o": "lab:concept/distribution-shift",
+   "anchor": "#lv7",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/test-reuse-6pt",
+   "p": "lab:supports",
+   "o": "lab:concept/test-set-reuse",
+   "anchor": "#lv7",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/representativeness",
+   "p": "lab:raises",
+   "o": "lab:question/ml-and-stats",
+   "anchor": "#lv7",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:metric/p-value",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/p-not-h0-prob",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:metric/p-value",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/p-not-size",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/misreading-1",
+   "p": "lab:contrastsWith",
+   "o": "lab:metric/p-value",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/misreading-2",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/significance-level",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/misreading-3",
+   "p": "lab:contrastsWith",
+   "o": "lab:metric/power",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/misreading-4",
+   "p": "lab:contrastsWith",
+   "o": "lab:metric/effect-size",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/misreading-5",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/replication",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/misreading-6",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/multiple-comparisons",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/courtroom",
+   "p": "lab:analogyOf",
+   "o": "lab:concept/null-hypothesis",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/fire-alarm",
+   "p": "lab:analogyOf",
+   "o": "lab:concept/significance-level",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/flashlight",
+   "p": "lab:analogyOf",
+   "o": "lab:metric/power",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/scale",
+   "p": "lab:analogyOf",
+   "o": "lab:concept/sample-size",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/darts",
+   "p": "lab:analogyOf",
+   "o": "lab:concept/multiple-comparisons",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/sealed-exam",
+   "p": "lab:analogyOf",
+   "o": "lab:method/train-val-test",
+   "anchor": "#lv7",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/osc-36",
+   "p": "lab:assertedIn",
+   "o": "lab:work/osc2015",
+   "anchor": "#export",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/p-not-h0-prob",
+   "p": "lab:assertedIn",
+   "o": "lab:work/asa2016",
+   "anchor": "#export",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/misreading-1",
+   "p": "lab:assertedIn",
+   "o": "lab:work/greenland2016",
+   "anchor": "#export",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:metric/false-discovery-rate",
+   "p": "lab:assertedIn",
+   "o": "lab:work/ioannidis2005",
+   "anchor": "#export",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/threshold-dichotomy",
+   "p": "lab:assertedIn",
+   "o": "lab:work/gelman2006",
+   "anchor": "#export",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/dance-of-p",
+   "p": "lab:assertedIn",
+   "o": "lab:work/cumming2008",
+   "anchor": "#export",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/imagenet-drop",
+   "p": "lab:assertedIn",
+   "o": "lab:work/recht2019",
+   "anchor": "#export",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/population-sample",
+   "p": "lab:assertedIn",
+   "o": "lab:work/breiman2001",
+   "anchor": "#export",
+   "confidence": "mid"
+  },
+  {
+   "s": "lab:concept/test-set-reuse",
+   "p": "lab:assertedIn",
+   "o": "lab:work/dwork2015",
+   "anchor": "#export",
+   "confidence": "high"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json" id="kg-ld">
+{
+ "@context": {
+  "skos": "http://www.w3.org/2004/02/skos/core#",
+  "schema": "https://schema.org/",
+  "dct": "http://purl.org/dc/terms/",
+  "prov": "http://www.w3.org/ns/prov#",
+  "lab": "urn:lab:"
+ },
+ "@graph": [
+  {
+   "@id": "urn:lab:concept/null-hypothesis",
+   "@type": [
+    "skos:Concept",
+    "schema:DefinedTerm"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "귀무가설",
+     "@language": "ko"
+    },
+    {
+     "@value": "null hypothesis",
+     "@language": "en"
+    }
+   ],
+   "lab:family": "testing",
+   "lab:domain": [
+    "stats"
+   ],
+   "skos:definition": {
+    "@value": "‘효과가 없다’는 기본 가정. 검정은 이 가정을 먼저 사실로 놓고 시작한다.",
+    "@language": "ko"
+   }
+  },
+  {
+   "@id": "urn:lab:metric/p-value",
+   "@type": [
+    "skos:Concept",
+    "schema:DefinedTerm"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "p값 (유의확률)",
+     "@language": "ko"
+    },
+    {
+     "@value": "p-value",
+     "@language": "en"
+    }
+   ],
+   "lab:family": "testing",
+   "lab:domain": [
+    "stats"
+   ],
+   "skos:definition": {
+    "@value": "귀무가설이 참이라고 할 때, 같은 실험을 되풀이하면 관측된 결과만큼 또는 더 극단적인 결과가 나올 확률.",
+    "@language": "ko"
+   }
+  },
+  {
+   "@id": "urn:lab:concept/significance-level",
+   "@type": [
+    "skos:Concept",
+    "schema:DefinedTerm"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "유의수준 α",
+     "@language": "ko"
+    },
+    {
+     "@value": "significance level",
+     "@language": "en"
+    }
+   ],
+   "lab:family": "testing",
+   "lab:domain": [
+    "stats"
+   ],
+   "skos:definition": {
+    "@value": "귀무가설이 참일 때 잘못 ‘유의’로 판정하는 비율의 상한. 실험 전에 정한다.",
+    "@language": "ko"
+   }
+  },
+  {
+   "@id": "urn:lab:metric/false-discovery-rate",
+   "@type": [
+    "skos:Concept",
+    "schema:DefinedTerm"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "거짓 발견 비율",
+     "@language": "ko"
+    },
+    {
+     "@value": "false discovery rate",
+     "@language": "en"
+    }
+   ],
+   "lab:family": "testing",
+   "lab:domain": [
+    "stats"
+   ],
+   "skos:definition": {
+    "@value": "‘유의’로 나온 결과 가운데 실제로는 효과가 없던 것의 비율. 기저율·검정력·α로 정해진다.",
+    "@language": "ko"
+   }
+  },
+  {
+   "@id": "urn:lab:metric/power",
+   "@type": [
+    "skos:Concept",
+    "schema:DefinedTerm"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "검정력",
+     "@language": "ko"
+    },
+    {
+     "@value": "statistical power",
+     "@language": "en"
+    }
+   ],
+   "lab:family": "testing",
+   "lab:domain": [
+    "stats"
+   ],
+   "skos:definition": {
+    "@value": "효과가 실제로 있을 때 그것을 유의하다고 잡아낼 확률. 1 − β.",
+    "@language": "ko"
+   }
+  },
+  {
+   "@id": "urn:lab:metric/effect-size",
+   "@type": [
+    "skos:Concept",
+    "schema:DefinedTerm"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "효과 크기",
+     "@language": "ko"
+    },
+    {
+     "@value": "effect size",
+     "@language": "en"
+    }
+   ],
+   "lab:family": "testing",
+   "lab:domain": [
+    "stats"
+   ],
+   "skos:definition": {
+    "@value": "평균 차이를 표준편차로 나눈 값(Cohen's d). p와 달리 표본 크기에 따라 커지지 않는다.",
+    "@language": "ko"
+   }
+  },
+  {
+   "@id": "urn:lab:concept/multiple-comparisons",
+   "@type": [
+    "skos:Concept",
+    "schema:DefinedTerm"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "다중 비교",
+     "@language": "ko"
+    },
+    {
+     "@value": "multiple comparisons",
+     "@language": "en"
+    }
+   ],
+   "lab:family": "testing",
+   "lab:domain": [
+    "stats"
+   ],
+   "skos:definition": {
+    "@value": "여러 개를 검정하면 효과가 없어도 적어도 하나가 ‘유의’할 확률이 커지는 문제.",
+    "@language": "ko"
+   }
+  },
+  {
+   "@id": "urn:lab:concept/test-set-reuse",
+   "@type": [
+    "skos:Concept",
+    "schema:DefinedTerm"
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "테스트 세트 재사용",
+     "@language": "ko"
+    },
+    {
+     "@value": "test set reuse",
+     "@language": "en"
+    }
+   ],
+   "lab:family": "resampling",
+   "lab:domain": [
+    "ai",
+    "stats"
+   ],
+   "skos:definition": {
+    "@value": "같은 테스트 세트로 여러 모델을 고르면 고른 모델의 점수가 실제 실력보다 부풀려지는 문제.",
+    "@language": "ko"
+   }
+  },
+  {
+   "@id": "urn:lab:work/osc2015",
+   "@type": "schema:ScholarlyArticle",
+   "schema:name": "Estimating the reproducibility of psychological science",
+   "dct:bibliographicCitation": "Science 349 (2015)"
+  },
+  {
+   "@id": "urn:lab:work/asa2016",
+   "@type": "schema:ScholarlyArticle",
+   "schema:name": "The ASA's statement on p-values: context, process, and purpose",
+   "dct:bibliographicCitation": "The American Statistician 70 (2016)"
+  },
+  {
+   "@id": "urn:lab:work/greenland2016",
+   "@type": "schema:ScholarlyArticle",
+   "schema:name": "Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations",
+   "dct:bibliographicCitation": "European Journal of Epidemiology 31 (2016)"
+  },
+  {
+   "@id": "urn:lab:work/ioannidis2005",
+   "@type": "schema:ScholarlyArticle",
+   "schema:name": "Why most published research findings are false",
+   "dct:bibliographicCitation": "PLoS Medicine 2 (2005)"
+  },
+  {
+   "@id": "urn:lab:work/gelman2006",
+   "@type": "schema:ScholarlyArticle",
+   "schema:name": "The difference between “significant” and “not significant” is not itself statistically significant",
+   "dct:bibliographicCitation": "The American Statistician 60 (2006)"
+  },
+  {
+   "@id": "urn:lab:work/cumming2008",
+   "@type": "schema:ScholarlyArticle",
+   "schema:name": "Replication and p intervals: p values predict the future only vaguely, but confidence intervals do much better",
+   "dct:bibliographicCitation": "Perspectives on Psychological Science 3 (2008)"
+  },
+  {
+   "@id": "urn:lab:work/recht2019",
+   "@type": "schema:ScholarlyArticle",
+   "schema:name": "Do ImageNet classifiers generalize to ImageNet?",
+   "dct:bibliographicCitation": "Proceedings of the 36th International Conference on Machine Learning (PMLR 97) (2019)"
+  },
+  {
+   "@id": "urn:lab:work/breiman2001",
+   "@type": "schema:ScholarlyArticle",
+   "schema:name": "Statistical modeling: the two cultures",
+   "dct:bibliographicCitation": "Statistical Science 16 (2001)"
+  },
+  {
+   "@id": "urn:lab:work/dwork2015",
+   "@type": "schema:ScholarlyArticle",
+   "schema:name": "The reusable holdout: preserving validity in adaptive data analysis",
+   "dct:bibliographicCitation": "Science 349 (2015)"
+  }
+ ]
+}
+</script>
+<script type="application/json" id="refs-csl">
+[
+ {
+  "id": "osc2015",
+  "type": "article-journal",
+  "title": "Estimating the reproducibility of psychological science",
+  "author": [
+   {
+    "literal": "Open Science Collaboration"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2015,
+     8,
+     28
+    ]
+   ]
+  },
+  "container-title": "Science",
+  "volume": "349",
+  "issue": "6251",
+  "page": "aac4716",
+  "DOI": "10.1126/science.aac4716",
+  "URL": "https://doi.org/10.1126/science.aac4716",
+  "lab": {
+   "work": "lab:work/osc2015",
+   "role": "주 자료",
+   "supports": [
+    "lab:claim/osc-36"
+   ],
+   "locs": [
+    {
+     "claim": "lab:claim/osc-36",
+     "loc": "Abstract — 97% vs 36%"
+    }
+   ],
+   "verified": {
+    "title": true,
+    "authors": true,
+    "year": true,
+    "venue": true,
+    "doi": true,
+    "pages": true
+   },
+   "checkedBy": "웹 검색 2026-11-24"
+  },
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     11,
+     24
+    ]
+   ]
+  }
+ },
+ {
+  "id": "asa2016",
+  "type": "article-journal",
+  "title": "The ASA's statement on p-values: context, process, and purpose",
+  "author": [
+   {
+    "family": "Wasserstein",
+    "given": "Ronald L."
+   },
+   {
+    "family": "Lazar",
+    "given": "Nicole A."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2016
+    ]
+   ]
+  },
+  "container-title": "The American Statistician",
+  "volume": "70",
+  "issue": "2",
+  "page": "129-133",
+  "DOI": "10.1080/00031305.2016.1154108",
+  "URL": "https://doi.org/10.1080/00031305.2016.1154108",
+  "lab": {
+   "work": "lab:work/asa2016",
+   "role": "주 자료",
+   "supports": [
+    "lab:limitation/p-not-h0-prob",
+    "lab:limitation/p-not-size"
+   ],
+   "verified": {
+    "title": true,
+    "authors": true,
+    "year": true,
+    "venue": true,
+    "doi": true,
+    "pages": true
+   },
+   "checkedBy": "웹 검색 2026-11-24"
+  },
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     11,
+     24
+    ]
+   ]
+  }
+ },
+ {
+  "id": "greenland2016",
+  "type": "article-journal",
+  "title": "Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations",
+  "author": [
+   {
+    "family": "Greenland",
+    "given": "Sander"
+   },
+   {
+    "family": "Senn",
+    "given": "Stephen J."
+   },
+   {
+    "family": "Rothman",
+    "given": "Kenneth J."
+   },
+   {
+    "family": "Carlin",
+    "given": "John B."
+   },
+   {
+    "family": "Poole",
+    "given": "Charles"
+   },
+   {
+    "family": "Goodman",
+    "given": "Steven N."
+   },
+   {
+    "family": "Altman",
+    "given": "Douglas G."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2016
+    ]
+   ]
+  },
+  "container-title": "European Journal of Epidemiology",
+  "volume": "31",
+  "page": "337-350",
+  "DOI": "10.1007/s10654-016-0149-3",
+  "URL": "https://doi.org/10.1007/s10654-016-0149-3",
+  "lab": {
+   "work": "lab:work/greenland2016",
+   "role": "주 자료",
+   "supports": [
+    "lab:claim/misreading-1",
+    "lab:claim/misreading-2",
+    "lab:claim/misreading-3",
+    "lab:claim/misreading-4"
+   ],
+   "verified": {
+    "title": true,
+    "authors": true,
+    "year": true,
+    "venue": true,
+    "doi": true,
+    "pages": true
+   },
+   "checkedBy": "저자 확인 2026-11-24",
+   "note": "오해 목록 번호는 원문에서 확인 필요"
+  },
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     11,
+     24
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ioannidis2005",
+  "type": "article-journal",
+  "title": "Why most published research findings are false",
+  "author": [
+   {
+    "family": "Ioannidis",
+    "given": "John P. A."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2005
+    ]
+   ]
+  },
+  "container-title": "PLoS Medicine",
+  "volume": "2",
+  "issue": "8",
+  "page": "e124",
+  "DOI": "10.1371/journal.pmed.0020124",
+  "URL": "https://doi.org/10.1371/journal.pmed.0020124",
+  "lab": {
+   "work": "lab:work/ioannidis2005",
+   "role": "계산 틀",
+   "supports": [
+    "lab:metric/false-discovery-rate",
+    "lab:claim/fdr-36"
+   ],
+   "verified": {
+    "title": true,
+    "authors": true,
+    "year": true,
+    "venue": true,
+    "doi": true,
+    "pages": true
+   },
+   "checkedBy": "저자 확인 2026-11-24"
+  },
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     11,
+     24
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gelman2006",
+  "type": "article-journal",
+  "title": "The difference between “significant” and “not significant” is not itself statistically significant",
+  "author": [
+   {
+    "family": "Gelman",
+    "given": "Andrew"
+   },
+   {
+    "family": "Stern",
+    "given": "Hal"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2006
+    ]
+   ]
+  },
+  "container-title": "The American Statistician",
+  "volume": "60",
+  "issue": "4",
+  "page": "328-331",
+  "DOI": "10.1198/000313006X152649",
+  "URL": "https://doi.org/10.1198/000313006X152649",
+  "lab": {
+   "work": "lab:work/gelman2006",
+   "role": "배경",
+   "supports": [
+    "lab:concept/threshold-dichotomy"
+   ],
+   "verified": {
+    "title": true,
+    "authors": true,
+    "year": true,
+    "venue": true,
+    "doi": true,
+    "pages": true
+   },
+   "checkedBy": "저자 확인 2026-11-24"
+  },
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     11,
+     24
+    ]
+   ]
+  }
+ },
+ {
+  "id": "cumming2008",
+  "type": "article-journal",
+  "title": "Replication and p intervals: p values predict the future only vaguely, but confidence intervals do much better",
+  "author": [
+   {
+    "family": "Cumming",
+    "given": "Geoff"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2008
+    ]
+   ]
+  },
+  "container-title": "Perspectives on Psychological Science",
+  "volume": "3",
+  "issue": "4",
+  "page": "286-300",
+  "DOI": "10.1111/j.1745-6924.2008.00079.x",
+  "URL": "https://doi.org/10.1111/j.1745-6924.2008.00079.x",
+  "lab": {
+   "work": "lab:work/cumming2008",
+   "role": "배경",
+   "supports": [
+    "lab:concept/dance-of-p",
+    "lab:claim/replicate-58"
+   ],
+   "verified": {
+    "title": true,
+    "authors": true,
+    "year": true,
+    "venue": true,
+    "doi": true,
+    "pages": true
+   },
+   "checkedBy": "저자 확인 2026-11-24"
+  },
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     11,
+     24
+    ]
+   ]
+  }
+ },
+ {
+  "id": "recht2019",
+  "type": "paper-conference",
+  "title": "Do ImageNet classifiers generalize to ImageNet?",
+  "author": [
+   {
+    "family": "Recht",
+    "given": "Benjamin"
+   },
+   {
+    "family": "Roelofs",
+    "given": "Rebecca"
+   },
+   {
+    "family": "Schmidt",
+    "given": "Ludwig"
+   },
+   {
+    "family": "Shankar",
+    "given": "Vaishaal"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "container-title": "Proceedings of the 36th International Conference on Machine Learning (PMLR 97)",
+  "page": "5389-5400",
+  "URL": "https://proceedings.mlr.press/v97/recht19a.html",
+  "lab": {
+   "work": "lab:work/recht2019",
+   "role": "수치",
+   "supports": [
+    "lab:claim/imagenet-drop",
+    "lab:concept/distribution-shift"
+   ],
+   "locs": [
+    {
+     "claim": "lab:claim/imagenet-drop",
+     "loc": "Abstract — 11%–14% on ImageNet"
+    }
+   ],
+   "verified": {
+    "title": true,
+    "authors": true,
+    "year": true,
+    "venue": true,
+    "doi": false,
+    "pages": true
+   },
+   "checkedBy": "웹 검색 2026-11-24",
+   "note": "학회 논문집, DOI 없음"
+  },
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     11,
+     24
+    ]
+   ]
+  }
+ },
+ {
+  "id": "breiman2001",
+  "type": "article-journal",
+  "title": "Statistical modeling: the two cultures",
+  "author": [
+   {
+    "family": "Breiman",
+    "given": "Leo"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2001
+    ]
+   ]
+  },
+  "container-title": "Statistical Science",
+  "volume": "16",
+  "issue": "3",
+  "page": "199-231",
+  "DOI": "10.1214/ss/1009213726",
+  "URL": "https://doi.org/10.1214/ss/1009213726",
+  "lab": {
+   "work": "lab:work/breiman2001",
+   "role": "배경",
+   "supports": [
+    "lab:concept/population-sample",
+    "lab:method/train-val-test"
+   ],
+   "verified": {
+    "title": true,
+    "authors": true,
+    "year": true,
+    "venue": true,
+    "doi": true,
+    "pages": true
+   },
+   "checkedBy": "저자 확인 2026-11-24"
+  },
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     11,
+     24
+    ]
+   ]
+  }
+ },
+ {
+  "id": "dwork2015",
+  "type": "article-journal",
+  "title": "The reusable holdout: preserving validity in adaptive data analysis",
+  "author": [
+   {
+    "family": "Dwork",
+    "given": "Cynthia"
+   },
+   {
+    "literal": "et al."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2015
+    ]
+   ]
+  },
+  "container-title": "Science",
+  "volume": "349",
+  "issue": "6248",
+  "page": "636-638",
+  "DOI": "10.1126/science.aaa9375",
+  "URL": "https://doi.org/10.1126/science.aaa9375",
+  "lab": {
+   "work": "lab:work/dwork2015",
+   "role": "배경",
+   "supports": [
+    "lab:concept/test-set-reuse"
+   ],
+   "verified": {
+    "title": true,
+    "authors": false,
+    "year": true,
+    "venue": true,
+    "doi": true,
+    "pages": true
+   },
+   "checkedBy": "저자 확인 2026-11-24",
+   "note": "공동 저자 전체 미기재"
+  },
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     11,
+     24
+    ]
+   ]
+  }
+ }
+]
+</script>
+<script type="application/json" id="page-meta">
+{
+ "title": "맞다는 건가, 틀리다는 건가? — 매번 헷갈리는 p-value, 한 번에 이해하기",
+ "series": "연구실 해설 대시보드 · 특별편",
+ "number": "p-value",
+ "creator": [
+  {
+   "name": "안상선",
+   "role": "author"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "date": "2026-11-24",
+ "version": "1.0",
+ "language": [
+  "ko"
+ ],
+ "license": "",
+ "url": "https://adminmrobo.github.io/what_is_p_value_lab/",
+ "about": [
+  "lab:metric/p-value",
+  "lab:concept/null-hypothesis",
+  "lab:metric/false-discovery-rate",
+  "lab:metric/power",
+  "lab:concept/multiple-comparisons",
+  "lab:concept/test-set-reuse"
+ ],
+ "educationalLevel": "입문~중급",
+ "learningResourceType": "interactive explainer",
+ "basedOn": [
+  "osc2015",
+  "asa2016",
+  "greenland2016",
+  "ioannidis2005",
+  "gelman2006",
+  "cumming2008",
+  "recht2019",
+  "breiman2001",
+  "dwork2015"
+ ],
+ "suggestedCitation": "안상선 (2026). 맞다는 건가, 틀리다는 건가? — 매번 헷갈리는 p-value, 한 번에 이해하기. 연구실 해설 대시보드 · 특별편, v1.0."
+}
+</script>

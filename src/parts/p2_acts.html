@@ -1,0 +1,166 @@
+<section class="level" id="act1">
+  <div class="wrap">
+    <span class="actno a1">1막</span>
+    <h2>세 사람이 읽은 p = 0.03</h2>
+    <p class="lede">인턴 모아가 화분 실험 두 개를 끝냈습니다. 결과표를 받은 인턴팀 세 사람이 해석을 시작합니다.</p>
+
+    <div class="tw"><table class="tb">
+      <thead><tr><th style="width:18%">실험</th><th style="width:22%">비교</th><th style="width:26%">4주 뒤 결과</th><th>결과표에 찍힌 숫자</th></tr></thead>
+      <tbody>
+        <tr><td><b>실험 A</b> 새 비료</td><td>새 비료 화분 20개 vs 기존 비료 20개</td><td>평균 키 차이 <b>1.8cm</b>, 표준편차 두 집단 모두 2.5cm</td><td>t = 2.28, <b>p = 0.029</b> (줄여서 0.03) · 양측 · α = 0.05 → “유의함”</td></tr>
+        <tr><td><b>실험 B</b> 새 흙</td><td>새 흙 화분 10개 vs 기존 흙 10개</td><td>평균 키 차이 <b>1.4cm</b>, 표준편차 2.5cm</td><td>t = 1.25, <b>p = 0.23</b> · 양측 · α = 0.05 → “유의하지 않음”</td></tr>
+      </tbody>
+    </table></div>
+    <p style="font-size:13px;color:var(--muted);margin-top:6px">두 실험의 숫자는 이 페이지에서 정한 <span class="jt" data-g="설명용 값">설명용 값</span>입니다. t와 p는 그 값으로 실제로 계산했습니다(①단계에서 손으로 다시 계산합니다).</p>
+
+    <div class="talk">
+      <div class="say" data-who="moa">
+        <img class="who" data-who="moa" data-mood="sparkle" alt="" aria-hidden="true">
+        <div><b class="name">인턴 모아</b><p>비료 실험에서 p = 0.03이 나왔어요! 0.05보다 작으니까 좋은 거 맞죠?</p></div>
+      </div>
+      <div class="say wrong" data-who="sia">
+        <img class="who" data-who="sia" data-mood="explain" alt="" aria-hidden="true">
+        <div><b class="name">인턴 시아</b><p>순서대로 정리할게요. ‘비료는 효과가 없다’는 귀무가설이 맞을 확률이 3%라는 뜻이에요. 그러니까 비료가 효과 있을 확률은 97%예요.</p></div>
+      </div>
+      <div class="say wrong" data-who="asst">
+        <img class="who" data-who="asst" data-mood="report" alt="" aria-hidden="true">
+        <div><b class="name">조수 하루</b><p>유의수준 5%로 판정했으니까, “비료가 효과 있다”는 이 결론이 틀렸을 가능성은 5% 이하예요. 보고서에 그렇게 적을게요.</p></div>
+      </div>
+      <div class="say wrong" data-who="moa">
+        <img class="who" data-who="moa" data-mood="cry" alt="" aria-hidden="true">
+        <div><b class="name">인턴 모아</b><p>그런데 흙 실험은 p = 0.23이래요… 유의하지 않으니까 새 흙은 효과가 없는 거네요. 다 버려야겠어요.</p></div>
+      </div>
+    </div>
+
+    <div class="myths">
+      <div class="myth">
+        <div class="hd"><img data-who="sia" data-mood="explain" alt=""><div><b style="color:var(--c-sia)">오해 1 · 인턴 시아</b><span>p를 가설의 확률로 읽기</span></div></div>
+        <p class="qt">“귀무가설이 맞을 확률이 3%, 효과가 있을 확률이 97%.”</p>
+        <p class="fix">바로잡는 곳 → <a href="#lv1">① 귀무가설의 세계</a></p>
+      </div>
+      <div class="myth">
+        <div class="hd"><img data-who="asst" data-mood="report" alt=""><div><b style="color:var(--c-asst)">오해 2 · 조수 하루</b><span>α를 결론의 오류율로 읽기</span></div></div>
+        <p class="qt">“5%로 판정했으니 이 결론이 틀릴 가능성은 5% 이하.”</p>
+        <p class="fix">바로잡는 곳 → <a href="#lv2">② 5% 경보</a>, <a href="#lv3">③ 1,000개 연구</a></p>
+      </div>
+      <div class="myth">
+        <div class="hd"><img data-who="moa" data-mood="cry" alt=""><div><b style="color:var(--c-moa)">오해 3 · 인턴 모아</b><span>“유의하지 않다”를 “효과 없다”로 읽기</span></div></div>
+        <p class="qt">“p = 0.23이니까 새 흙은 효과가 없다.”</p>
+        <p class="fix">바로잡는 곳 → <a href="#lv4">④ 못 잡은 효과</a></p>
+      </div>
+    </div>
+
+    <div class="say" data-who="doc">
+      <img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true">
+      <div><b class="name">박사</b><p>여기서 바로 답을 말하지 않겠습니다. 아래 문제를 먼저 골라 보세요. 틀려도 괜찮습니다. 처음엔 다들 여기서 오래 봅니다.</p></div>
+    </div>
+    <div class="quiz" data-quiz="act1"></div>
+  </div>
+</section>
+
+<section class="level" id="act2">
+  <div class="wrap">
+    <span class="actno">2막</span>
+    <h2>“우리를 NPC라고 무시하는 거야?”</h2>
+    <p class="lede">회의실 구석에서 듣고만 있던 실루엣 세 사람이 일어섭니다. 이름도 얼굴도 공개되지 않은 미공개 X1~X3입니다.</p>
+
+    <div class="talk">
+      <div class="say" data-who="x1">
+        <img class="who" data-who="x1" data-mood="e03" alt="" aria-hidden="true">
+        <div><b class="name">미공개 X1</b><p>잠깐. 우리가 말이 없다고 배경 NPC인 줄 알았어? 듣고 있었는데 셋 다 틀렸어. 제대로 알려 줄게.</p></div>
+      </div>
+      <div class="say wrong" data-who="x1">
+        <img class="who" data-who="x1" data-mood="e16" alt="" aria-hidden="true">
+        <div><b class="name">미공개 X1</b><p>p는 효과의 크기야. 0.03보다 0.0004가 나왔으면 비료 효과가 훨씬 큰 거지. 숫자가 작을수록 대단한 거야.</p></div>
+      </div>
+      <div class="say wrong" data-who="x2">
+        <img class="who" data-who="x2" data-mood="e16" alt="" aria-hidden="true">
+        <div><b class="name">미공개 X2</b><p>그리고 p = 0.03이면, 같은 실험을 다시 해도 97% 확률로 또 유의하게 나와. 1에서 p를 뺀 게 재현될 확률이니까.</p></div>
+      </div>
+      <div class="say wrong" data-who="x3">
+        <img class="who" data-who="x3" data-mood="e16" alt="" aria-hidden="true">
+        <div><b class="name">미공개 X3</b><p>규칙은 간단해. 0.049면 합격, 0.051이면 불합격. 흙 실험이 떨어졌으면 키 말고 잎 수, 줄기 굵기, 색… 스무 가지쯤 재 봐. 하나는 걸리니까 그걸 보고하면 돼.</p></div>
+      </div>
+    </div>
+
+    <div class="myths">
+      <div class="myth x">
+        <div class="hd"><img data-who="x1" data-mood="e16" alt=""><div><b>오해 4 · 미공개 X1</b><span>p를 효과 크기로 읽기</span></div></div>
+        <p class="qt">“p가 작을수록 효과가 크다.”</p>
+        <p class="fix">바로잡는 곳 → <a href="#lv5">⑤ 효과 크기와 표본 크기</a></p>
+      </div>
+      <div class="myth x">
+        <div class="hd"><img data-who="x2" data-mood="e16" alt=""><div><b>오해 5 · 미공개 X2</b><span>1 − p를 재현 확률로 읽기</span></div></div>
+        <p class="qt">“p = 0.03이면 다시 해도 97% 확률로 유의하다.”</p>
+        <p class="fix">바로잡는 곳 → <a href="#lv6">⑥ 재현과 다중 비교</a></p>
+      </div>
+      <div class="myth x">
+        <div class="hd"><img data-who="x3" data-mood="e16" alt=""><div><b>오해 6 · 미공개 X3</b><span>0.05를 문턱으로, 여러 번 재기</span></div></div>
+        <p class="qt">“0.049는 합격, 0.051은 불합격. 스무 개 재면 하나는 걸린다.”</p>
+        <p class="fix">바로잡는 곳 → <a href="#lv5">⑤</a>(문턱), <a href="#lv6">⑥</a>(여러 번 재기)</p>
+      </div>
+    </div>
+
+    <div class="calm">X팀의 말은 인턴팀의 말보다 더 ‘통계 용어처럼’ 들립니다. 그래서 더 위험합니다. 여섯 가지 오해 가운데 적어도 넷은 연구자들 사이에서도 흔한 오해 목록에 그대로 올라 있습니다 <sup>[3]</sup>.</div>
+    <div class="quiz" data-quiz="act2"></div>
+  </div>
+</section>
+
+<section class="level" id="act3">
+  <div class="wrap">
+    <span class="actno a3">3막</span>
+    <h2>말다툼, 그리고 말리는 세 사람</h2>
+
+    <div class="vs2">
+      <div class="team">
+        <h4 style="color:var(--c-sia)">인턴팀</h4>
+        <div class="faces"><img data-who="sia" data-mood="angry" alt=""><img data-who="moa" data-mood="shock" alt=""><img data-who="asst" data-mood="shock" alt=""></div>
+        <p>“저희가 틀렸다면서, 더 이상한 말을 하시잖아요!”</p>
+      </div>
+      <div class="mid">VS</div>
+      <div class="team x">
+        <h4 style="color:var(--c-x)">미공개 X팀</h4>
+        <div class="faces"><img data-who="x1" data-mood="e03" alt=""><img data-who="x2" data-mood="e03" alt=""><img data-who="x3" data-mood="e03" alt=""></div>
+        <p>“우리 말이 훨씬 통계답게 들리잖아. 인정해.”</p>
+      </div>
+    </div>
+
+    <div class="talk">
+      <div class="say" data-who="asst">
+        <img class="who" data-who="asst" data-mood="sigh" alt="" aria-hidden="true">
+        <div><b class="name">조수 하루</b><p>둘 다 숫자는 결과표 그대로인데, 읽는 법만 달라요… 누가 맞는지 저도 모르겠어요.</p></div>
+      </div>
+      <div class="say" data-who="robo">
+        <img class="who" data-who="robo" data-mood="calc" alt="" aria-hidden="true">
+        <div><b class="name">주판봇</b><p>멈춰! 말로 싸우면 이자만 붙는다. 비료가 전혀 효과 없는 세계를 만들어서 실험을 1,000번 돌려 보자. 판정은 숫자가 한다.</p></div>
+      </div>
+      <div class="say" data-who="fly">
+        <img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true">
+        <div><b class="name">초파리 연구원</b><p>그리고 같은 실험을 한 번 더 해 보는 것도. 딱 한 번 나온 숫자를 두고 여섯 명이 싸우는 게 문제야. 한 번 더 하면 p도 바뀌거든.</p></div>
+      </div>
+      <div class="say" data-who="doc">
+        <img class="who" data-who="doc" data-mood="board" alt="" aria-hidden="true">
+        <div><b class="name">박사</b><p>둘 다 좋습니다. 여섯 가지 오해를 일곱 단계에서 하나씩 실험으로 확인하겠습니다. 오해한 분들을 탓하려는 게 아닙니다. 이 숫자는 원래 거꾸로 읽히기 쉽게 생겼어요. 마지막에 제가 한 문장으로 정리하겠습니다.</p></div>
+      </div>
+    </div>
+
+    <h3 id="map">큰 그림 — 일곱 단계가 이어지는 방식</h3>
+    <p class="lede">각 단계는 앞 단계가 남긴 질문에서 시작하고, 자기 한계로 끝나 다음 단계를 부릅니다.</p>
+    <div class="tw"><table class="tb roadmap">
+      <thead><tr><th style="width:7%">단계</th><th style="width:24%">다루는 것</th><th style="width:20%">바로잡는 오해</th><th>이 단계의 한계 — 다음을 부르는 이유</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#lv1">①</a></td><td>귀무가설의 세계를 만들어 p를 직접 세어 보기</td><td>오해 1 (시아)</td><td>p 하나의 뜻은 알았지만, “0.05로 판정한다”는 규칙이 무엇을 보장하는지는 아직 모른다</td></tr>
+        <tr><td><a href="#lv2">②</a></td><td>효과 없는 세계의 p 분포와 5% 경보(α)</td><td>오해 2 앞부분 (하루)</td><td>α는 ‘효과가 없을 때’의 경보율이다. 현실에는 효과가 있는 실험과 없는 실험이 섞여 있다</td></tr>
+        <tr><td><a href="#lv3">③</a></td><td>연구 1,000개 — 유의한 결과 중 가짜는 몇 개</td><td>오해 2 뒷부분 (하루)</td><td>진짜 효과를 놓치는 쪽(검정력)이 결과를 크게 좌우한다는 것이 드러난다</td></tr>
+        <tr><td><a href="#lv4">④</a></td><td>검정력 — 유의하지 않아도 효과는 있을 수 있다</td><td>오해 3 (모아)</td><td>표본을 키우면 잘 잡히지만, 아주 작은 효과까지 ‘유의’가 된다</td></tr>
+        <tr><td><a href="#lv5">⑤</a></td><td>효과 크기와 표본 크기, 0.049와 0.051</td><td>오해 4 (X1), 오해 6 앞부분 (X3)</td><td>한 번의 실험 안에서 읽는 법은 정리됐다. 그런데 같은 실험을 다시 하면?</td></tr>
+        <tr><td><a href="#lv6">⑥</a></td><td>재현 버튼과 다트 스무 개</td><td>오해 5 (X2), 오해 6 뒷부분 (X3)</td><td>같은 함정이 AI 모델 평가에도 있다. 둘은 무엇이 같고 다른가</td></tr>
+        <tr><td><a href="#lv7">⑦</a></td><td>훈련·테스트 세트(AI)와 모집단·표본(통계)</td><td>모두</td><td>어느 검증도 ‘표본이 현실을 대표한다’는 가정 없이 현실을 보장하지 못한다</td></tr>
+      </tbody>
+    </table></div>
+    <div class="say" data-who="fly">
+      <img class="who" data-who="fly" data-mood="clip" alt="" aria-hidden="true">
+      <div><b class="name">초파리 연구원</b><p>①단계 모형은 꼭 직접 돌려 봐. 거기서 ‘무엇을 전제로 센 확률인지’를 손으로 느끼면, 나머지 여섯 개는 거의 저절로 풀려.</p></div>
+    </div>
+  </div>
+</section>

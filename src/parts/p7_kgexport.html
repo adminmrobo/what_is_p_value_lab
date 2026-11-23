@@ -1,0 +1,109 @@
+<section class="level" id="kg">
+  <div class="wrap">
+    <h2>지식 색인 — 이 페이지에서 찾아보기</h2>
+    <p class="lede">페이지에 나온 개념·방법·주장·용어·질문을 검색하고, 설명이 있는 자리로 바로 갈 수 있습니다.</p>
+    <div class="kgbar">
+      <input type="search" id="kgq" placeholder="예: 검정력, p-value, 다중 비교" aria-label="지식 색인 검색">
+      <button class="bt" id="kgclear">지우기</button>
+    </div>
+    <div class="kgchips" id="kgchips" role="group" aria-label="종류 고르기"></div>
+    <div class="kglist" id="kglist" aria-live="polite"></div>
+    <h3>개념이 이어지는 경로</h3>
+    <div class="flow" id="kgpath"></div>
+    <h3>관계 지도</h3>
+    <div class="cwrap"><canvas id="kggraph" height="340" aria-label="개념 사이의 관계를 점과 화살표로 그린 지도."></canvas></div>
+    <h3>열린 질문</h3>
+    <div id="kgopen"></div>
+    <div class="files" style="margin-top:14px">
+      <button class="bt" id="kgjson">지식 그래프 JSON</button>
+      <button class="bt" id="kgmmd">Mermaid</button>
+      <span style="font-size:12.5px;color:var(--muted);align-self:center">전체 내보내기는 아래 꾸러미에서</span>
+    </div>
+    <div class="kgstat" id="kgstat"></div>
+  </div>
+</section>
+
+<section class="level" id="export">
+  <div class="wrap">
+    <h2>온톨로지·서지 꾸러미 — 이 페이지의 지식을 가져가기</h2>
+    <section class="kpis" id="expkpi"></section>
+
+    <div class="exp">
+      <div class="expcard">
+        <h4>이 페이지 인용하기</h4>
+        <div class="kgchips" id="citefmt" role="group" aria-label="인용 형식"></div>
+        <div class="cite" id="citeout"></div>
+        <button class="bt" id="citecopy">복사</button>
+        <span id="citemsg" style="font-size:12.5px;color:var(--muted);margin-left:8px"></span>
+      </div>
+
+      <div class="expcard">
+        <h4>참고문헌</h4>
+        <div id="reflist"></div>
+      </div>
+
+      <div class="expcard">
+        <h4>범위와 형식 고르기</h4>
+        <div class="kgchips" id="scope" role="group" aria-label="내보낼 범위"></div>
+        <div class="files" id="filebtns"></div>
+        <p style="font-size:12.5px;color:var(--muted);margin:10px 0 0">꾸러미는 외부 라이브러리 없이 페이지 안에서 압축 없는 ZIP으로 만듭니다. 브라우저 저장소를 쓰지 않습니다.</p>
+      </div>
+
+      <div class="expcard">
+        <h4>확인 필요 목록 — 사람이 채울 일</h4>
+        <div id="todolist"></div>
+      </div>
+    </div>
+
+    <div class="say" data-who="asst" style="margin-top:18px">
+      <img class="who" data-who="asst" data-mood="report" alt="" aria-hidden="true">
+      <div><b class="name">조수 하루</b><p id="expSay">출처 없는 주장은 꾸러미에 넣지 않았어요.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h3 style="margin-top:0">출처</h3>
+    <ol>
+      <li id="fn1">재현 사업 — Open Science Collaboration. “Estimating the reproducibility of psychological science.” <i>Science</i> 349(6251): aac4716 (2015). 심리학 연구 100편을 다시 했을 때 원래 97%가 유의했던 결과가 재현에서는 36%만 유의했고, 재현된 효과 크기는 대체로 원래의 절반 이하였다고 보고했습니다. <a href="https://doi.org/10.1126/science.aac4716" target="_blank" rel="noopener">DOI</a></li>
+      <li id="fn2">미국통계학회 성명 — Wasserstein RL, Lazar NA. “The ASA's statement on p-values: context, process, and purpose.” <i>The American Statistician</i> 70(2): 129–133 (2016). p값이 가설이 참일 확률이 아니며, 효과의 크기나 중요성을 재지 않고, 결론을 문턱 통과 여부만으로 내리지 말며, 투명한 전체 보고가 필요하다는 원칙 여섯 가지를 담았습니다. <a href="https://doi.org/10.1080/00031305.2016.1154108" target="_blank" rel="noopener">DOI</a></li>
+      <li id="fn3">흔한 오해 목록 — Greenland S, Senn SJ, Rothman KJ, Carlin JB, Poole C, Goodman SN, Altman DG. “Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations.” <i>European Journal of Epidemiology</i> 31: 337–350 (2016). <a href="https://doi.org/10.1007/s10654-016-0149-3" target="_blank" rel="noopener">DOI</a></li>
+      <li id="fn4">거짓 발견의 계산 틀 — Ioannidis JPA. “Why most published research findings are false.” <i>PLoS Medicine</i> 2(8): e124 (2005). 사전 비율·검정력·α로 유의한 결과가 참일 비율을 계산하는 틀. 이 페이지의 ③단계와 대결은 그 계산을 단순하게 옮겼습니다. <a href="https://doi.org/10.1371/journal.pmed.0020124" target="_blank" rel="noopener">DOI</a></li>
+      <li id="fn5">문턱의 함정 — Gelman A, Stern H. “The difference between ‘significant’ and ‘not significant’ is not itself statistically significant.” <i>The American Statistician</i> 60(4): 328–331 (2006). <a href="https://doi.org/10.1198/000313006X152649" target="_blank" rel="noopener">DOI</a></li>
+      <li id="fn6">p값의 흔들림 — Cumming G. “Replication and p intervals.” <i>Perspectives on Psychological Science</i> 3(4): 286–300 (2008). <a href="https://doi.org/10.1111/j.1745-6924.2008.00079.x" target="_blank" rel="noopener">DOI</a></li>
+      <li id="fn7">새 시험지에서의 정확도 하락 — Recht B, Roelofs R, Schmidt L, Shankar V. “Do ImageNet classifiers generalize to ImageNet?” <i>ICML 2019</i>, PMLR 97: 5389–5400. CIFAR-10에서 3~15%p, ImageNet에서 11~14%p 하락을 보고했고, 원인을 주로 조금 더 어려운 이미지로의 분포 변화에서 찾았습니다. <a href="https://proceedings.mlr.press/v97/recht19a.html" target="_blank" rel="noopener">원문</a></li>
+      <li id="fn8">두 문화 — Breiman L. “Statistical modeling: the two cultures.” <i>Statistical Science</i> 16(3): 199–231 (2001). <a href="https://doi.org/10.1214/ss/1009213726" target="_blank" rel="noopener">DOI</a></li>
+      <li id="fn9">시험지를 다시 쓰는 문제 — Dwork C 외. “The reusable holdout: preserving validity in adaptive data analysis.” <i>Science</i> 349(6248): 636–638 (2015). <a href="https://doi.org/10.1126/science.aaa9375" target="_blank" rel="noopener">DOI</a></li>
+    </ol>
+
+    <h3>이 페이지에서 ‘예시값·설명용 모형’인 것</h3>
+    <div class="fnote">
+      <ol>
+        <li>화분 실험 A·B의 평균 차이·표준편차·화분 수는 이 페이지에서 정한 예시값입니다. t와 p, 구간은 그 값으로 계산했습니다.</li>
+        <li>①~⑦단계와 대결의 모든 모의실험 자료는 시드를 고정한 난수로 만든 설명용 모형이며, 실제 측정값이 아닙니다.</li>
+        <li>③단계와 대결의 기저율(10%·50%)과 검정력(80%)은 계산을 보여 주기 위한 예시값입니다. 실제 분야의 기저율은 알려져 있지 않은 경우가 많습니다.</li>
+        <li>⑥단계의 재현 확률은 “참 효과가 관측된 크기와 같다”는 가장 유리한 가정에서 계산했습니다.</li>
+        <li>⑦단계의 모델 20개와 시험지 200문항은 설명용 모형입니다.</li>
+      </ol>
+    </div>
+
+    <h3>표기와 가정</h3>
+    <div class="fnote">
+      검정은 모두 양측이고 α는 화면에 표시된 값입니다. 두 집단 t 검정은 두 집단의 표준편차가 같다고 보는 합동 분산을 썼습니다. 검정력과 재현 확률의 손계산은 정규분포 근사이고, 모형 안의 p는 t 분포로 계산합니다. 기준 시점은 2026-11-24입니다.
+    </div>
+
+    <div class="fnote" style="margin-top:22px;padding-top:16px;border-top:1px solid var(--rule)">
+      글 · <b>안상선</b> (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">소개</a>) · (주)M-Robo 대표<br>
+      연구실 해설 대시보드 · 특별편 p-value · v1.0 · 2026-11-24<br>
+      이 페이지는 교육용입니다. 캐릭터(박사·조수 하루·초파리 연구원·주판봇·인턴 시아·인턴 모아·미공개 X1~X3)의 이름·설정·그림의 저작권은 저자에게 있습니다.
+    </div>
+  </div>
+</footer>
+
+<div id="tip" role="tooltip"></div>
+<div id="study" aria-live="polite">
+  <span id="stRead">읽은 곳 0%</span>
+  <span id="stQuiz">퀴즈 0/0</span>
+  <button class="gb" id="stGloss">밑줄: 핵심</button>
+</div>

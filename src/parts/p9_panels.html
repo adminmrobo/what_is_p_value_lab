@@ -1,0 +1,474 @@
+<script>
+/* =====================================================================
+   실험 패널 (①~⑦단계, 대결) — 모든 난수는 시드 고정
+   ===================================================================== */
+(function(){
+'use strict';
+var L=window.LAB;
+var INK='#16212b',MUT='#5b6874',RULE='#d5dbe2',ACC='#4a6a96',RED='#c9302c',GRN='#13733a',AMB='#a35c00',PAN='#f6f8fa';
+var FONT='"IBM Plex Sans KR",system-ui,sans-serif';
+function $(id){return document.getElementById(id);}
+function txt(ctx,s,x,y,col,size,align,weight){ctx.fillStyle=col||MUT;ctx.font=(weight||'500')+' '+(size||11)+'px '+FONT;
+  ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillText(s,x,y);}
+function grid(ctx,W,H){ctx.save();ctx.strokeStyle='rgba(22,33,43,.05)';ctx.lineWidth=1;
+  for(var x=0;x<W;x+=24){ctx.beginPath();ctx.moveTo(x+.5,0);ctx.lineTo(x+.5,H);ctx.stroke();}
+  for(var y=0;y<H;y+=24){ctx.beginPath();ctx.moveTo(0,y+.5);ctx.lineTo(W,y+.5);ctx.stroke();}ctx.restore();}
+function dash(ctx,x1,y1,x2,y2,col,w){ctx.save();ctx.strokeStyle=col;ctx.lineWidth=w||1.5;ctx.setLineDash([5,4]);
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore();}
+function line(ctx,x1,y1,x2,y2,col,w){ctx.strokeStyle=col;ctx.lineWidth=w||1;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
+function sgn(v){var t=(v*100).toFixed(1);if(t==='-0.0')t='0.0';return (t.charAt(0)==='-'?'−'+t.slice(1):'+'+t)+'%p';}
+function pct(v,d){return (v*100).toFixed(d===undefined?1:d)+'%';}
+function press(btns,on){btns.forEach(function(b){b.setAttribute('aria-pressed',b===on?'true':'false');});}
+/* 두 집단 t 검정 (합동 분산) */
+function ttest(r,n,delta,sd){
+  var sa=0,sb=0,qa=0,qb=0,i,v;
+  for(i=0;i<n;i++){v=delta+sd*L.gauss(r);sa+=v;qa+=v*v;}
+  for(i=0;i<n;i++){v=sd*L.gauss(r);sb+=v;qb+=v*v;}
+  var ma=sa/n,mb=sb/n,va=(qa-n*ma*ma)/(n-1),vb=(qb-n*mb*mb)/(n-1);
+  var sp=Math.sqrt((va+vb)/2),se=sp*Math.sqrt(2/n),t=(ma-mb)/se;
+  return {diff:ma-mb,se:se,t:t,p:L.tp2(t,2*n-2)};
+}
+
+/* =========================== ① 귀무가설 세계 =========================== */
+function P1(){
+  var c=$('c1'),cb=$('c1b'),r=L.rng(101),T=[],queue=0,tobs=2.28,last=null,N=20,SD=2.5,DF=38;
+  var B0=-5,BW=0.25,NB=40;
+  function one(){
+    var a=[],b=[],sa=0,sb=0,qa=0,qb=0,i,v;
+    for(i=0;i<N;i++){v=SD*L.gauss(r);a.push(v);sa+=v;qa+=v*v;}
+    for(i=0;i<N;i++){v=SD*L.gauss(r);b.push(v);sb+=v;qb+=v*v;}
+    var ma=sa/N,mb=sb/N,va=(qa-N*ma*ma)/(N-1),vb=(qb-N*mb*mb)/(N-1);
+    var t=(ma-mb)/(Math.sqrt((va+vb)/2)*Math.sqrt(2/N));
+    T.push(t);last={a:a,b:b,ma:ma,mb:mb,t:t};
+  }
+  function dens(t){/* t 분포 밀도, 자유도 38 */
+    var v=DF;return Math.exp(lgm((v+1)/2)-lgm(v/2))/Math.sqrt(v*Math.PI)*Math.pow(1+t*t/v,-(v+1)/2);}
+  function lgm(x){/* 정수·반정수 감마의 로그 — 스털링 근사로 충분 */
+    return (x-0.5)*Math.log(x)-x+0.5*Math.log(2*Math.PI)+1/(12*x)-1/(360*x*x*x);}
+  function draw(){
+    var H=270,W=L.fit(c,H),x=c.getContext('2d');grid(x,W,H);
+    var ml=34,mr=14,mt=34,mb=34,pw=W-ml-mr,ph=H-mt-mb;
+    var cnt=new Array(NB).fill(0);
+    T.forEach(function(t){var k=Math.floor((t-B0)/BW);if(k>=0&&k<NB)cnt[k]++;});
+    var n=T.length,maxTheo=n*BW*dens(0),ymax=Math.max(10,maxTheo*1.15,Math.max.apply(null,cnt)*1.1);
+    function X(t){return ml+(t-B0)/(NB*BW)*pw;}
+    function Y(v){return mt+ph-v/ymax*ph;}
+    for(var k=0;k<NB;k++){
+      var lo=B0+k*BW,mid=lo+BW/2,out=Math.abs(mid)>=tobs;
+      x.fillStyle=out?'rgba(201,48,44,.85)':'#b9c3ce';
+      var h=cnt[k]/ymax*ph;x.fillRect(X(lo)+1,mt+ph-h,pw/NB-2,h);
+    }
+    if(n>0){x.strokeStyle=ACC;x.lineWidth=2;x.beginPath();
+      for(var i=0;i<=200;i++){var tt=B0+i*(NB*BW)/200,yy=Y(n*BW*dens(tt));i?x.lineTo(X(tt),yy):x.moveTo(X(tt),yy);}x.stroke();}
+    line(x,ml,mt+ph+.5,ml+pw,mt+ph+.5,'#8e99a6');
+    [-4,-2,0,2,4].forEach(function(t){txt(x,String(t),X(t),mt+ph+12,MUT,11,'center');});
+    txt(x,'t (효과 없는 세계에서 나온 값)',ml+pw/2,H-8,MUT,11,'center');
+    dash(x,X(tobs),mt-6,X(tobs),mt+ph,RED,1.6);dash(x,X(-tobs),mt-6,X(-tobs),mt+ph,RED,1.6);
+    txt(x,'관측 +'+tobs.toFixed(2),X(tobs)+4,mt-14,RED,11,'left','700');
+    txt(x,'−'+tobs.toFixed(2),X(-tobs)-4,mt-14,RED,11,'right','700');
+    if(!n)txt(x,'아직 실험을 돌리지 않았습니다',ml+pw/2,mt+ph/2,MUT,13,'center');
+    L.stamp(x,W,'설명용 모형 · 실제 데이터 아님');
+  }
+  function drawPots(){
+    var H=150,W=L.fit(cb,H),x=cb.getContext('2d');grid(x,W,H);
+    var base=H-28,gap=(W-60)/40;
+    txt(x,'새 비료 20개',30+gap*10,H-10,GRN,11,'center','700');
+    txt(x,'기존 비료 20개',30+gap*30,H-10,MUT,11,'center','700');
+    if(!last){txt(x,'실험을 한 번 돌리면 화분이 자랍니다',W/2,H/2-10,MUT,12,'center');return;}
+    var sc=7;
+    function pot(i,v,col){var cx=30+gap*(i+0.5),hh=Math.max(4,40+v*sc);
+      x.fillStyle='#b36b3c';x.fillRect(cx-5,base,10,8);
+      x.fillStyle=col;x.fillRect(cx-1,base-hh,2,hh);x.fillRect(cx-4,base-hh,3,2);x.fillRect(cx+1,base-hh+3,3,2);}
+    last.a.forEach(function(v,i){pot(i,v,GRN);});
+    last.b.forEach(function(v,i){pot(i+20,v,'#6f8f7a');});
+    var ya=base-(40+last.ma*sc),yb=base-(40+last.mb*sc);
+    dash(x,30,ya,30+gap*20,ya,GRN,1.2);dash(x,30+gap*20,yb,30+gap*40,yb,MUT,1.2);
+    txt(x,'이번 실험 t = '+last.t.toFixed(2),W-10,14,INK,12,'right','700');
+  }
+  function upd(){
+    var n=T.length,k=0;T.forEach(function(t){if(Math.abs(t)>=tobs)k++;});
+    var pt=L.tp2(tobs,DF);
+    L.kpi($('k1'),[
+      {k:'돌린 실험 수',v:L.num(n),c:'s',n:'모두 효과 0인 세계'},
+      {k:'|t| ≥ '+tobs.toFixed(2)+'인 실험',v:L.num(k)+'번',c:'r',n:'빨간 막대'},
+      {k:'모의실험 비율',v:n?(k/n).toFixed(3):'—',c:'a',n:'세어서 얻은 p'},
+      {k:'이론 p (t 분포)',v:pt.toFixed(3),c:'g',n:'자유도 38, 양측'}]);
+    $('eq1').innerHTML='<b>p</b> = P( |T| ≥ '+tobs.toFixed(2)+' &nbsp;|&nbsp; 효과 없음 ) ≈ '+(n?L.num(k)+' ÷ '+L.num(n)+' = '+(k/n).toFixed(3):'—')+' &nbsp;·&nbsp; 이론값 <i>'+pt.toFixed(3)+'</i>';
+    var ins;
+    if(!n)ins='<p class="a">‘1,000번 한꺼번에’를 눌러 효과 없는 세계의 실험을 모아 보세요.</p>';
+    else if(n<200)ins='<p class="a">아직 '+n+'번이라 비율이 흔들립니다. 더 모아 보세요. 지금까지 '+k+'번이 관측값보다 바깥쪽이었습니다.</p>';
+    else ins='<p class="g">효과가 없는 세계에서도 '+L.num(n)+'번 중 '+L.num(k)+'번('+(k/n*100).toFixed(1)+'%)은 이만큼 큰 차이가 나왔습니다. 이것이 p입니다.</p>'+
+      '<p class="r">이 '+L.num(n)+'번은 전부 “효과 없음”을 전제로 만들었습니다. 그러니 이 비율은 “효과 없음이 맞을 확률”이 될 수 없습니다.</p>';
+    $('ins1').innerHTML=ins;
+  }
+  function refresh(){draw();drawPots();upd();}
+  $('b1one').onclick=function(){one();refresh();};
+  $('b1hund').onclick=function(){if(L.reduce){for(var i=0;i<100;i++)one();refresh();}else queue+=100;};
+  $('b1k').onclick=function(){if(L.reduce){for(var i=0;i<1000;i++)one();refresh();}else queue+=1000;};
+  $('b1reset').onclick=function(){T=[];last=null;queue=0;r=L.rng(101);refresh();};
+  $('s1t').oninput=function(){tobs=+this.value;$('v1t').textContent=tobs.toFixed(2);refresh();};
+  L.addMod(c,function(dt){
+    if(queue>0){var m=Math.min(queue,dt?45:queue);for(var i=0;i<m;i++)one();queue-=m;refresh();}
+    else if(!dt)refresh();
+  });
+  L.addMod(cb,function(dt){if(!dt)drawPots();});
+}
+
+/* =========================== ② p값 분포 =========================== */
+function P2(){
+  var c=$('c2'),d=0,n=20,P=[],run=0;
+  function go(){
+    var r=L.rng(202+run*7);run++;P=[];
+    for(var i=0;i<1000;i++)P.push(ttest(r,n,d,1).p);
+    upd();draw();
+  }
+  function draw(){
+    var H=250,W=L.fit(c,H),x=c.getContext('2d');grid(x,W,H);
+    var ml=40,mr=14,mt=30,mb=34,pw=W-ml-mr,ph=H-mt-mb,cnt=new Array(20).fill(0);
+    P.forEach(function(p){var k=Math.min(19,Math.floor(p/0.05));cnt[k]++;});
+    var ymax=Math.max(80,Math.max.apply(null,cnt)*1.1);
+    for(var k=0;k<20;k++){var h=cnt[k]/ymax*ph;
+      x.fillStyle=k===0?(d===0?'rgba(201,48,44,.85)':'rgba(19,115,58,.85)'):'#b9c3ce';
+      x.fillRect(ml+k*pw/20+1,mt+ph-h,pw/20-2,h);}
+    var y50=mt+ph-50/ymax*ph;dash(x,ml,y50,ml+pw,y50,ACC,1.3);
+    txt(x,'50개 (평평할 때 막대 하나)',ml+pw-4,y50-9,ACC,11,'right','700');
+    line(x,ml,mt+ph+.5,ml+pw,mt+ph+.5,'#8e99a6');
+    [0,0.25,0.5,0.75,1].forEach(function(v){txt(x,String(v),ml+v*pw,mt+ph+12,MUT,11,'center');});
+    txt(x,'p값',ml+pw/2,H-8,MUT,11,'center');
+    txt(x,cnt[0]+'',ml+pw/40,mt+ph-cnt[0]/ymax*ph-8,k===0?RED:INK,11,'center','700');
+    L.stamp(x,W,'설명용 모형 · 실제 데이터 아님');
+  }
+  function theo(){
+    if(d===0)return 0.05;
+    var df=2*n-2,tc=L.tcrit2(0.05,df),nc=d*Math.sqrt(n/2);
+    return L.Phi(nc-tc)+L.Phi(-nc-tc);
+  }
+  function upd(){
+    var s=0,m=0;P.forEach(function(p){if(p<0.05)s++;m+=p;});
+    var th=theo();
+    L.kpi($('k2'),[
+      {k:'p &lt; 0.05인 실험',v:L.num(s)+'번',c:d===0?'r':'g',n:'1,000번 중'},
+      {k:'모의실험 비율',v:pct(s/1000),c:'a',n:d===0?'잘못 울린 경보':'잡아낸 비율'},
+      {k:d===0?'이론값 α':'이론값 검정력 (근사)',v:pct(th),c:'s',n:d===0?'효과 0이면 α 그대로':'효과 '+d.toFixed(2)+', 화분 '+n+'개씩'},
+      {k:'p의 평균',v:(m/1000).toFixed(2),c:'',n:d===0?'고르게 흩어지면 0.5 근처':'효과가 있으면 작아진다'}]);
+    $('eq2').innerHTML=d===0?'<b>α</b> = P( p &lt; 0.05 &nbsp;|&nbsp; 효과 없음 ) ≈ '+s+' ÷ 1,000 = '+(s/1000).toFixed(3):
+      '<b>검정력</b> = P( p &lt; 0.05 &nbsp;|&nbsp; 효과 d = '+d.toFixed(2)+' ) ≈ '+s+' ÷ 1,000 = '+(s/1000).toFixed(3);
+    $('ins2').innerHTML=d===0?
+      '<p class="r">효과가 0인데도 '+s+'번이 “유의”로 울렸습니다. 막대가 평평하다는 것은 p가 0~1에 고르게 흩어진다는 뜻이고, 그래서 맨 왼쪽에는 약 5%가 들어갑니다.</p><p class="a">이 5%는 “효과가 없을 때 울리는 비율”입니다. 울린 경보가 틀렸을 확률이 아닙니다.</p>':
+      '<p class="g">효과가 있으니 막대가 왼쪽으로 몰립니다. 맨 왼쪽 막대의 비율 '+pct(s/1000)+'는 이제 α가 아니라 검정력입니다.</p><p class="a">결과표에 찍힌 “p &lt; 0.05” 하나만으로는 이 실험이 위 두 세계 가운데 어디서 왔는지 알 수 없습니다.</p>';
+  }
+  $('s2d').oninput=function(){d=+this.value;$('v2d').textContent=d.toFixed(2);go();};
+  $('s2n').oninput=function(){n=+this.value;$('v2n').textContent=n;go();};
+  $('b2run').onclick=go;
+  go();
+  L.addMod(c,function(dt){if(!dt)draw();});
+}
+
+/* =========================== ③ 연구 1,000개 =========================== */
+function P3(){
+  var c=$('c3'),pi=0.10,pw=0.80,al=0.05,btns=[].slice.call(document.querySelectorAll('[data-a3]'));
+  function counts(){var N1=Math.round(1000*pi),N0=1000-N1,TP=Math.round(N1*pw),FP=Math.round(N0*al);
+    return {N1:N1,N0:N0,TP:TP,FN:N1-TP,FP:FP,TN:N0-FP};}
+  function draw(){
+    var H=380,W=L.fit(c,H),x=c.getContext('2d');
+    var C=counts(),cols=40,rows=25,cw=Math.min((W-20)/cols,(H-40)/rows),ox=(W-cw*cols)/2,oy=30;
+    var seq=[];var i;
+    for(i=0;i<C.TP;i++)seq.push('TP');for(i=0;i<C.FN;i++)seq.push('FN');
+    for(i=0;i<C.FP;i++)seq.push('FP');for(i=0;i<C.TN;i++)seq.push('TN');
+    seq.forEach(function(s,k){var cx=ox+(k%cols+.5)*cw,cy=oy+(Math.floor(k/cols)+.5)*cw,rr=cw*0.36;
+      x.beginPath();x.arc(cx,cy,rr,0,Math.PI*2);
+      if(s==='TP'){x.fillStyle=GRN;x.fill();}
+      else if(s==='FP'){x.fillStyle=RED;x.fill();}
+      else if(s==='FN'){x.fillStyle='#fff';x.fill();x.strokeStyle=AMB;x.lineWidth=1.6;x.stroke();}
+      else{x.fillStyle='#d5dbe2';x.fill();}
+    });
+    txt(x,'과제 1,000개 — 진짜 효과 '+C.N1+'개 · 효과 없음 '+C.N0+'개',10,14,INK,12,'left','700');
+    L.stamp(x,W,'예시값 · 기대 개수로 배치');
+  }
+  function upd(){
+    var C=counts(),S=C.TP+C.FP,f=S?C.FP/S:0;
+    $('v3pi').textContent=Math.round(pi*100)+'%';$('v3pw').textContent=Math.round(pw*100)+'%';
+    L.kpi($('k3'),[
+      {k:'‘유의’ 결과',v:L.num(S)+'개',c:'s',n:'초록 + 빨강'},
+      {k:'진짜 발견',v:L.num(C.TP)+'개',c:'g',n:'효과 있음 '+C.N1+' × '+pw.toFixed(2)},
+      {k:'가짜 경보',v:L.num(C.FP)+'개',c:'r',n:'효과 없음 '+C.N0+' × '+al},
+      {k:'‘유의’ 중 가짜 비율',v:pct(f),c:'a',n:'α '+al+'와 비교해 보세요'}]);
+    $('eq3').innerHTML='<b>가짜 비율</b> = '+C.FP+' ÷ ( '+C.FP+' + '+C.TP+' ) = '+f.toFixed(3);
+    var ins;
+    if(f>0.5)ins='<p class="r">유의한 결과의 절반 넘게('+pct(f)+')가 가짜입니다. 진짜 효과가 드물거나 검정력이 낮으면 이렇게 됩니다.</p>';
+    else if(f>0.15)ins='<p class="a">유의수준은 '+al+'인데, ‘유의’로 나온 것 가운데 '+pct(f)+'가 가짜입니다. “틀릴 가능성 5%”라는 말이 왜 틀렸는지 보이나요?</p>';
+    else ins='<p class="g">진짜 효과가 흔하고 검정력이 높으면 가짜 비율이 '+pct(f)+'로 낮아집니다. 그래도 이 값은 α가 아니라 세 숫자가 함께 정합니다.</p>';
+    $('ins3').innerHTML=ins;
+  }
+  function all(){upd();draw();}
+  $('s3pi').oninput=function(){pi=this.value/100;all();};
+  $('s3pw').oninput=function(){pw=this.value/100;all();};
+  btns.forEach(function(b){b.onclick=function(){al=+b.dataset.a3;press(btns,b);all();};});
+  upd();L.addMod(c,function(dt){if(!dt)draw();});
+}
+
+/* =========================== ④ 검정력 =========================== */
+function P4(){
+  var c=$('c4'),d=0.5,n=10,R=[],run=0,SD=2.5;
+  function go(){var r=L.rng(404+run*13);run++;R=[];
+    var tc=L.tcrit2(0.05,2*n-2);
+    for(var i=0;i<100;i++){var o=ttest(r,n,d*SD,SD);o.lo=o.diff-tc*o.se;o.hi=o.diff+tc*o.se;R.push(o);}
+    upd();draw();}
+  function draw(){
+    var H=320,W=L.fit(c,H),x=c.getContext('2d');grid(x,W,H);
+    var ml=16,mr=16,mt=30,mb=30,pw=W-ml-mr,ph=H-mt-mb,lo=-5,hi=7;
+    function X(v){return ml+(v-lo)/(hi-lo)*pw;}
+    var show=R.slice(0,40),rowH=ph/40;
+    dash(x,X(0),mt-6,X(0),mt+ph,MUT,1.4);txt(x,'0',X(0),mt-14,MUT,11,'center','700');
+    dash(x,X(d*SD),mt-6,X(d*SD),mt+ph,ACC,1.6);txt(x,'참 효과 '+(d*SD).toFixed(2)+'cm',X(d*SD)+4,mt-14,ACC,11,'left','700');
+    show.forEach(function(o,i){var y=mt+(i+.5)*rowH,sig=o.p<0.05;
+      x.strokeStyle=sig?GRN:AMB;x.lineWidth=Math.max(2,rowH*0.45);
+      x.beginPath();x.moveTo(X(Math.max(lo,o.lo)),y);x.lineTo(X(Math.min(hi,o.hi)),y);x.stroke();
+      x.fillStyle=INK;x.fillRect(X(o.diff)-1.5,y-rowH*0.35,3,rowH*0.7);});
+    line(x,ml,mt+ph+.5,ml+pw,mt+ph+.5,'#8e99a6');
+    [-4,-2,0,2,4,6].forEach(function(v){txt(x,v+'cm',X(v),mt+ph+12,MUT,10.5,'center');});
+    L.stamp(x,W,'설명용 모형 · 실제 데이터 아님');
+  }
+  function upd(){
+    var s=0,w=0;R.forEach(function(o){if(o.p<0.05)s++;w+=o.hi-o.lo;});
+    var df=2*n-2,tc=L.tcrit2(0.05,df),nc=d*Math.sqrt(n/2),th=d===0?0.05:L.Phi(nc-tc)+L.Phi(-nc-tc);
+    L.kpi($('k4'),[
+      {k:'유의한 실험',v:s+' / 100',c:'g',n:'초록 막대 (0을 걸치지 않음)'},
+      {k:'유의 아님',v:(100-s)+' / 100',c:'r',n:d>0?'효과가 있는데 놓침':'효과가 0이라 맞게 지나감'},
+      {k:'이론 검정력 (근사)',v:pct(th,0),c:'s',n:'화분 '+n+'개씩, d = '+d.toFixed(2)},
+      {k:'구간 평균 폭',v:(w/100).toFixed(1)+'cm',c:'a',n:'화분이 늘면 짧아진다'}]);
+    $('eq4').innerHTML='<b>검정력</b> ≈ Φ( '+d.toFixed(2)+' × √('+n+' ÷ 2) − '+tc.toFixed(2)+' ) = Φ( '+(nc-tc).toFixed(2)+' ) ≈ '+th.toFixed(2);
+    $('ins4').innerHTML=d===0?
+      '<p class="a">참 효과를 0으로 두면 초록은 약 5개뿐이고, 그것이 잘못 울린 경보입니다.</p>':
+      (s<50?'<p class="r">효과가 진짜 있는데도 100번 중 '+(100-s)+'번이 “유의하지 않음”이었습니다. 이 실험에서 나온 ‘유의 아님’은 효과가 없다는 증거가 아닙니다.</p><p class="a">화분 수를 64 근처로 올려 보세요.</p>':
+       '<p class="g">이제 100번 중 '+s+'번이 효과를 잡아냅니다. 실험 전에 이 계산으로 필요한 화분 수를 정합니다.</p><p class="a">그래도 '+(100-s)+'번은 놓칩니다. 한 번의 ‘유의 아님’으로 효과를 버리지 않는 이유입니다.</p>');
+  }
+  $('s4d').oninput=function(){d=+this.value;$('v4d').textContent=d.toFixed(2);go();};
+  $('s4n').oninput=function(){n=+this.value;$('v4n').textContent=n;go();};
+  $('b4run').onclick=go;
+  go();L.addMod(c,function(dt){if(!dt)draw();});
+}
+
+/* =========================== ⑤ 효과 크기 vs 표본 크기 =========================== */
+function P5(){
+  var c=$('c5'),cb=$('c5b'),d=0.5,NMIN=5,NMAX=20000,SD=2.5,sl=$('s5n');
+  function toN(v){return Math.round(NMIN*Math.pow(NMAX/NMIN,v/1000));}
+  function toV(n){return Math.round(1000*Math.log(n/NMIN)/Math.log(NMAX/NMIN));}
+  var n=20;sl.value=toV(n);
+  function pOf(dd,nn){return L.tp2(dd*Math.sqrt(nn/2),2*nn-2);}
+  function draw(){
+    var H=270,W=L.fit(c,H),x=c.getContext('2d');grid(x,W,H);
+    var ml=52,mr=16,mt=26,mb=34,pw=W-ml-mr,ph=H-mt-mb,LY=-6;
+    function X(nn){return ml+Math.log(nn/NMIN)/Math.log(NMAX/NMIN)*pw;}
+    function Y(p){var l=Math.max(LY,Math.log10(Math.max(p,1e-12)));return mt+(-l)/(-LY)*ph;}
+    [1,0.1,0.01,0.001,1e-4,1e-5,1e-6].forEach(function(p){var y=Y(p);line(x,ml,y+.5,ml+pw,y+.5,'rgba(22,33,43,.08)');
+      txt(x,p===1e-6?'≤1e-6':(p>=0.001?String(p):p.toExponential(0)),ml-6,y,MUT,10.5,'right');});
+    [5,10,20,50,100,200,500,1000,2000,5000,10000,20000].forEach(function(nn){txt(x,nn>=1000?(nn/1000)+'천':String(nn),X(nn),mt+ph+12,MUT,10.5,'center');});
+    txt(x,'집단별 화분 수 (로그 눈금)',ml+pw/2,H-8,MUT,11,'center');
+    var ya=Y(0.05);dash(x,ml,ya,ml+pw,ya,RED,1.4);txt(x,'p = 0.05',ml+pw-4,ya-9,RED,11,'right','700');
+    x.strokeStyle=ACC;x.lineWidth=2.2;x.beginPath();
+    for(var i=0;i<=240;i++){var v=i/240*1000,nn=NMIN*Math.pow(NMAX/NMIN,v/1000),yy=Y(pOf(d,Math.max(2,nn)));i?x.lineTo(X(nn),yy):x.moveTo(X(nn),yy);}x.stroke();
+    var p=pOf(d,n),cx=X(n),cy=Y(p);
+    x.beginPath();x.arc(cx,cy,6,0,Math.PI*2);x.fillStyle=p<0.05?GRN:AMB;x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.stroke();
+    txt(x,'p = '+L.fmtp(p),Math.min(cx+10,ml+pw-70),cy-12,INK,12,'left','700');
+    txt(x,'효과 크기 d = '+d.toFixed(2)+' 의 곡선',ml+6,mt+4,ACC,11,'left','700');
+    L.stamp(x,W,'설명용 계산');
+  }
+  function drawB(){
+    var H=130,W=L.fit(cb,H),x=cb.getContext('2d');grid(x,W,H);
+    var SE=0.7906,df=38,tc=L.tcrit2(0.05,df),ml=110,mr=20,pw=W-ml-mr,lo=-0.5,hi=3.5;
+    function X(v){return ml+(v-lo)/(hi-lo)*pw;}
+    dash(x,X(0),10,X(0),H-24,MUT,1.3);
+    [{p:0.049,y:40},{p:0.051,y:80}].forEach(function(o){
+      var t=L.tcrit2(o.p,df),diff=t*SE,a=diff-tc*SE,b=diff+tc*SE;
+      x.strokeStyle=o.p<0.05?GRN:AMB;x.lineWidth=8;x.beginPath();x.moveTo(X(a),o.y);x.lineTo(X(b),o.y);x.stroke();
+      x.fillStyle=INK;x.fillRect(X(diff)-1.5,o.y-8,3,16);
+      txt(x,'p = '+o.p.toFixed(3),ml-12,o.y-7,INK,12,'right','700');
+      txt(x,(o.p<0.05?'“유의”':'“유의 아님”'),ml-12,o.y+8,o.p<0.05?GRN:AMB,11,'right','700');
+      txt(x,diff.toFixed(2)+'cm ('+a.toFixed(2)+' ~ '+b.toFixed(2)+')',X(b)+6>W-130?X(a)-6:X(b)+6,o.y,MUT,11,X(b)+6>W-130?'right':'left');
+    });
+    [0,1,2,3].forEach(function(v){txt(x,v+'cm',X(v),H-12,MUT,10.5,'center');});
+  }
+  function upd(){
+    var p=pOf(d,n),diff=d*SD,se=SD*Math.sqrt(2/n),tc=L.tcrit2(0.05,2*n-2);
+    $('v5d').textContent=d.toFixed(2);$('v5n').textContent=L.num(n);
+    L.kpi($('k5'),[
+      {k:'p값',v:L.fmtp(p),c:p<0.05?'g':'r',n:p<0.05?'“유의”':'“유의 아님”'},
+      {k:'평균 키 차이',v:(diff<1?(diff*10).toFixed(1)+'mm':diff.toFixed(2)+'cm'),c:'s',n:'효과의 실제 크기'},
+      {k:'효과 크기 d',v:d.toFixed(2),c:'a',n:'표준편차 2.5cm 기준'},
+      {k:'차이의 95% 구간',v:(diff-tc*se).toFixed(2)+' ~ '+(diff+tc*se).toFixed(2),c:'',n:'단위 cm'}]);
+    $('eq5').innerHTML='<b>t</b> ≈ '+d.toFixed(2)+' × √('+L.num(n)+' ÷ 2) = '+(d*Math.sqrt(n/2)).toFixed(2)+' → p = '+L.fmtp(p);
+    var ins;
+    if(p<0.001&&diff<0.5)ins='<p class="r">p는 '+L.fmtp(p)+'로 아주 작지만, 키 차이는 '+(diff*10).toFixed(1)+'mm뿐입니다. 정밀한 저울이 먼지를 잡아낸 것이지, 비료가 대단한 것이 아닙니다.</p>';
+    else if(p>=0.05&&d>=0.6)ins='<p class="a">효과는 '+diff.toFixed(2)+'cm로 꽤 큰데 화분이 적어 p가 '+L.fmtp(p)+'입니다. 효과가 작다는 뜻이 아니라 저울이 거칠다는 뜻입니다.</p>';
+    else ins='<p class="g">같은 효과 크기에서 화분 수만 늘리면 점이 곡선을 따라 내려갑니다. p는 효과와 표본이 곱해져 나온 숫자입니다.</p>';
+    $('ins5').innerHTML=ins;
+  }
+  function all(){upd();draw();}
+  $('s5d').oninput=function(){d=+this.value;all();};
+  sl.oninput=function(){n=Math.max(NMIN,toN(+this.value));all();};
+  $('b5a').onclick=function(){d=0.8;n=20;$('s5d').value=d;sl.value=toV(n);all();};
+  $('b5b').onclick=function(){d=0.05;n=10000;$('s5d').value=d;sl.value=toV(n);all();};
+  upd();
+  L.addMod(c,function(dt){if(!dt)draw();});
+  L.addMod(cb,function(dt){if(!dt)drawB();});
+}
+
+/* =========================== ⑥ 재현 · 다트 =========================== */
+function P6(){
+  var c=$('c6'),cb=$('c6b'),p0=0.03,R=[],r=L.rng(606),btn=[].slice.call(document.querySelectorAll('[data-p6]'));
+  var k=20,bon=false,set=[],rs=L.rng(616),sets=0,hitSets=0;
+  function z0(){return L.PhiInv(1-p0/2);}
+  function rep(m){var z=z0();for(var i=0;i<m;i++){var zz=z+L.gauss(r);R.push(2*(1-L.Phi(Math.abs(zz))));}}
+  function logX(p,ml,pw,lo){var l=Math.max(lo,Math.log10(Math.max(p,1e-12)));return ml+(l-lo)/(-lo)*pw;}
+  function draw(){
+    var H=210,W=L.fit(c,H),x=c.getContext('2d');grid(x,W,H);
+    var ml=20,mr=20,mt=34,mb=34,pw=W-ml-mr,ph=H-mt-mb,LO=-5;
+    function X(p){return logX(p,ml,pw,LO);}
+    [1e-5,1e-4,0.001,0.01,0.1,1].forEach(function(p){txt(x,p>=0.001?String(p):p.toExponential(0),X(p),mt+ph+12,MUT,10.5,'center');});
+    txt(x,'다시 한 실험의 p (로그 눈금)',ml+pw/2,H-8,MUT,11,'center');
+    var xa=X(0.05);dash(x,xa,mt-8,xa,mt+ph,RED,1.4);txt(x,'0.05',xa+4,mt-16,RED,11,'left','700');
+    var xo=X(p0);dash(x,xo,mt-8,xo,mt+ph,ACC,1.4);txt(x,'처음 실험 '+p0,xo-4,mt-16,ACC,11,'right','700');
+    var jr=L.rng(9);
+    R.forEach(function(p,i){var cx=X(p),cy=mt+8+jr()*(ph-16);
+      x.beginPath();x.arc(cx,cy,4,0,Math.PI*2);x.fillStyle=p<0.05?'rgba(19,115,58,.8)':'rgba(163,92,0,.75)';x.fill();});
+    if(!R.length)txt(x,'‘다시 하기 20번’을 눌러 보세요',ml+pw/2,mt+ph/2,MUT,13,'center');
+    L.stamp(x,W,'설명용 모형 · 참 효과 = 관측 효과 가정');
+  }
+  function upd(){
+    var s=0,mn=1,mx=0;R.forEach(function(p){if(p<0.05)s++;mn=Math.min(mn,p);mx=Math.max(mx,p);});
+    var z=z0(),th=L.Phi(z-1.96)+L.Phi(-z-1.96);
+    L.kpi($('k6'),[
+      {k:'다시 한 횟수',v:L.num(R.length),c:'s',n:'처음 p = '+p0},
+      {k:'다시 해도 유의',v:R.length?pct(s/R.length,0):'—',c:'g',n:s+'번'},
+      {k:'이론 재현 확률',v:pct(th,0),c:'a',n:'Φ('+z.toFixed(2)+' − 1.96)'},
+      {k:'p가 뛴 범위',v:R.length?L.fmtp(mn)+' ~ '+mx.toFixed(2):'—',c:'r',n:'같은 비료, 같은 방법'}]);
+    $('ins6').innerHTML=R.length?
+      ('<p class="'+(th<0.8?'r':'g')+'">X2의 예상은 '+pct(1-p0,0)+'였지만, 다시 한 실험 '+R.length+'번 가운데 유의한 것은 '+pct(s/R.length,0)+'입니다. 1 − p는 재현 확률이 아닙니다.</p>'+
+       '<p class="a">이것도 “참 효과가 처음 관측된 크기와 같다”는 가장 유리한 가정입니다.</p>'):'';
+  }
+  function drawB(){
+    var H=190,W=L.fit(cb,H),x=cb.getContext('2d');grid(x,W,H);
+    var ml=20,mr=20,mt=30,mb=34,pw=W-ml-mr,ph=H-mt-mb,LO=-4,thr=bon?0.05/k:0.05;
+    function X(p){return logX(p,ml,pw,LO);}
+    [1e-4,0.001,0.01,0.1,1].forEach(function(p){txt(x,p>=0.001?String(p):p.toExponential(0),X(p),mt+ph+12,MUT,10.5,'center');});
+    txt(x,'측정마다의 p (효과는 모두 0)',ml+pw/2,H-8,MUT,11,'center');
+    var xt=X(thr);dash(x,xt,mt-6,xt,mt+ph,RED,1.4);txt(x,'기준 '+(thr<0.01?thr.toFixed(4):thr),xt+4,mt-14,RED,11,'left','700');
+    set.forEach(function(p,i){var cx=X(p),cy=mt+(i+.5)*ph/Math.max(set.length,1);
+      x.beginPath();x.arc(cx,cy,Math.max(3,Math.min(6,ph/set.length*0.4)),0,Math.PI*2);x.fillStyle=p<thr?RED:'#9aa6b2';x.fill();});
+    if(!set.length)txt(x,'‘한 세트 던지기’를 눌러 보세요',ml+pw/2,mt+ph/2,MUT,13,'center');
+    L.stamp(x,W,'설명용 모형 · 실제 데이터 아님');
+  }
+  function oneSet(){set=[];for(var i=0;i<k;i++)set.push(rs());}
+  function updB(){
+    var thr=bon?0.05/k:0.05,hit=set.filter(function(p){return p<thr;}).length,th=1-Math.pow(1-thr,k);
+    $('v6k').textContent=k;
+    L.kpi($('k6b'),[
+      {k:'이번 세트의 ‘유의’',v:hit+'개',c:hit?'r':'g',n:'측정 '+k+'개 중'},
+      {k:'적어도 하나 유의한 세트',v:sets?pct(hitSets/sets,1):'—',c:'a',n:sets?L.num(sets)+'세트 중 '+L.num(hitSets):'1,000세트를 던져 보세요'},
+      {k:'이론값',v:pct(th,1),c:'s',n:'1 − (1 − '+(thr<0.01?thr.toFixed(4):thr)+')^'+k},
+      {k:'기준',v:thr<0.01?thr.toFixed(4):String(thr),c:'',n:bon?'본페로니 0.05 ÷ '+k:'보정 없음'}]);
+    $('eq6').innerHTML='<b>적어도 하나 유의</b> = 1 − ( 1 − '+(thr<0.01?thr.toFixed(4):thr)+' )<sup>'+k+'</sup> = '+th.toFixed(3);
+    $('ins6b').innerHTML=bon?
+      '<p class="g">기준을 0.05 ÷ '+k+'로 좁히자 “적어도 하나”의 확률이 '+pct(th,1)+'로 내려왔습니다. 대신 진짜 효과를 잡는 힘(검정력)도 함께 줄어듭니다.</p>':
+      '<p class="r">효과가 하나도 없는데, 측정 '+k+'개를 재면 '+pct(th,0)+' 확률로 적어도 하나가 “유의”합니다. 그 하나만 보고하면 다트를 “명중”이라 부르는 셈입니다.</p>';
+  }
+  btn.forEach(function(b){b.onclick=function(){p0=+b.dataset.p6;press(btn,b);R=[];r=L.rng(606);rep(20);upd();draw();};});
+  $('b6rep').onclick=function(){rep(20);upd();draw();};
+  $('b6reset').onclick=function(){R=[];r=L.rng(606);upd();draw();};
+  $('s6k').oninput=function(){k=+this.value;sets=0;hitSets=0;oneSet();updB();drawB();};
+  $('b6bon').onclick=function(){bon=!bon;this.setAttribute('aria-pressed',bon?'true':'false');sets=0;hitSets=0;updB();drawB();};
+  $('b6one').onclick=function(){oneSet();updB();drawB();};
+  $('b6k').onclick=function(){var thr=bon?0.05/k:0.05;
+    for(var s=0;s<1000;s++){var h=false;for(var i=0;i<k;i++){if(rs()<thr)h=true;}sets++;if(h)hitSets++;}
+    oneSet();updB();drawB();};
+  rep(20);upd();oneSet();updB();
+  L.addMod(c,function(dt){if(!dt)draw();});
+  L.addMod(cb,function(dt){if(!dt)drawB();});
+}
+
+/* =========================== ⑦ 시험지 재사용 =========================== */
+function P7(){
+  var c=$('c7'),r=L.rng(707),A=0.70,NQ=200,M=20,sealed=false,cur=null,many=null;
+  function score(){var s=0;for(var i=0;i<NQ;i++)if(r()<A)s++;return s/NQ;}
+  function pick(){
+    var shown=[],best=0;for(var i=0;i<M;i++){shown.push(score());if(shown[i]>shown[best])best=i;}
+    cur={shown:shown,best:best,test:sealed?score():shown[best],retest:null,sealed:sealed};
+  }
+  function draw(){
+    var H=260,W=L.fit(c,H),x=c.getContext('2d');grid(x,W,H);
+    var ml=40,mr=140,mt=30,mb=34,pw=W-ml-mr,ph=H-mt-mb,lo=0.55,hi=0.85;
+    function Y(v){return mt+ph-(v-lo)/(hi-lo)*ph;}
+    [0.6,0.65,0.7,0.75,0.8].forEach(function(v){var y=Y(v);line(x,ml,y+.5,ml+pw,y+.5,'rgba(22,33,43,.07)');txt(x,Math.round(v*100)+'%',ml-6,y,MUT,10.5,'right');});
+    var ya=Y(A);dash(x,ml,ya,W-10,ya,ACC,1.5);txt(x,'참 실력 70%',W-12,ya-10,ACC,11,'right','700');
+    if(!cur){txt(x,'‘시험지 한 장으로 20개 고르기’를 눌러 보세요',ml+pw/2,mt+ph/2,MUT,13,'center');return;}
+    var bw=pw/M;
+    cur.shown.forEach(function(v,i){var y=Y(v);x.fillStyle=i===cur.best?(cur.sealed?ACC:'#7a3fd6'):'#c4ccd5';
+      x.fillRect(ml+i*bw+2,y,bw-4,mt+ph-y);});
+    txt(x,cur.sealed?'검증 세트 점수 (고르는 데만 씀)':'시험지 점수 (같은 시험지로 고름)',ml,mt-14,INK,11.5,'left','700');
+    var bx=ml+pw+22;
+    function mark(v,label,col,yo){var y=Y(v);x.beginPath();x.arc(bx,y,6,0,Math.PI*2);x.fillStyle=col;x.fill();
+      txt(x,label+' '+pct(v,1),bx+10,y+(yo||0),col,11,'left','700');}
+    mark(cur.test,cur.sealed?'봉인 시험지':'시험지','#7a3fd6',-8);
+    if(cur.retest!==null)mark(cur.retest,'새 시험지',GRN,8);
+    L.stamp(x,W,'설명용 모형 · 실제 데이터 아님');
+  }
+  function upd(){
+    var k=[];
+    if(cur){k.push({k:cur.sealed?'고른 모델의 봉인 시험지 점수':'고른 모델의 시험지 점수',v:pct(cur.test,1),c:'s',n:'모델 20개 중 1등'});
+      k.push({k:'새 시험지 점수',v:cur.retest===null?'—':pct(cur.retest,1),c:'g',n:'같은 모델을 다시 채점'});}
+    k.push({k:'참 실력',v:'70%',c:'a',n:'20개 모두 같다'});
+    if(many)k.push({k:'1,000번 평균 · 부풀린 폭',v:sgn(many.rep-A),c:'r',n:(many.sealed?'봉인':'같은 시험지')+' 보고 평균 '+pct(many.rep,1)});
+    else k.push({k:'부풀린 폭',v:cur?sgn(cur.test-A):'—',c:'r',n:'보고한 점수 − 실력'});
+    L.kpi($('k7'),k);
+    var ins='';
+    if(many)ins=many.sealed?'<p class="g">시험지를 봉인하자 1,000번 평균 보고 점수가 '+pct(many.rep,1)+'로 실력 70%와 거의 같아졌습니다.</p>':
+      '<p class="r">같은 시험지로 고른 1등의 점수는 1,000번 평균 '+pct(many.rep,1)+'로, 실력보다 '+((many.rep-A)*100).toFixed(1)+'%p 부풀었습니다. 새 시험지에서는 평균 '+pct(many.re,1)+'였습니다.</p>';
+    else if(cur&&cur.retest!==null)ins=cur.sealed?'<p class="g">봉인한 시험지 점수와 새 시험지 점수가 모두 실력 근처입니다. 고르기에 쓴 운이 시험지에 섞이지 않았습니다.</p>':
+      '<p class="r">1등은 시험지에서 '+pct(cur.test,1)+'였지만 새 시험지에서 '+pct(cur.retest,1)+'입니다. 고르기가 운을 끌어들였습니다.</p>';
+    else if(cur)ins='<p class="a">'+(cur.sealed?'검증 세트에서 1등을 골랐고, 시험지는 그 모델에만 한 번 썼습니다.':'실력이 모두 70%인데 1등은 '+pct(cur.test,1)+'로 보입니다. ‘새 시험지로 다시 채점’을 눌러 보세요.')+'</p>';
+    $('ins7').innerHTML=ins;
+  }
+  $('b7pick').onclick=function(){many=null;pick();upd();draw();};
+  $('b7new').onclick=function(){if(!cur)pick();cur.retest=score();many=null;upd();draw();};
+  $('b7seal').onclick=function(){sealed=!sealed;this.setAttribute('aria-pressed',sealed?'true':'false');many=null;pick();upd();draw();};
+  $('b7many').onclick=function(){var sr=0,sre=0;
+    for(var t=0;t<1000;t++){pick();sr+=cur.test;sre+=score();}
+    many={rep:sr/1000,re:sre/1000,sealed:sealed};cur.retest=null;upd();draw();};
+  pick();upd();
+  L.addMod(c,function(dt){if(!dt)draw();});
+}
+
+/* =========================== 대결 =========================== */
+function Duel(){
+  var box=$('duelBox'),open=false,FLY=0.65,ROBO=0.95,res=null;
+  function sim(pi,seed){var r=L.rng(seed),sig=0,real=0;
+    for(var i=0;i<10000;i++){var isReal=r()<pi,s=r()<(isReal?0.8:0.05);if(s){sig++;if(isReal)real++;}}
+    return real/sig;}
+  function bars(el,act){
+    var rows=[{nm:'실제 계산값',v:act,col:ACC},{nm:'초파리 예상',v:FLY,col:'#c93030'},{nm:'주판봇 예상',v:ROBO,col:'#0b7a86'}];
+    el.innerHTML=rows.map(function(o){return '<div class="barrow"><span>'+o.nm+'</span><div class="track"><div class="fill" style="background:'+o.col+'" data-w="'+(o.v*100).toFixed(1)+'"></div></div><span class="n">'+(o.v*100).toFixed(1)+'%</span></div>';}).join('');
+    setTimeout(function(){[].forEach.call(el.querySelectorAll('.fill'),function(f){f.style.width=f.dataset.w+'%';});},30);
+  }
+  function reveal(){
+    var a=sim(0.10,8101),b=sim(0.50,8102);res={a:a,b:b};
+    bars($('barsA'),a);bars($('barsB'),b);
+    var wa=Math.abs(FLY-a)<Math.abs(ROBO-a)?'초파리':'주판봇',wb=Math.abs(FLY-b)<Math.abs(ROBO-b)?'초파리':'주판봇';
+    $('asstSay').textContent='연구 10,000개로 계산했어요. 가정 A(기저율 10%)에서 유의한 결과 중 진짜는 '+(a*100).toFixed(1)+'%, 가정 B(기저율 50%)에서는 '+(b*100).toFixed(1)+'%예요. A에서는 '+wa+' 예상이, B에서는 '+wb+' 예상이 더 가까워요.';
+    $('docSay').textContent='기저율 10%이면 '+wa+', 50%이면 '+wb+'. 어느 가정이 현실에 가까운지는 그 분야에서 시험한 가설이 실제로 맞았던 비율이 정한다. 이 판은 판정 보류.';
+    $('resCode').textContent='C (조건부)';
+    var C=L.Cast;C.set($('dDoc'),'doc','think');C.set($('dAsst'),'asst','report');C.set($('dFly'),'fly','coffee');C.set($('dRobo'),'robo','calc');
+    box.classList.add('open');open=true;$('duelReveal').hidden=true;$('duelClose').hidden=false;
+  }
+  function close(){box.classList.remove('open');open=false;$('duelReveal').hidden=false;$('duelClose').hidden=true;
+    var C=L.Cast;C.set($('dFly'),'fly','point');C.set($('dRobo'),'robo','coin');$('gmsg').textContent='';}
+  $('duelReveal').onclick=reveal;$('duelClose').onclick=close;
+  $('gf').onclick=function(){$('gmsg').textContent='초파리 쪽에 걸었습니다. “결과 보기”를 눌러 확인하세요.';};
+  $('gr').onclick=function(){$('gmsg').textContent='주판봇 쪽에 걸었습니다. “결과 보기”를 눌러 확인하세요.';};
+}
+
+window.LAB.initPanels=function(){
+  [P1,P2,P3,P4,P5,P6,P7,Duel].forEach(function(f){try{f();}catch(e){if(window.console)console.error(e);}});
+};
+})();
+</script>

@@ -1,0 +1,356 @@
+<section class="level" id="lv7">
+  <div class="wrap">
+    <div class="lvhead">
+      <div class="hexno">7<small>대담</small></div>
+      <h2>⑦ 특별 대담 — 훈련·테스트 세트(AI)와 모집단·표본(통계)</h2>
+      <p class="sub"><span class="lvtag g">방법: 같은 시험지로 여러 번 고르면 생기는 일</span><span class="lvtag s">연구실: 봉인된 시험지 상자</span></p>
+    </div>
+    <div class="guide"><img data-who="sia" data-mood="guide" alt="">
+      <div class="g"><b>인턴 시아</b><span class="step">7 / 7</span> 마지막은 박사님과 주판봇의 대담이에요. AI 모델을 검증하는 방식과 통계의 검정이 무엇이 같고 다른지 봅니다.</div></div>
+    <div class="threeline"><b class="t">이 단계 3줄</b><ol>
+      <li>통계의 검정은 “이 차이가 우연한 흔들림보다 큰가”를, AI의 테스트 세트는 “같은 출처의 새 데이터도 잘 맞히는가”를 묻는다. <b>묻는 질문이 다르다.</b></li>
+      <li>그러나 함정은 같다. 같은 시험지로 여러 번 고르면 점수가 부풀고(과적합 ↔ 여러 번 검정), 새 데이터에서 내려온다.</li>
+      <li>둘 다 <b>표본이 현실을 대표한다</b>는 가정 위에 서 있다. 데이터의 출처가 바뀌면 어느 쪽도 현실을 보장하지 못한다.</li></ol></div>
+
+    <div class="two">
+      <div class="ml">
+        <h4 style="color:var(--stain)">AI 모델 — 훈련 · 검증 · 테스트 세트</h4>
+        <ul>
+          <li><b>질문</b> — 처음 보는 데이터도 잘 맞히는가 (예측 성능)</li>
+          <li><b>방법</b> — 데이터를 나눠, 배우지 않은 부분으로 채점한다</li>
+          <li><b>숫자</b> — 정확도·오차. 같은 출처에서 다시 뽑아도 비슷하게 나오는지가 관심사</li>
+          <li><b>함정</b> — 테스트 세트를 보며 모델을 고르면 그 점수는 부풀려진다</li>
+        </ul>
+      </div>
+      <div class="st">
+        <h4 style="color:var(--accent)">통계학 — 모집단 · 표본</h4>
+        <ul>
+          <li><b>질문</b> — 표본에서 본 차이가 모집단에도 있다고 말할 수 있는가 (추론)</li>
+          <li><b>방법</b> — 표본이 모집단에서 무작위로 왔다고 보고, 우연한 흔들림의 크기를 잰다</li>
+          <li><b>숫자</b> — p값·신뢰구간·효과 크기</li>
+          <li><b>함정</b> — 여러 번 검정하고 좋은 것만 고르면 p가 액면보다 낙관적이다</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tw"><table class="tb">
+      <thead><tr><th style="width:30%">AI에서 부르는 이름</th><th style="width:30%">통계에서 부르는 이름</th><th>둘이 같은 점</th></tr></thead>
+      <tbody>
+        <tr><td>과적합</td><td>여러 번 검정해 좋은 것만 고르기</td><td>데이터의 우연한 무늬까지 ‘실력’이나 ‘효과’로 착각한다</td></tr>
+        <tr><td>테스트 세트 재사용</td><td>다중 비교</td><td>같은 시험지로 많이 고를수록 최고 점수가 우연히 높아진다</td></tr>
+        <tr><td>새 테스트 세트로 다시 채점</td><td>재현 연구</td><td>한 번 나온 숫자가 새 데이터에서도 버티는지 본다</td></tr>
+        <tr><td>분포 이동 (데이터 출처가 바뀜)</td><td>표본 편향 (모집단을 대표하지 못함)</td><td>표본이 현실을 대표하지 않으면 어떤 검증도 현실을 보장하지 못한다</td></tr>
+        <tr><td>정확도의 오차 막대</td><td>신뢰구간</td><td>점수 하나 대신 흔들림의 폭을 함께 말한다</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="why2">
+      <div class="whybox">
+        <h4>왜 둘을 나란히 보나</h4>
+        <ol>
+          <li><b>문제 상황</b> — 주판봇은 “AI는 테스트 세트로 검증하니 p-value는 필요 없다”고 합니다. 그런데 테스트 세트 점수도 표본 하나에서 나온 숫자입니다.</li>
+          <li><b>앞 방법의 한계</b> — 통계 쪽만 보면 “예측이 잘 되는가”를 놓치고, AI 쪽만 보면 “점수가 우연히 얼마나 흔들리는가”를 놓칩니다. 두 문화의 차이는 오래전부터 지적되어 왔습니다 <sup>[8]</sup>.</li>
+          <li><b>해법</b> — 질문이 다르다는 것을 인정하고, 공통된 함정(여러 번 고르기, 대표성)은 같은 방식으로 막습니다. 시험지를 봉인하고, 새 데이터로 다시 채점하고, 흔들림의 폭을 함께 적습니다 <sup>[9]</sup>.</li>
+        </ol>
+        <p class="easy"><b>쉽게 말하면</b> 모의고사 한 장으로 학원 스무 곳을 비교해 1등 학원을 고르면, 그 학원의 점수에는 그날의 운이 섞여 있습니다. 다음 모의고사에서 확인해야 합니다.</p>
+      </div>
+      <div class="mathbox">
+        <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+        <p class="ask"><b>조수 하루</b> “테스트 정확도가 76%면, 그 모델 실력이 76%인 거 아니에요?”</p>
+        <p class="school">학교 수학으로 보면 — 고등학교 확률과 통계의 ‘표본비율의 분포’입니다. 표본비율이 모비율 근처에서 √(p(1−p)/n)만큼 흔들린다는 그 내용입니다.</p>
+        <div class="eq"><b>정확도의 흔들림</b> = √( <em>a</em> × (1 − <em>a</em>) ÷ <em>n</em> )</div>
+        <div class="tw"><table class="tb">
+          <thead><tr><th>식 조각</th><th>읽는 법</th><th>뜻</th></tr></thead>
+          <tbody>
+            <tr><td><em>a</em></td><td>에이</td><td>모델의 참 정확도(실력). 여기서는 20개 모두 0.70으로 같다</td></tr>
+            <tr><td><em>n</em></td><td>엔</td><td>테스트 세트의 문항 수. 여기서는 200</td></tr>
+            <tr><td>√( )</td><td>루트</td><td>시험지 한 장에서 나온 점수가 실력 근처에서 흔들리는 폭(표준오차)</td></tr>
+          </tbody>
+        </table></div>
+        <div class="hand"><b>숫자로 한 번 해 보기</b>
+          <ol>
+            <li>0.70 × 0.30 = 0.21, 0.21 ÷ 200 = 0.00105, √0.00105 = <b>0.032</b> — 점수는 실력 ±3%p 정도씩 흔들린다</li>
+            <li>실력이 모두 70%인 모델 20개를 같은 시험지로 채점하면, 점수는 대체로 64%~76% 사이에 흩어진다</li>
+            <li>그중 1등을 고르면 그 점수는 평균적으로 약 <b>76%</b>다. 실력은 70%인데 6%p가 운이다</li>
+            <li>새 시험지로 다시 채점하면 1등 모델도 70% 근처로 내려온다</li>
+          </ol>
+        </div>
+        <p class="ask" style="margin-top:10px"><b>조수 하루</b> “⑥단계 다트판이랑 똑같아요. 20개 중 가장 좋은 걸 고르는 순간, 그 점수에는 운이 섞여요.”</p>
+      </div>
+    </div>
+
+    <div class="talk">
+      <div class="say" data-who="robo">
+        <img class="who" data-who="robo" data-mood="coin" alt="" aria-hidden="true">
+        <div><b class="name">주판봇</b><p>AI는 테스트 세트로 재현성을 확인하니까 p-value 같은 건 필요 없다. 테스트 점수 1등 모델에 투자!</p></div>
+      </div>
+      <div class="say" data-who="fly">
+        <img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true">
+        <div><b class="name">초파리 연구원</b><p>그 테스트 세트 한 장으로 모델 20개 중에 골랐다면? ‘시험지 한 장으로 20개 고르기’를 누르고, 이어서 ‘새 시험지로 다시 채점’을 눌러 봐.</p></div>
+      </div>
+      <div class="say" data-who="doc">
+        <img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true">
+        <div><b class="name">박사</b><p>그다음 ‘검증 세트로 고르고 시험지는 봉인’을 켜고 다시 해 보세요. AI가 훈련·검증·테스트를 셋으로 나누는 이유가 거기 있습니다.</p></div>
+      </div>
+    </div>
+
+    <section class="panel">
+      <h3>시험지 재사용 모형 — 실력 70%인 모델 20개</h3>
+      <div class="cwrap"><canvas id="c7" height="260" aria-label="모델 20개의 시험지 점수 막대. 고른 1등 모델은 진하게 표시되고, 가로 점선은 참 실력 70%다. 새 시험지 점수는 1등 모델 옆에 따로 표시된다."></canvas></div>
+      <div class="ctrl">
+        <div class="group">
+          <button class="bt primary" id="b7pick">시험지 한 장으로 20개 고르기</button>
+          <button class="bt" id="b7new">새 시험지로 다시 채점</button>
+        </div>
+        <div class="group">
+          <button class="bt" id="b7seal" aria-pressed="false">검증 세트로 고르고 시험지는 봉인</button>
+          <button class="bt" id="b7many">1,000번 되풀이</button>
+        </div>
+      </div>
+      <section class="kpis" id="k7"></section>
+      <div class="insight" id="ins7" aria-live="polite"></div>
+    </section>
+
+    <div class="explain">
+      <h4>풀이 — 이 모형에서 보이는 것</h4>
+      <ol>
+        <li>20개 모델의 실력은 모두 70%로 같습니다. 그런데 시험지 한 장의 점수는 64~76% 근처에 흩어지고, 1등은 평균 76% 안팎으로 보입니다.</li>
+        <li>새 시험지로 다시 채점하면 1등 모델도 70% 근처로 내려옵니다. 6%p는 실력이 아니라 ‘고르기’가 만든 운이었습니다. 통계의 다중 비교와 같은 구조입니다.</li>
+        <li>‘검증 세트로 고르고 시험지는 봉인’을 켜면, 고르는 일은 검증 세트에서 하고 시험지는 마지막에 한 번만 씁니다. 그러면 시험지 점수가 실력 근처로 정직하게 나옵니다.</li>
+        <li>다만 이것도 시험지가 <b>같은 출처</b>에서 왔을 때 이야기입니다. 새로 만든 이미지 시험지에서 유명 모델들의 정확도가 11~14%p 떨어진 연구가 있는데, 저자들은 그 원인을 고르기보다 ‘조금 더 어려운 이미지’로 바뀐 데이터 분포에서 찾았습니다 <sup>[7]</sup>. 표본이 현실을 대표하지 못하면 통계도 AI도 같은 벽에 부딪힙니다.</li>
+      </ol>
+      <div class="lim"><b>이 단계의 한계</b> — 이 모형은 모델 실력이 모두 같다고 단순하게 봤습니다. 실제로는 실력 차이가 있고, 그 차이가 운보다 크면 1등은 대체로 실제로도 좋은 모델입니다. 운이 얼마나 섞였는지를 가늠하는 데 통계의 도구(구간, 다중 비교 보정)가 그대로 쓰입니다.</div>
+    </div>
+
+    <div class="talk">
+      <div class="say" data-who="robo">
+        <img class="who" data-who="robo" data-mood="sigh" alt="" aria-hidden="true">
+        <div><b class="name">주판봇</b><p>1등 76%가 새 시험지에서 70%… 6%p는 시험지에 낀 거품이었구나. 손절. 테스트 점수에도 오차 막대를 붙이겠다.</p></div>
+      </div>
+      <div class="say" data-who="doc">
+        <img class="who" data-who="doc" data-mood="front" alt="" aria-hidden="true">
+        <div><b class="name">박사</b><p>정리하면 이렇습니다. AI는 “새 데이터를 맞히는가”를, 통계는 “이 차이가 우연보다 큰가”를 묻습니다. 질문은 다르지만, 여러 번 고르면 부풀고, 표본이 대표성을 잃으면 둘 다 틀립니다. 그래서 둘은 경쟁 관계가 아니라 서로의 빈 곳을 채우는 관계입니다.</p></div>
+      </div>
+    </div>
+
+    <details class="more"><summary>자세히 — 생성 AI 벤치마크를 읽을 때</summary><div class="min">
+    <div class="bridge gen">
+      <h4>데이터 분석으로 치면</h4>
+      생성 AI의 공개 벤치마크 점수도 시험지 한 장의 점수입니다. 같은 벤치마크로 많은 설정을 시험해 가장 좋은 것을 보고하거나, 벤치마크 문제가 학습 데이터에 섞여 들어가면 점수가 실력보다 높게 보입니다. 점수 차이가 1~2%p라면 문항 수로 흔들림의 폭부터 계산해 보세요.
+      <span class="limit">비유의 한계: 벤치마크 문항은 서로 독립이 아니고 난이도도 고르지 않아, 위 식의 흔들림 폭은 대략적인 값입니다.</span>
+    </div>
+    </div></details>
+
+    <details class="code">
+      <summary>파이썬 코드로 보면 (몰라도 됩니다)</summary>
+      <div class="cin">
+        <pre>rng = np.random.default_rng(7)
+scores = rng.binomial(200, 0.70, size=20) / 200    # 같은 시험지, 모델 20개
+best = scores.max()                                # 약 0.76
+retest = rng.binomial(200, 0.70) / 200             # 새 시험지, 약 0.70</pre>
+        <p class="mean">뜻 — 실력이 같은 모델 20개를 시험지 한 장으로 채점해 1등을 고르고, 그 모델을 새 시험지로 다시 채점한다.</p>
+      </div>
+    </details>
+
+    <div class="quiz" data-quiz="lv7"></div>
+  </div>
+</section>
+
+<section class="level" id="practice">
+  <div class="wrap">
+    <h2>해석 연습장 — 이 문장, 맞게 읽었나?</h2>
+    <p class="lede">보고서와 뉴스에서 자주 보는 문장 열 개입니다. 맞게 읽었으면 O, 잘못 읽었으면 X를 고르세요. 기록은 저장하지 않습니다.</p>
+    <div class="prac" id="prac"></div>
+    <p>맞힌 수 <span class="pscore" id="pscore">0 / 10</span></p>
+    <div class="say" data-who="moa">
+      <img class="who" data-who="moa" data-mood="cheer" alt="" aria-hidden="true">
+      <div><b class="name">인턴 모아</b><p>일곱 개 넘게 맞히셨으면 오늘 회의실 아홉 명 중에 제일 잘 읽으신 거예요! 틀린 문장은 해설에 적힌 단계로 돌아가 모형을 한 번 더 눌러 보세요.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="level" id="duel">
+  <div class="wrap">
+    <h2>대결 — ‘유의’ 결과 100개, 그중 진짜 효과는 몇 개?</h2>
+    <p class="lede">초파리 연구원과 주판봇이 서로 다른 숫자에 걸었습니다. 판정은 이 페이지 안에서 실제로 계산한 값으로 내립니다. 두 사람 모두 검정력 80%, α = 0.05인 실험이라는 데는 동의했습니다.</p>
+
+    <div class="duel" id="duelBox">
+      <div class="duelhead">
+        <div class="side f">
+          <img id="dFly" data-who="fly" data-mood="point" alt="" aria-hidden="true">
+          <span class="nm">초파리 연구원</span>
+        </div>
+        <div class="vs">VS</div>
+        <div class="side r">
+          <img id="dRobo" data-who="robo" data-mood="coin" alt="" aria-hidden="true">
+          <span class="nm">주판봇</span>
+        </div>
+      </div>
+
+      <div class="choices">
+        <div class="f">
+          <h4>초파리의 예상 — 65개 안팎</h4>
+          <p>“진짜 효과가 얼마나 흔한 분야인지에 달렸어. 새 비료를 찾는 일처럼 대부분 헛수고인 분야면, 유의한 것 중 3분의 1은 가짜일걸.”</p>
+        </div>
+        <div class="r">
+          <h4>주판봇의 예상 — 95개</h4>
+          <p>“α가 5%니까 가짜는 5개, 진짜는 95개. 숫자는 정직하다. 여기에 투자한다.”</p>
+        </div>
+      </div>
+
+      <div>
+        <p style="font-size:13.5px;color:var(--muted);margin:0 0 6px">먼저 맞혀 보기 — 기록만 하고 저장하지 않습니다.</p>
+        <div class="guess">
+          <button class="bt" id="gf">초파리가 이길 것 같다</button>
+          <button class="bt" id="gr">주판봇이 이길 것 같다</button>
+          <span id="gmsg" style="font-size:13px;color:var(--muted);align-self:center"></span>
+        </div>
+      </div>
+
+      <button class="bt primary reveal" id="duelReveal">결과 보기 (연구 10,000개 모의실험)</button>
+      <button class="bt" id="duelClose" hidden>다시 닫기</button>
+
+      <div class="cond">
+        <h4>가정 A — 진짜 효과가 드문 분야 (기저율 10%, 새 비료 찾기)</h4>
+        <div class="bars" id="barsA"></div>
+        <h4 style="margin-top:14px">가정 B — 진짜 효과가 흔한 분야 (기저율 50%, 이미 효과가 알려진 비료의 용량 확인)</h4>
+        <div class="bars" id="barsB"></div>
+      </div>
+
+      <div class="verdict">
+        <div class="say" data-who="asst">
+          <img class="who" id="dAsst" data-who="asst" data-mood="firm" alt="" aria-hidden="true">
+          <div><b class="name">조수 하루</b><p id="asstSay"></p></div>
+        </div>
+        <div class="say" data-who="doc">
+          <img class="who" id="dDoc" data-who="doc" data-mood="think" alt="" aria-hidden="true">
+          <div><b class="name">박사</b><p id="docSay"></p></div>
+        </div>
+        <div class="score">
+          <span>결과 기호 <b id="resCode">—</b></span>
+          <span>판정 기준: 유의한 결과 가운데 실제로 효과가 있던 연구의 비율, 예상과의 거리</span>
+          <span>두 가정 모두 검정력 80%, α = 0.05</span>
+        </div>
+      </div>
+    </div>
+    <div class="calm">대결의 숫자는 시드를 고정한 설명용 모형에서 나온 값입니다. 구조는 거짓 발견 비율을 다룬 연구의 계산 방식을 단순하게 옮긴 것입니다 <sup>[4]</sup>.</div>
+  </div>
+</section>
+
+<section class="level" id="sum">
+  <div class="wrap">
+    <h2>정리 — 맞다는 건가, 틀리다는 건가?</h2>
+
+    <div class="defbox">
+      <div class="lb">박사의 한 문장</div>
+      <p class="big">p-value는 “효과가 없다”고 칠 때, 같은 실험을 아주 많이 되풀이하면 지금만큼 또는 더 극단적인 결과가 나올 비율이다.</p>
+      <p class="sm">그래서 제목의 답은 “둘 다 아니다”입니다. p는 가설이 맞을 확률도 틀릴 확률도 아니고, <b>‘효과가 없다’는 가정과 이 데이터가 얼마나 어울리지 않는지</b>를 재는 숫자입니다. 작을수록 그 가정과 어울리지 않습니다.</p>
+    </div>
+
+    <h3>여섯 가지 오해를 바른 문장으로</h3>
+    <div class="tw"><table class="tb">
+      <thead><tr><th style="width:15%">누구</th><th style="width:30%">오해</th><th style="width:40%">바른 문장</th><th>확인한 곳</th></tr></thead>
+      <tbody>
+        <tr><td>인턴 시아</td><td>귀무가설이 맞을 확률이 3%</td><td>효과가 없다고 칠 때 이만큼 또는 더 극단적인 결과가 나올 확률이 3%</td><td><a href="#lv1">①</a></td></tr>
+        <tr><td>조수 하루</td><td>이 결론이 틀릴 가능성은 5% 이하</td><td>α 5%는 효과가 없을 때 잘못 울리는 비율. ‘유의’ 중 가짜 비율은 기저율과 검정력에 따라 36%도 될 수 있다</td><td><a href="#lv2">②</a> <a href="#lv3">③</a></td></tr>
+        <tr><td>인턴 모아</td><td>유의하지 않으니 효과가 없다</td><td>이 자료로는 효과를 확인하지 못했다. 검정력과 구간을 함께 본다</td><td><a href="#lv4">④</a></td></tr>
+        <tr><td>미공개 X1</td><td>p가 작을수록 효과가 크다</td><td>p는 효과 크기와 표본 크기가 섞인 숫자. 효과의 크기는 차이와 구간으로 말한다</td><td><a href="#lv5">⑤</a></td></tr>
+        <tr><td>미공개 X2</td><td>1 − p가 재현 확률</td><td>p = 0.03이면 가장 좋게 가정해도 재현 확률은 약 58%</td><td><a href="#lv6">⑥</a></td></tr>
+        <tr><td>미공개 X3</td><td>0.049는 합격, 스무 개 재면 하나는 걸린다</td><td>0.049와 0.051은 거의 같은 증거. 스무 개를 재면 효과가 없어도 64% 확률로 하나는 걸리므로, 잰 개수를 밝히고 보정한다</td><td><a href="#lv5">⑤</a> <a href="#lv6">⑥</a></td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>p-value로 할 수 없는 일</h3>
+    <div class="steps">
+      <div><div class="no">못 하는 일 ①</div><h4>가설이 맞을 확률을 말하지 못한다</h4><p>가설이 맞다고 정해 놓고 계산했기 때문입니다. 그 확률이 필요하면 기저율을 함께 쓰는 다른 계산(③단계, 베이즈 방법)이 필요합니다.</p></div>
+      <div><div class="no">못 하는 일 ②</div><h4>효과의 크기와 중요성을 말하지 못한다</h4><p>p가 작아도 효과는 작을 수 있습니다. 업무 판단은 차이·구간·비용으로 합니다.</p></div>
+      <div><div class="no">못 하는 일 ③</div><h4>몇 번 재 봤는지를 숨기면 의미를 잃는다</h4><p>보고된 p가 몇 개 가운데 고른 것인지 알아야 읽을 수 있습니다. 미국통계학회 성명도 투명한 전체 보고를 강조했습니다 <sup>[2]</sup>.</p></div>
+    </div>
+
+    <h3>보고서 문장 고치기</h3>
+    <div class="tw"><table class="tb">
+      <thead><tr><th style="width:45%">고치기 전</th><th>고친 뒤</th></tr></thead>
+      <tbody>
+        <tr><td>새 비료는 97% 확률로 효과가 있다 (p = 0.03).</td><td>새 비료 화분이 평균 1.8cm 더 자랐다(95% 구간 0.2~3.4cm, p = 0.029). 효과가 없다면 이만큼의 차이는 드물다.</td></tr>
+        <tr><td>새 흙은 효과가 없었다 (p = 0.23).</td><td>새 흙 화분이 평균 1.4cm 더 자랐으나 구간이 −0.95~3.75cm로 넓어 효과를 확인하지 못했다. 화분 64개씩으로 다시 실험할 예정.</td></tr>
+        <tr><td>측정 20개 중 잎 수에서 유의한 차이를 발견했다.</td><td>측정 20개를 비교했고 그중 잎 수만 p &lt; 0.05였다. 보정하면 유의하지 않으므로 새 실험에서 확인이 필요하다.</td></tr>
+      </tbody>
+    </table></div>
+    <p style="font-size:13px;color:var(--muted)">첫 줄 구간 계산 — 1.8 ± 2.024 × 0.7906 = 1.8 ± 1.60 → (0.20, 3.40)cm. 2.024는 자유도 38인 t 분포의 95% 기준값입니다.</p>
+
+    <h3>화해</h3>
+    <div class="talk">
+      <div class="say" data-who="sia">
+        <img class="who" data-who="sia" data-mood="proud" alt="" aria-hidden="true">
+        <div><b class="name">인턴 시아</b><p>X팀 여러분, 아까는 죄송했어요. 결국 우리 여섯 명 모두 ‘전제가 뭔지’를 빼먹고 읽었던 거네요.</p></div>
+      </div>
+      <div class="say" data-who="x2">
+        <img class="who" data-who="x2" data-mood="e01" alt="" aria-hidden="true">
+        <div><b class="name">미공개 X2</b><p>우리도 NPC 소리 듣기 싫어서 너무 세게 말했어. 다음에 나올 땐 오차 막대부터 들고 올게.</p></div>
+      </div>
+    </div>
+
+    <h3>비유의 한계</h3>
+    <div class="tw"><table class="tb">
+      <thead><tr><th style="width:26%">이 페이지의 비유</th><th>어디까지 맞고, 어디서 깨지나</th></tr></thead>
+      <tbody>
+        <tr><td>재판정 (귀무가설)</td><td>무죄 추정에서 시작해 증거로 가정을 버린다는 구조는 같습니다. 그러나 재판은 한 사건을 판단하고, 통계는 같은 규칙을 반복할 때의 장기 비율을 다룹니다.</td></tr>
+        <tr><td>화재경보기 (α)</td><td>“불이 안 났을 때 울리는 비율”과 “울렸을 때 불이 아닐 비율”의 구분은 그대로입니다. 경보기는 민감도를 바꿀 수 있지만, 검정의 α는 실험 전에 정해 바꾸지 않습니다.</td></tr>
+        <tr><td>손전등 (검정력)</td><td>밝기(표본)와 물건 크기(효과)가 찾을 확률을 정한다는 점이 같습니다. 실제 효과는 크기를 미리 알 수 없어 검정력도 가정에 기대어 계산합니다.</td></tr>
+        <tr><td>다트·시험지 (다중 비교·재사용)</td><td>많이 던지고 고르면 운이 섞인다는 점이 같습니다. 실제 측정과 모델들은 서로 얽혀 있어 독립을 가정한 계산과 차이가 납니다.</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="bridge field">
+      <h4>현장에 옮기면 — p와 함께 반드시 적을 네 가지</h4>
+      ① 무엇을 무엇과 비교했는지와 표본 수, ② 차이의 크기와 95% 구간, ③ 몇 개를 비교한 가운데 하나인지(미리 정한 주 지표인지), ④ 새 데이터로 다시 확인했는지. 이 네 줄이 있으면 같은 p를 다른 사람이 같은 뜻으로 읽을 수 있습니다.
+      <span class="limit">이 페이지의 숫자는 모두 설명용 예시이며, 특정 연구·제품의 평가가 아닙니다.</span>
+    </div>
+  </div>
+</section>
+
+<section class="level" id="outro">
+  <div class="wrap">
+    <h2>아웃트로</h2>
+    <figure class="outro-fig" data-img="sc_pv_outro" style="margin:0 0 18px">
+      <!-- 장면 그림을 받으면 여기에: <img class="shot" data-src="assets/img/sc_pv_outro.webp" width="1200" height="800" alt="…"> (IMG_pv.md 참고) -->
+      <div class="alt" style="position:relative;aspect-ratio:3/2;max-height:300px;border:1px solid var(--rule);border-radius:11px;background:linear-gradient(180deg,#fbfcfe,#eef2f6);display:grid;place-items:center;text-align:center;padding:20px"
+           role="img" aria-label="연구실 식구 아홉 명이 화분과 칠판 앞에 섞여 앉은 장면 그림 자리. 그림을 아직 넣지 않아 대체 상자가 보인다.">
+        <div>
+          <div style="font-size:12px;letter-spacing:.14em;color:var(--accent);font-weight:700">아웃트로 장면 자리</div>
+          <div style="font-size:14.5px;color:var(--muted);margin-top:6px">판정 보류로 끝난 자리 — 인턴팀과 X팀이 섞여 앉고, 박사가 칠판 옆에 선다</div>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap">
+            <img data-who="doc" data-mood="magic" alt="" aria-hidden="true" style="width:48px;height:48px">
+            <img data-who="asst" data-mood="report" alt="" aria-hidden="true" style="width:48px;height:48px">
+            <img data-who="fly" data-mood="coffee" alt="" aria-hidden="true" style="width:48px;height:48px">
+            <img data-who="robo" data-mood="calc" alt="" aria-hidden="true" style="width:48px;height:48px">
+            <img data-who="moa" data-mood="tea" alt="" aria-hidden="true" style="width:48px;height:48px">
+            <img data-who="sia" data-mood="smile" alt="" aria-hidden="true" style="width:48px;height:48px">
+            <img data-who="x1" data-mood="e01" alt="" aria-hidden="true" style="width:48px;height:48px">
+            <img data-who="x2" data-mood="e01" alt="" aria-hidden="true" style="width:48px;height:48px">
+            <img data-who="x3" data-mood="e01" alt="" aria-hidden="true" style="width:48px;height:48px">
+          </div>
+        </div>
+      </div>
+      <figcaption style="font-size:12px;color:var(--muted);padding-top:8px">아웃트로 — 대결이 조건부(판정 보류)로 끝났으므로 누구도 승자 자리에 서지 않는다. 인턴팀과 X팀이 섞여 앉아 있다.</figcaption>
+    </figure>
+    <div class="talk">
+      <div class="say" data-who="doc">
+        <img class="who" data-who="doc" data-mood="magic" alt="" aria-hidden="true">
+        <div><b class="name">박사</b><p>오늘 가져갈 것은 세 줄입니다. 하나, p는 ‘효과가 없다고 칠 때’의 확률입니다. 둘, 유의 여부보다 차이의 크기와 구간을 적습니다. 셋, 몇 번 쟀는지 밝히고 새 데이터로 다시 확인합니다.</p></div>
+      </div>
+      <div class="say" data-who="asst">
+        <img class="who" data-who="asst" data-mood="report" alt="" aria-hidden="true">
+        <div><b class="name">조수 하루</b><p>대결은 두 가정의 숫자를 모두 적어 두었어요. 기저율 10%면 64%, 50%면 94%. 한쪽만 적으면 왜 판정이 보류됐는지 아무도 모르게 되니까요.</p></div>
+      </div>
+      <div class="say" data-who="fly">
+        <img class="who" data-who="fly" data-mood="coffee" alt="" aria-hidden="true">
+        <div><b class="name">초파리 연구원</b><p>흔한 효과를 확인하는 분야에선 주판봇 숫자가 맞는다는 건 인정. 그래도 그 ‘흔한지 아닌지’를 p는 알려 주지 않아.</p></div>
+      </div>
+      <div class="say" data-who="robo">
+        <img class="who" data-who="robo" data-mood="calc" alt="" aria-hidden="true">
+        <div><b class="name">주판봇</b><p>이번 판은 본전. 다음엔 투자하기 전에 기저율부터 계산한다. 그리고 테스트 점수엔 오차 막대!</p></div>
+      </div>
+    </div>
+  </div>
+</section>

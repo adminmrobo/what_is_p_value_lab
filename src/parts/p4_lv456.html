@@ -1,0 +1,426 @@
+<section class="level" id="lv4">
+  <div class="wrap">
+    <div class="lvhead">
+      <div class="hexno">4<small>검정력</small></div>
+      <h2>④ 못 잡은 효과 — 유의하지 않아도 효과는 있을 수 있다</h2>
+      <p class="sub"><span class="lvtag g">방법: 검정력을 계산하고 구간을 함께 본다</span><span class="lvtag s">일상: 어두운 방에서 손전등으로 열쇠 찾기</span></p>
+    </div>
+    <div class="guide"><img data-who="sia" data-mood="guide" alt="">
+      <div class="g"><b>인턴 시아</b><span class="step">4 / 7</span> 모아의 흙 실험(p = 0.23)으로 갑니다. 버리기 전에 확인할 것이 있어요.</div></div>
+    <div class="threeline"><b class="t">이 단계 3줄</b><ol>
+      <li>“유의하지 않다”는 “효과가 없다”가 아니라 <b>“이 자료로는 효과를 확인하지 못했다”</b>는 뜻이다.</li>
+      <li>효과가 진짜 있어도 표본이 작으면 대부분 놓친다. 화분 10개씩, 효과 크기 0.5면 <b>약 81%</b>를 놓친다.</li>
+      <li>그래서 ‘유의 아님’ 앞에서는 검정력과 효과의 구간을 함께 본다.</li></ol></div>
+    <div class="recap">
+      <h4>30초 복습</h4>
+      <p>③단계에서 검정력은 손잡이로 정했습니다. 검정력은 “효과가 진짜 있을 때 유의하다고 잡아낼 확률”입니다. 이번에는 그 값이 화분 수와 효과 크기에서 어떻게 정해지는지 봅니다.</p>
+    </div>
+
+    <details class="more"><summary>자세히 — 손전등에 빗대어 보기</summary><div class="min">
+    <div class="pair">
+      <div><div class="tag fly">일상으로 치면</div><p>어두운 방에서 작은 손전등으로 열쇠를 찾다가 못 찾았다고 “이 방에 열쇠는 없다”고 말하지 않습니다. 손전등이 밝을수록(표본이 클수록), 열쇠가 클수록(효과가 클수록) 찾기 쉽습니다.</p></div>
+      <div><div class="tag nn">통계로는</div><p>효과가 있는데 유의하지 않다고 판정하는 잘못을 <span class="jt" data-g="제2종 오류">제2종 오류</span>라고 하고, 그 확률을 β라 씁니다. <span class="jt" data-g="검정력">검정력</span>은 1 − β입니다. 검정력이 낮은 실험의 ‘유의 아님’은 거의 아무것도 말해 주지 않습니다.</p></div>
+    </div>
+    </div></details>
+
+    <div class="why2">
+      <div class="whybox">
+        <h4>왜 검정력을 보나</h4>
+        <ol>
+          <li><b>문제 상황</b> — 새 흙 실험은 화분 10개씩이었고 평균 1.4cm 더 자랐지만 p = 0.23이었습니다. 모아는 새 흙을 버리려 합니다.</li>
+          <li><b>앞 방법의 한계</b> — p만 보면 “효과가 작아서 안 나온 것”과 “화분이 적어서 못 잡은 것”을 구별할 수 없습니다.</li>
+          <li><b>해법</b> — “효과가 이만큼 있다면 이 실험이 잡아낼 확률”(검정력)을 계산하고, 차이의 신뢰구간을 함께 봅니다. 구간이 0과 큰 효과를 함께 품고 있으면 판단을 미룹니다.</li>
+        </ol>
+        <p class="easy"><b>쉽게 말하면</b> 시험 범위의 10%만 보고 “이 학생은 아무것도 모른다”고 하지 않는 것과 같습니다. 확인하지 못한 것과 없음을 확인한 것은 다릅니다.</p>
+      </div>
+      <div class="mathbox">
+        <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+        <p class="ask"><b>조수 하루</b> “검정력은 어떻게 계산해요? 화분을 몇 개 써야 하는지도 미리 알 수 있어요?”</p>
+        <p class="school">학교 수학으로 보면 — 고등학교 확률과 통계의 ‘정규분포에서 넓이 구하기’입니다. 표준화한 값을 표에서 찾아 넓이를 읽던 그 계산입니다.</p>
+        <div class="eq"><b>검정력</b> ≈ Φ( <em>d</em> × √( <em>n</em> ÷ 2 ) − 1.96 )</div>
+        <div class="tw"><table class="tb">
+          <thead><tr><th>식 조각</th><th>읽는 법</th><th>뜻</th></tr></thead>
+          <tbody>
+            <tr><td><em>d</em></td><td>디</td><td><span class="jt" data-g="효과 크기">효과 크기</span>. 평균 차이 ÷ 표준편차. 1.25cm ÷ 2.5cm = 0.5</td></tr>
+            <tr><td><em>n</em></td><td>엔</td><td>집단별 화분 수</td></tr>
+            <tr><td>1.96</td><td>—</td><td>양측 α = 0.05일 때 경보가 울리는 경계(표준정규분포)</td></tr>
+            <tr><td>Φ( )</td><td>대문자 파이</td><td>표준정규분포에서 그 값보다 왼쪽 넓이. 표나 프로그램으로 읽는다</td></tr>
+          </tbody>
+        </table></div>
+        <div class="hand"><b>숫자로 한 번 해 보기</b>
+          <ol>
+            <li>새 흙의 참 효과가 1.25cm(d = 0.5)라고 하자. 화분 10개씩이면 √(10 ÷ 2) = √5 = 2.236</li>
+            <li>0.5 × 2.236 = 1.118, 1.118 − 1.96 = −0.842, Φ(−0.842) ≈ <b>0.20</b> (t 분포로 정확히 계산하면 0.185)</li>
+            <li>효과가 진짜 있어도 다섯 번 중 네 번은 ‘유의 아님’이 나오는 실험이었다</li>
+            <li>화분 64개씩이면 √32 = 5.657, 0.5 × 5.657 − 1.96 = 0.868, Φ(0.868) ≈ <b>0.81</b></li>
+            <li>모아의 결과로 차이의 95% 구간도 구해 보자. SE = 2.5 × √0.2 = 1.118, 1.4 ± 2.101 × 1.118 = 1.4 ± 2.35 → <b>(−0.95cm, 3.75cm)</b></li>
+          </ol>
+        </div>
+        <p class="ask" style="margin-top:10px"><b>조수 하루</b> “구간이 −1cm부터 3.7cm까지예요. ‘효과 없음’도 ‘꽤 큰 효과’도 다 들어 있어요. 버릴 근거가 아니라 모르는 상태였네요.”</p>
+      </div>
+    </div>
+
+    <div class="talk">
+      <div class="say" data-who="doc">
+        <img class="who" data-who="doc" data-mood="board" alt="" aria-hidden="true">
+        <div><b class="name">박사</b><p>아래는 새 흙이 <b>진짜로 효과가 있는</b> 세계(d = 0.5)입니다. 화분 수를 바꿔 가며 100번씩 실험하고, 막대가 0을 걸치는지 보세요.</p></div>
+      </div>
+      <div class="say" data-who="robo">
+        <img class="who" data-who="robo" data-mood="smile" alt="" aria-hidden="true">
+        <div><b class="name">주판봇</b><p>효과가 진짜 있는 세계면 매번 유의하게 나오겠지. 진짜는 숨길 수 없거든.</p></div>
+      </div>
+      <div class="say" data-who="fly">
+        <img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true">
+        <div><b class="name">초파리 연구원</b><p>화분을 10개로 두고 돌려 봐. 진짜 효과가 있는데도 노란 막대(유의 아님)가 몇 개나 나오는지.</p></div>
+      </div>
+    </div>
+
+    <section class="panel">
+      <h3>검정력 모형 — 효과가 진짜 있는 세계에서 100번 실험</h3>
+      <div class="cwrap"><canvas id="c4" height="320" aria-label="실험 40번의 평균 차이 95% 구간 막대. 초록은 0을 걸치지 않아 유의한 실험, 노랑은 0을 걸쳐 유의하지 않은 실험. 세로 점선은 참 효과와 0이다."></canvas></div>
+      <div class="ctrl">
+        <div class="group">
+          <span class="glabel">참 효과 크기 d <span class="val" id="v4d">0.50</span></span>
+          <input type="range" id="s4d" min="0" max="1" step="0.05" value="0.5" aria-label="참 효과 크기">
+        </div>
+        <div class="group">
+          <span class="glabel">집단별 화분 수 <span class="val" id="v4n">10</span></span>
+          <input type="range" id="s4n" min="5" max="100" step="1" value="10" aria-label="집단별 화분 수">
+        </div>
+        <div class="group">
+          <button class="bt primary" id="b4run">100번 돌리기</button>
+        </div>
+      </div>
+      <section class="kpis" id="k4"></section>
+      <div class="eq" id="eq4"></div>
+      <div class="insight" id="ins4" aria-live="polite"></div>
+    </section>
+
+    <div class="explain">
+      <h4>풀이 — 이 모형에서 보이는 것</h4>
+      <ol>
+        <li>화분 10개씩이면 막대 대부분이 노랑입니다. 효과가 진짜 있는데도 실험의 약 80%가 “유의하지 않음”으로 끝납니다.</li>
+        <li>화분 수를 64 근처로 올리면 초록이 80% 안팎이 됩니다. 실험 전에 이 계산(검정력 분석)으로 필요한 표본 수를 정합니다.</li>
+        <li>막대 길이(구간의 폭)는 화분 수가 늘수록 짧아집니다. 짧은 막대가 0을 걸치면 “효과가 있더라도 작다”는 정보가 되지만, 긴 막대가 0을 걸치는 것은 “모른다”에 가깝습니다.</li>
+      </ol>
+      <div class="lim"><b>이 단계의 한계</b> — 화분 수를 키우면 효과를 잘 잡습니다. 그런데 계속 키우면 아주 작아서 쓸모없는 효과까지 ‘유의’가 됩니다. 다음 단계에서 p와 효과 크기를 떼어 봅니다.</div>
+    </div>
+
+    <div class="say" data-who="moa">
+      <img class="who" data-who="moa" data-mood="cheer" alt="" aria-hidden="true">
+      <div><b class="name">인턴 모아</b><p>새 흙, 안 버릴래요! 구간이 −1cm부터 3.7cm까지라 ‘효과 없음’이라고 할 수 없어요. 화분 64개씩으로 다시 해 볼게요.</p></div>
+    </div>
+
+    <details class="more"><summary>자세히 — 회사 실험에 옮겨 보기</summary><div class="min">
+    <div class="bridge field">
+      <h4>현장에 옮기면</h4>
+      A/B 테스트를 사흘 돌리고 “유의 아님, 기능 폐기”로 끝내는 일이 흔합니다. 시작 전에 “이 정도 차이를 80% 확률로 잡으려면 사용자가 몇 명 필요한가”를 계산해 두고, 그만큼 모이기 전에는 결론을 내지 않습니다.
+      <span class="limit">비유의 한계: 실제 서비스는 사용자가 매일 바뀌고 계절 효과가 있어, 교과서의 독립 표본 가정이 완전히 맞지는 않습니다.</span>
+    </div>
+    </div></details>
+
+    <details class="code">
+      <summary>파이썬 코드로 보면 (몰라도 됩니다)</summary>
+      <div class="cin">
+        <pre>from statsmodels.stats.power import TTestIndPower
+TTestIndPower().power(effect_size=0.5, nobs1=10, alpha=0.05)   # 0.185
+TTestIndPower().solve_power(effect_size=0.5, power=0.8, alpha=0.05)  # 약 64</pre>
+        <p class="mean">뜻 — 첫 줄은 화분 10개씩일 때의 검정력, 둘째 줄은 검정력 80%를 얻는 데 필요한 집단별 화분 수를 구한다.</p>
+      </div>
+    </details>
+
+    <div class="quiz" data-quiz="lv4"></div>
+  </div>
+</section>
+
+<section class="level" id="lv5">
+  <div class="wrap">
+    <div class="lvhead">
+      <div class="hexno">5<small>크기</small></div>
+      <h2>⑤ 효과 크기와 표본 크기 — 작은 p가 큰 효과는 아니다</h2>
+      <p class="sub"><span class="lvtag g">방법: 효과 크기와 구간을 함께 보고한다</span><span class="lvtag s">일상: 먼지 한 톨에도 반응하는 정밀 저울</span></p>
+    </div>
+    <div class="guide"><img data-who="sia" data-mood="guide" alt="">
+      <div class="g"><b>인턴 시아</b><span class="step">5 / 7</span> 이제 X팀 차례예요. X1 님의 “작은 p = 큰 효과”와 X3 님의 “0.05 문턱”을 봅니다.</div></div>
+    <div class="threeline"><b class="t">이 단계 3줄</b><ol>
+      <li>p는 <b>효과 크기</b>와 <b>표본 크기</b>가 섞여서 나온 숫자다.</li>
+      <li>표본이 아주 크면 쓸모없을 만큼 작은 효과도 p가 아주 작아진다. 화분 10,000개씩이면 1.25mm 차이도 p = 0.0004다.</li>
+      <li>0.049와 0.051은 거의 같은 증거다. 문턱 하나로 성공·실패를 가르지 말고 차이와 구간을 함께 보고한다.</li></ol></div>
+
+    <details class="more"><summary>자세히 — 정밀 저울에 빗대어 보기</summary><div class="min">
+    <div class="pair">
+      <div><div class="tag fly">일상으로 치면</div><p>0.001g까지 재는 저울로 사과 두 개를 재면 언제나 “무게가 다르다”고 나옵니다. 저울이 정밀하다는 것과 그 차이가 중요하다는 것은 다른 이야기입니다. 표본을 키우는 것은 저울을 정밀하게 만드는 일입니다.</p></div>
+      <div><div class="tag nn">통계로는</div><p>검정통계량은 대략 “효과 크기 × 표본 크기의 제곱근”입니다. 그래서 p가 작다는 것은 “차이가 0이라고 보기 어렵다”는 뜻일 뿐, “차이가 크다”는 뜻이 아닙니다. 효과의 크기는 효과 크기와 신뢰구간으로 따로 말합니다 <sup>[2]</sup>.</p></div>
+    </div>
+    </div></details>
+
+    <div class="why2">
+      <div class="whybox">
+        <h4>왜 효과 크기를 따로 보나</h4>
+        <ol>
+          <li><b>문제 상황</b> — 두 비료가 모두 ‘유의’로 나왔습니다. 하나는 p = 0.016, 다른 하나는 p = 0.0004. X1은 뒤의 것을 고르자고 합니다.</li>
+          <li><b>앞 방법의 한계</b> — p는 화분 수에 따라 크게 달라집니다. 화분을 많이 쓴 실험의 p가 작은 것은 효과가 커서가 아닐 수 있습니다.</li>
+          <li><b>해법</b> — “얼마나 다른가”(평균 차이·효과 크기)와 “얼마나 확실한가”(구간)를 따로 보고합니다. 업무 결정은 차이의 크기와 비용으로 합니다.</li>
+        </ol>
+        <p class="easy"><b>쉽게 말하면</b> “확실히 다르다”와 “많이 다르다”는 다른 문장입니다. p는 앞의 것만 말합니다.</p>
+      </div>
+      <div class="mathbox">
+        <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+        <p class="ask"><b>조수 하루</b> “X1 님 말처럼 p가 작으면 효과도 큰 거 아니에요? 효과랑 화분 수가 어떻게 섞여 있어요?”</p>
+        <p class="school">학교 수학으로 보면 — 중학교의 ‘제곱근’입니다. 화분을 4배로 늘리면 √4 = 2이므로, 같은 효과에서 t가 2배가 됩니다.</p>
+        <div class="eq"><b>t</b> ≈ <em>d</em> × √( <em>n</em> ÷ 2 ) &nbsp; (두 집단 화분 수가 같을 때)</div>
+        <div class="tw"><table class="tb">
+          <thead><tr><th>식 조각</th><th>읽는 법</th><th>뜻</th></tr></thead>
+          <tbody>
+            <tr><td><em>d</em></td><td>디</td><td>효과 크기. 키 차이를 퍼짐(2.5cm)으로 나눈 값</td></tr>
+            <tr><td>√( <em>n</em> ÷ 2 )</td><td>루트 엔 나누기 2</td><td>화분 수가 만드는 ‘저울의 정밀도’</td></tr>
+            <tr><td>×</td><td>곱하기</td><td>둘이 곱해져 있어서, 한쪽이 작아도 다른 쪽이 크면 t가 커진다</td></tr>
+          </tbody>
+        </table></div>
+        <div class="hand"><b>숫자로 한 번 해 보기</b>
+          <ol>
+            <li>비료 가: d = 0.8(키 차이 2cm), 화분 20개씩 → √10 = 3.162, t = 0.8 × 3.162 = 2.53 → <b>p = 0.016</b></li>
+            <li>비료 나: d = 0.05(키 차이 0.125cm, 약 1.25mm), 화분 10,000개씩 → √5,000 = 70.71, t = 0.05 × 70.71 = 3.54 → <b>p = 0.0004</b></li>
+            <li>나의 p가 40배 작지만 효과는 16배 작다 (0.8 ÷ 0.05 = 16)</li>
+            <li>문턱 쪽도 보자. p = 0.049와 0.051의 경계값은 1.969와 1.951로, 차이가 0.018뿐이다. 화분 한두 개만 달라져도 뒤바뀐다</li>
+          </ol>
+        </div>
+        <p class="ask" style="margin-top:10px"><b>조수 하루</b> “나 비료는 ‘확실히’ 다르지만 ‘조금’ 달라요. 1.25mm 키우자고 화분 2만 개 비용을 쓸 순 없겠어요.”</p>
+      </div>
+    </div>
+
+    <div class="talk">
+      <div class="say wrong" data-who="x1">
+        <img class="who" data-who="x1" data-mood="e09" alt="" aria-hidden="true">
+        <div><b class="name">미공개 X1</b><p>그래도 p가 0.0004면 효과가 대단한 거라니까.</p></div>
+      </div>
+      <div class="say" data-who="robo">
+        <img class="who" data-who="robo" data-mood="happy" alt="" aria-hidden="true">
+        <div><b class="name">주판봇</b><p>화분 10,000개! 크게 가자. p가 작을수록 수익이다.</p></div>
+      </div>
+      <div class="say" data-who="fly">
+        <img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true">
+        <div><b class="name">초파리 연구원</b><p>‘작은 효과 · 큰 표본’ 단추를 눌러 봐. p는 아주 작은데, 키 차이가 몇 mm인지 숫자 요약을 봐.</p></div>
+      </div>
+    </div>
+
+    <section class="panel">
+      <h3>효과·표본 분리 모형 — 화분 수에 따라 p가 내려가는 곡선</h3>
+      <div class="cwrap"><canvas id="c5" height="270" aria-label="가로축은 집단별 화분 수(로그 눈금), 세로축은 p값(로그 눈금). 현재 효과 크기에서 화분 수가 늘수록 p가 내려가는 곡선과 0.05 기준선, 현재 위치 점."></canvas></div>
+      <div class="ctrl">
+        <div class="group">
+          <span class="glabel">효과 크기 d <span class="val" id="v5d">0.50</span></span>
+          <input type="range" id="s5d" min="0.01" max="1" step="0.01" value="0.5" aria-label="효과 크기">
+        </div>
+        <div class="group">
+          <span class="glabel">집단별 화분 수 <span class="val" id="v5n">20</span></span>
+          <input type="range" id="s5n" min="0" max="1000" step="1" value="326" aria-label="집단별 화분 수, 로그 눈금">
+        </div>
+        <div class="group">
+          <button class="bt" id="b5a">큰 효과 · 작은 표본</button>
+          <button class="bt" id="b5b">작은 효과 · 큰 표본</button>
+        </div>
+      </div>
+      <section class="kpis" id="k5"></section>
+      <div class="eq" id="eq5"></div>
+      <div class="insight" id="ins5" aria-live="polite"></div>
+      <h3>문턱 비교 — p = 0.049와 p = 0.051의 구간</h3>
+      <div class="cwrap"><canvas id="c5b" height="130" aria-label="p가 0.049인 실험과 0.051인 실험의 평균 차이와 95% 구간 막대. 두 막대가 거의 겹친다."></canvas></div>
+    </section>
+
+    <div class="explain">
+      <h4>풀이 — 이 모형에서 보이는 것</h4>
+      <ol>
+        <li>효과 크기를 그대로 두고 화분 수만 늘려도 p는 끝없이 내려갑니다. 곡선이 0.05 선을 지나는 지점은 효과가 작을수록 오른쪽(큰 표본)으로 갑니다.</li>
+        <li>‘작은 효과 · 큰 표본’에서 p는 0.0004지만 평균 차이는 약 0.13cm입니다. ‘큰 효과 · 작은 표본’은 p = 0.016이지만 차이는 2cm입니다. p만 보면 순서가 거꾸로 보입니다.</li>
+        <li>아래 문턱 비교에서 p = 0.049와 0.051의 구간 막대는 거의 겹칩니다. 하나는 ‘성공’, 하나는 ‘실패’로 부르면 같은 증거를 정반대로 보고하게 됩니다 <sup>[5]</sup>.</li>
+        <li>곡선의 p는 “효과가 정확히 그만큼 관측됐다면”의 값입니다. 실제 실험의 p는 ⑥단계에서 보듯 이 근처에서 크게 흔들립니다.</li>
+      </ol>
+      <div class="lim"><b>이 단계의 한계</b> — 실험 한 번 안에서 p를 읽는 법은 정리했습니다. 그런데 같은 실험을 다시 하면 p는 같게 나올까요? 그리고 여러 가지를 재면? 다음 단계입니다.</div>
+    </div>
+
+    <div class="talk">
+      <div class="say" data-who="x1">
+        <img class="who" data-who="x1" data-mood="e02" alt="" aria-hidden="true">
+        <div><b class="name">미공개 X1</b><p>…p는 ‘우연보다 큰가’에 대한 숫자였구나. ‘얼마나 큰가’는 효과 크기랑 구간을 따로 봐야 하고. 인정.</p></div>
+      </div>
+      <div class="say" data-who="x3">
+        <img class="who" data-who="x3" data-mood="e09" alt="" aria-hidden="true">
+        <div><b class="name">미공개 X3</b><p>0.049랑 0.051이 거의 같은 막대네. 문턱 얘기는 철회할게. 그래도 스무 개 재기는 아직 포기 못 해.</p></div>
+      </div>
+    </div>
+
+    <details class="more"><summary>자세히 — 데이터 분석에서 같은 숫자를 만날 때</summary><div class="min">
+    <div class="bridge gen">
+      <h4>데이터 분석으로 치면</h4>
+      사용자 100만 명이 들어오는 A/B 테스트에서는 전환율 0.01%p 차이도 p &lt; 0.001이 됩니다. 보고서에는 “유의함” 대신 “전환율 +0.01%p (95% 구간 0.005~0.015%p), 개발 비용 대비 효과는 …”처럼 차이·구간·비용을 함께 적습니다.
+      <span class="limit">비유의 한계: 어느 정도 차이가 ‘의미 있는지’는 통계가 아니라 업무의 비용과 목표가 정합니다.</span>
+    </div>
+    </div></details>
+
+    <details class="code">
+      <summary>파이썬 코드로 보면 (몰라도 됩니다)</summary>
+      <div class="cin">
+        <pre>for d, n in [(0.8, 20), (0.05, 10000)]:
+    t = d * (n / 2) ** 0.5
+    print(d, n, 2 * stats.t.sf(t, df=2*n - 2))   # 0.016, 0.0004</pre>
+        <p class="mean">뜻 — 효과 크기와 화분 수만으로 t와 p를 만든다. 두 줄의 p 순서와 효과 순서가 반대다.</p>
+      </div>
+    </details>
+
+    <div class="quiz" data-quiz="lv5"></div>
+  </div>
+</section>
+
+<section class="level" id="lv6">
+  <div class="wrap">
+    <div class="lvhead">
+      <div class="hexno">6<small>반복</small></div>
+      <h2>⑥ 재현 버튼과 다트 스무 개</h2>
+      <p class="sub"><span class="lvtag g">방법: 같은 실험을 다시 하고, 검정 횟수를 센다</span><span class="lvtag s">연구실: 휴게실 다트판</span></p>
+    </div>
+    <div class="guide"><img data-who="sia" data-mood="guide" alt="">
+      <div class="g"><b>인턴 시아</b><span class="step">6 / 7</span> X2 님의 “97% 재현”과 X3 님의 “스무 개 재기”를 한 번에 봅니다.</div></div>
+    <div class="threeline"><b class="t">이 단계 3줄</b><ol>
+      <li>p는 실험할 때마다 크게 흔들린다. p = 0.03이던 실험을 다시 하면, 효과가 관측된 크기 그대로라 해도 유의하게 나올 확률은 <b>약 58%</b>다.</li>
+      <li>그러니 1 − p는 재현 확률이 아니다.</li>
+      <li>효과가 없는 것 스무 개를 재면 적어도 하나가 ‘유의’할 확률은 <b>64%</b>다. 몇 개를 쟀는지 함께 보고하고, 필요하면 기준을 보정한다.</li></ol></div>
+
+    <details class="more"><summary>자세히 — 다트판에 빗대어 보기</summary><div class="min">
+    <div class="pair">
+      <div><div class="tag fly">연구실에서는</div><p>눈을 감고 다트를 한 번 던져 과녁에 맞히면 대단해 보입니다. 하지만 스무 번 던져서 하나 맞힌 것을 “명중”이라고 보고하면 이야기가 다릅니다. 그리고 한 번 맞힌 사람에게 다시 던지게 하면, 대개는 빗나갑니다.</p></div>
+      <div><div class="tag nn">통계로는</div><p>같은 방법으로 다시 했을 때 같은 결론이 나오는지를 재현이라 합니다. 심리학 연구 100편을 다시 한 대규모 사업에서, 원래 97%가 유의했던 연구들이 다시 했을 때는 36%만 유의했습니다 <sup>[1]</sup>. 여러 개를 검정해 하나를 고르는 문제는 <span class="jt" data-g="다중 비교">다중 비교</span>라고 합니다.</p></div>
+    </div>
+    </div></details>
+
+    <div class="why2">
+      <div class="whybox">
+        <h4>왜 다시 하고, 횟수를 세나</h4>
+        <ol>
+          <li><b>문제 상황</b> — X2는 “다시 해도 97%로 유의”, X3는 “스무 개 재면 하나는 걸린다”고 합니다. 둘 다 실험 ‘한 번’만 보고 있습니다.</li>
+          <li><b>앞 방법의 한계</b> — p는 그 실험 한 번의 숫자입니다. 표본이 바뀌면 p도 바뀝니다. 그리고 여러 번 재고 가장 좋은 것만 고르면, 고르는 행동 자체가 우연을 끌어들입니다.</li>
+          <li><b>해법</b> — 같은 실험을 새 표본으로 다시 하고, 처음부터 몇 개를 비교했는지 다 적습니다. 여러 개를 비교했다면 기준을 좁힙니다(본페로니 보정 등).</li>
+        </ol>
+        <p class="easy"><b>쉽게 말하면</b> 한 번 잘 나온 결과는 “운이 좋았던 한 번”일 수 있습니다. 다시 해 봐야 알고, 몇 번 던졌는지 밝혀야 합니다.</p>
+      </div>
+      <div class="mathbox">
+        <h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+        <p class="ask"><b>조수 하루</b> “재현 확률이 58%라는 건 어떻게 나와요? 그리고 ‘적어도 하나’는 어떻게 계산해요?”</p>
+        <p class="school">학교 수학으로 보면 — 고등학교 확률과 통계의 ‘여사건’과 ‘독립시행’입니다. “적어도 하나”는 1에서 “하나도 없을 확률”을 빼서 구합니다.</p>
+        <div class="eq"><b>재현 확률</b> ≈ Φ( <em>z</em><sub>관측</sub> − 1.96 )</div>
+        <div class="eq"><b>적어도 하나 유의</b> = 1 − ( 1 − <i>α</i> )<sup><em>k</em></sup></div>
+        <div class="tw"><table class="tb">
+          <thead><tr><th>식 조각</th><th>읽는 법</th><th>뜻</th></tr></thead>
+          <tbody>
+            <tr><td><em>z</em><sub>관측</sub></td><td>제트 관측</td><td>처음 실험의 검정통계량. p = 0.03이면 약 2.17</td></tr>
+            <tr><td>Φ( )</td><td>대문자 파이</td><td>표준정규분포의 왼쪽 넓이</td></tr>
+            <tr><td><em>k</em></td><td>케이</td><td>검정한 개수. X3의 스무 가지 측정이면 20</td></tr>
+            <tr><td>( 1 − <i>α</i> )<sup><em>k</em></sup></td><td>—</td><td>k개 모두 ‘유의 아님’일 확률 (서로 독립일 때)</td></tr>
+          </tbody>
+        </table></div>
+        <div class="hand"><b>숫자로 한 번 해 보기</b>
+          <ol>
+            <li>처음 실험 p = 0.03 → z ≈ 2.17. 참 효과가 관측된 크기 그대로라고 가장 좋게 가정하면, 다시 한 실험의 z는 2.17을 가운데로 ±1쯤 흔들린다</li>
+            <li>그 z가 1.96을 넘을 확률 = Φ(2.17 − 1.96) = Φ(0.21) ≈ <b>0.58</b>. 97%가 아니다</li>
+            <li>효과 없는 측정 20개: 0.95<sup>20</sup> = 0.358, 1 − 0.358 = <b>0.64</b></li>
+            <li>본페로니 보정: 기준을 0.05 ÷ 20 = 0.0025로 좁히면 1 − 0.9975<sup>20</sup> ≈ <b>0.049</b>로 다시 5% 근처가 된다</li>
+          </ol>
+        </div>
+        <p class="ask" style="margin-top:10px"><b>조수 하루</b> “가장 좋게 가정해도 58%예요. 처음 실험에서 운이 좋았다면 참 효과는 더 작을 테니, 실제로는 더 낮겠네요.”</p>
+      </div>
+    </div>
+
+    <div class="talk">
+      <div class="say wrong" data-who="x2">
+        <img class="who" data-who="x2" data-mood="e16" alt="" aria-hidden="true">
+        <div><b class="name">미공개 X2</b><p>다시 해 봐. 97%로 또 유의하게 나올 거야.</p></div>
+      </div>
+      <div class="say" data-who="doc">
+        <img class="who" data-who="doc" data-mood="board" alt="" aria-hidden="true">
+        <div><b class="name">박사</b><p>비료의 참 효과가 관측된 그대로라고, X2 쪽에 가장 유리하게 놓고 다시 해 보죠. 점 하나가 다시 한 실험 하나입니다.</p></div>
+      </div>
+      <div class="say" data-who="fly">
+        <img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true">
+        <div><b class="name">초파리 연구원</b><p>‘다시 하기 20번’을 몇 번 눌러 봐. 그리고 아래 다트판에서 측정 개수를 20으로 두고 1,000세트를 던져 봐.</p></div>
+      </div>
+    </div>
+
+    <section class="panel">
+      <h3>재현 버튼 — 같은 비료 실험을 다시 하면 p는?</h3>
+      <div class="cwrap"><canvas id="c6" height="210" aria-label="다시 한 실험들의 p값을 로그 눈금 위에 점으로 찍은 그림. 0.05 기준선 왼쪽 점은 유의, 오른쪽은 유의 아님."></canvas></div>
+      <div class="ctrl">
+        <div class="group">
+          <span class="glabel">처음 실험의 p</span>
+          <button class="bt" data-p6="0.03" aria-pressed="true">0.03</button>
+          <button class="bt" data-p6="0.01" aria-pressed="false">0.01</button>
+          <button class="bt" data-p6="0.001" aria-pressed="false">0.001</button>
+        </div>
+        <div class="group">
+          <button class="bt primary" id="b6rep">다시 하기 20번</button>
+          <button class="bt" id="b6reset">처음으로</button>
+        </div>
+      </div>
+      <section class="kpis" id="k6"></section>
+      <div class="insight" id="ins6" aria-live="polite"></div>
+
+      <h3>다트 스무 개 — 효과 없는 측정을 여러 개 재면</h3>
+      <div class="cwrap"><canvas id="c6b" height="190" aria-label="한 세트에서 잰 측정들의 p값 점. 기준선보다 왼쪽에 떨어진 점은 빨간색으로 표시된다."></canvas></div>
+      <div class="ctrl">
+        <div class="group">
+          <span class="glabel">한 세트에서 재는 측정 수 k <span class="val" id="v6k">20</span></span>
+          <input type="range" id="s6k" min="1" max="40" step="1" value="20" aria-label="측정 수">
+        </div>
+        <div class="group">
+          <button class="bt" id="b6bon" aria-pressed="false">본페로니 보정</button>
+          <button class="bt" id="b6one">한 세트 던지기</button>
+          <button class="bt primary" id="b6k">1,000세트 던지기</button>
+        </div>
+      </div>
+      <section class="kpis" id="k6b"></section>
+      <div class="eq" id="eq6"></div>
+      <div class="insight" id="ins6b" aria-live="polite"></div>
+    </section>
+
+    <div class="explain">
+      <h4>풀이 — 이 모형에서 보이는 것</h4>
+      <ol>
+        <li>p = 0.03인 실험을 다시 하면 점들이 0.0001 근처부터 0.5 근처까지 넓게 흩어집니다. 기준선 왼쪽(유의)은 절반을 조금 넘는 정도입니다. 처음 p가 0.001이어야 재현이 90% 안팎이 됩니다. 이렇게 p가 실험마다 크게 뛰는 모습을 ‘p값의 춤’이라고 부르기도 합니다 <sup>[6]</sup>.</li>
+        <li>이것도 X2에게 가장 유리한 가정입니다. 실제로는 처음에 운 좋게 크게 나온 결과일수록 참 효과가 더 작아, 재현율은 더 낮아집니다. 재현 사업에서 다시 한 연구의 효과 크기가 대체로 원래의 절반 이하였던 것과 같은 방향입니다 <sup>[1]</sup>.</li>
+        <li>다트판에서 k = 20이면 1,000세트 가운데 약 640세트에서 적어도 하나가 빨간 점이 됩니다. 효과는 모두 0인데도요. 보정을 켜면 다시 5% 근처로 내려옵니다.</li>
+      </ol>
+      <div class="lim"><b>이 단계의 한계</b> — 여러 번 재고 가장 좋은 것을 고르는 함정은 통계만의 문제가 아닙니다. AI 모델을 같은 시험지로 여러 번 고를 때도 똑같이 생깁니다. 마지막 단계에서 둘을 나란히 봅니다.</div>
+    </div>
+
+    <div class="talk">
+      <div class="say" data-who="x2">
+        <img class="who" data-who="x2" data-mood="e02" alt="" aria-hidden="true">
+        <div><b class="name">미공개 X2</b><p>1 − p는 재현 확률이 아니었네. 같은 비료라도 다시 하면 p가 이렇게 뛰어. 한 번의 p는 그 실험 한 번의 숫자일 뿐이었어.</p></div>
+      </div>
+      <div class="say" data-who="x3">
+        <img class="who" data-who="x3" data-mood="e02" alt="" aria-hidden="true">
+        <div><b class="name">미공개 X3</b><p>스무 개 재서 하나 걸린 건 발견이 아니라 다트였구나. 몇 개 쟀는지 전부 적을게.</p></div>
+      </div>
+    </div>
+
+    <details class="more"><summary>자세히 — 회사 보고서로 옮겨 보기</summary><div class="min">
+    <div class="bridge field">
+      <h4>현장에 옮기면</h4>
+      실험 전에 “주 평가 지표 하나”와 “분석 방법”을 적어 두면(사전 등록), 나중에 여러 지표를 뒤져 좋은 것만 고르는 일이 줄어듭니다. 지표 스무 개짜리 대시보드에서 하나가 ‘유의’로 빛나면, 먼저 새 기간 데이터로 다시 확인합니다.
+      <span class="limit">비유의 한계: 실제 지표들은 서로 얽혀 있어 독립이 아닙니다. 그래서 0.64라는 값은 독립을 가정한 계산이고, 실제 값은 그보다 작거나 클 수 있습니다.</span>
+    </div>
+    </div></details>
+
+    <details class="code">
+      <summary>파이썬 코드로 보면 (몰라도 됩니다)</summary>
+      <div class="cin">
+        <pre>from scipy.stats import norm
+z = norm.isf(0.03 / 2)                 # 2.17
+print(norm.cdf(z - 1.96))              # 재현 확률 약 0.58
+print(1 - 0.95 ** 20)                  # 적어도 하나 유의 0.64</pre>
+        <p class="mean">뜻 — 손계산의 두 식을 그대로 옮겼다. 첫째는 재현 확률, 둘째는 측정 20개 중 적어도 하나가 우연히 유의할 확률이다.</p>
+      </div>
+    </details>
+
+    <div class="quiz" data-quiz="lv6"></div>
+  </div>
+</section>

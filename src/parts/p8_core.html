@@ -1,0 +1,425 @@
+<script>
+/* =====================================================================
+   연구실 해설 대시보드 · 공용 모듈 (p-value 특별편)
+   외부 라이브러리 없음 · 브라우저 저장소 사용 없음
+   ===================================================================== */
+(function(){
+'use strict';
+var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.LAB = {reduce:reduce};
+
+/* ---------- 도우미 ---------- */
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);
+  t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};}
+function gauss(r){var u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r());}
+function erf(x){var s=x<0?-1:1;x=Math.abs(x);
+  var a1=0.254829592,a2=-0.284496736,a3=1.421413741,a4=-1.453152027,a5=1.061405429,p=0.3275911;
+  var t=1/(1+p*x), y=1-(((((a5*t+a4)*t)+a3)*t+a2)*t+a1)*t*Math.exp(-x*x);
+  return s*y;}
+function Phi(z){return 0.5*(1+erf(z/Math.SQRT2));}
+/* 표준정규 분위수 (Acklam 근사) */
+function PhiInv(p){
+  var a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.3577518672690,-30.66479806614716,2.506628277459239],
+      b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155288572],
+      c=[-0.007784894002430293,-0.3223964580411365,-2.400758277161838,-2.549732539343734,4.374664141464968,2.938163982698783],
+      d=[0.007784695709041462,0.3224671290700398,2.445134137142996,3.754408661907416],q,r;
+  if(p<0.02425){q=Math.sqrt(-2*Math.log(p));return(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+  if(p>1-0.02425){q=Math.sqrt(-2*Math.log(1-p));return-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+  q=p-0.5;r=q*q;return(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+}
+/* 로그 감마 (Lanczos) */
+function lgam(x){var g=7,c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,
+  -176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+  if(x<0.5)return Math.log(Math.PI/Math.sin(Math.PI*x))-lgam(1-x);
+  x-=1;var a=c[0],t=x+g+0.5;for(var i=1;i<9;i++)a+=c[i]/(x+i);
+  return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a);}
+/* 정규화 불완전 베타 */
+function betacf(a,b,x){var MAXIT=200,EPS=3e-14,FPMIN=1e-300,qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;
+  if(Math.abs(d)<FPMIN)d=FPMIN;d=1/d;var h=d;
+  for(var m=1;m<=MAXIT;m++){var m2=2*m,aa=m*(b-m)*x/((qam+m2)*(a+m2));
+    d=1+aa*d;if(Math.abs(d)<FPMIN)d=FPMIN;c=1+aa/c;if(Math.abs(c)<FPMIN)c=FPMIN;d=1/d;h*=d*c;
+    aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));
+    d=1+aa*d;if(Math.abs(d)<FPMIN)d=FPMIN;c=1+aa/c;if(Math.abs(c)<FPMIN)c=FPMIN;d=1/d;var del=d*c;h*=del;
+    if(Math.abs(del-1)<EPS)break;}
+  return h;}
+function ibeta(x,a,b){if(x<=0)return 0;if(x>=1)return 1;
+  var bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));
+  if(x<(a+1)/(a+b+2))return bt*betacf(a,b,x)/a;
+  return 1-bt*betacf(b,a,1-x)/b;}
+/* t 분포 양측 p값 */
+function tp2(t,df){t=Math.abs(t);return ibeta(df/(df+t*t),df/2,0.5);}
+/* t 분포 양측 임계값 (이분법) */
+function tcrit2(alpha,df){var lo=0,hi=50;for(var i=0;i<80;i++){var m=(lo+hi)/2;if(tp2(m,df)>alpha)lo=m;else hi=m;}return (lo+hi)/2;}
+function fit(c,h){var d=window.devicePixelRatio||1,
+  w=c.clientWidth||(c.parentElement&&c.parentElement.clientWidth)||600;
+  if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){
+    c.width=Math.round(w*d);c.height=Math.round(h*d);c.style.height=h+'px';}
+  var x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return w;}
+function stamp(ctx,W,txt){ctx.save();
+  ctx.font='700 11px "IBM Plex Sans KR",system-ui,sans-serif';
+  var tw=ctx.measureText(txt).width+16,x=W-tw-8,y=8;
+  ctx.fillStyle='rgba(163,92,0,.08)';ctx.strokeStyle='rgba(163,92,0,.7)';ctx.lineWidth=1;
+  ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(x,y,tw,20,10);else ctx.rect(x,y,tw,20);
+  ctx.fill();ctx.stroke();
+  ctx.fillStyle='#a35c00';ctx.textAlign='left';ctx.textBaseline='middle';
+  ctx.fillText(txt,x+8,y+10);ctx.restore();}
+function num(n,d){return n.toLocaleString('ko-KR',{minimumFractionDigits:d===undefined?0:d,maximumFractionDigits:d===undefined?0:d});}
+function kpi(el,items){el.innerHTML=items.map(function(i){
+  return '<div class="kpi '+(i.c||'')+'"><div class="k">'+i.k+'</div><div class="v">'+i.v+'</div>'+
+         (i.n?'<div class="n">'+i.n+'</div>':'')+'</div>';}).join('');}
+function fmtp(p){if(p<0.0001)return '< 0.0001';if(p<0.001)return p.toFixed(4);if(p<0.01)return p.toFixed(3);return p.toFixed(3);}
+window.LAB.rng=rng;window.LAB.gauss=gauss;window.LAB.Phi=Phi;window.LAB.PhiInv=PhiInv;
+window.LAB.tp2=tp2;window.LAB.tcrit2=tcrit2;window.LAB.fmtp=fmtp;
+window.LAB.fit=fit;window.LAB.stamp=stamp;window.LAB.num=num;window.LAB.kpi=kpi;
+
+/* ---------- 보이는 캔버스만 그리는 루프 ---------- */
+var mods=[],vis=new Set();
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+  es.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target);});
+},{rootMargin:'120px'}):null;
+function addMod(el,fn){mods.push({el:el,fn:fn});if(io)io.observe(el);else vis.add(el);}
+window.LAB.addMod=addMod;
+var last=0;
+function loop(ts){var dt=last?Math.min(0.05,(ts-last)/1000):0.016;last=ts;
+  for(var i=0;i<mods.length;i++){var m=mods[i];if(vis.has(m.el)){try{m.fn(dt);}catch(e){}}}
+  requestAnimationFrame(loop);}
+window.LAB.redraw=function(){mods.forEach(function(m){try{m.fn(0);}catch(e){}});};
+window.LAB.start=function(){
+  mods.forEach(function(m){try{m.fn(0);}catch(e){}});
+  requestAnimationFrame(loop);
+  window.addEventListener('resize',function(){mods.forEach(function(m){try{m.fn(0);}catch(e){}});});
+};
+
+/* ---------- 캐릭터 ---------- */
+/*SPRITE_INJECT*/
+var Cast=(function(){
+  var DEF={doc:'doc_front',asst:'asst_smile',fly:'fly_clip',robo:'robo_smile',
+           sia:'sia_smile',moa:'moa_smile',x1:'x1_hint',x2:'x2_hint',x3:'x3_hint'};
+  var A=(typeof SPRITE_ALIAS!=='undefined')?SPRITE_ALIAS:{};
+  var S=(typeof SPRITE!=='undefined')?SPRITE:{};
+  function src(who,mood){
+    var k=who+'_'+(mood||'');
+    if(A[k]&&S[A[k]])return S[A[k]];
+    if(S[k])return S[k];
+    var d=DEF[who];
+    if(d&&A[d]&&S[A[d]])return S[A[d]];
+    for(var key in S){if(key.indexOf(who+'_')===0)return S[key];}
+    return '';
+  }
+  function fill(root){
+    var sc=root||document;
+    Array.prototype.forEach.call(sc.querySelectorAll('img[data-who]'),function(i){
+      var u=src(i.dataset.who,i.dataset.mood);
+      if(u)i.src=u;else i.style.visibility='hidden';
+    });
+  }
+  function set(img,who,mood){
+    if(!img)return;var u=src(who,mood);if(!u)return;
+    if(reduce){img.src=u;return;}
+    img.style.transition='opacity .2s';img.style.opacity=0;
+    setTimeout(function(){img.src=u;img.style.opacity=1;},200);
+  }
+  return {src:src,fill:fill,set:set};
+})();
+window.LAB.Cast=Cast;
+
+/* ---------- 용어 말풍선 ---------- */
+var GL={
+ '귀무가설':['귀무가설 (H₀)','검정','“효과가 없다”는 기본 가정. 검정은 이 가정을 먼저 사실로 놓고, 버릴 만한 증거가 있는지를 묻는다.'],
+ 'p값':['p값 (유의확률)','검정','귀무가설이 참이라고 할 때, 같은 실험을 되풀이하면 관측된 결과만큼 또는 더 극단적인 결과가 나올 확률. 귀무가설이 참일 확률이 아니다.'],
+ '유의수준':['유의수준 α','검정','효과가 없을 때 잘못 “유의”로 판정해도 되는 비율의 상한. 보통 0.05로 두고 자료를 보기 전에 정한다.'],
+ '제1종 오류':['제1종 오류','검정','효과가 없는데 있다고 판정하는 잘못. 그 확률을 α로 묶는다.'],
+ '제2종 오류':['제2종 오류','검정','효과가 있는데 없다고 판정하는 잘못. 그 확률을 β라 쓴다.'],
+ '검정력':['검정력','검정','효과가 실제로 있을 때 그것을 유의하다고 잡아낼 확률. 1 − β. 표본 크기와 효과 크기로 정해진다.'],
+ '기저율':['기저율','확률','시험하는 가설들 가운데 실제로 효과가 있는 것의 비율. 드문 것을 찾을수록 낮다.'],
+ '거짓 발견 비율':['거짓 발견 비율','검정','“유의”로 나온 결과 가운데 실제로는 효과가 없던 것의 비율. 기저율·검정력·α를 함께 써야 계산된다.'],
+ '표준오차':['표준오차','추정','효과가 없어도 표본에서 낸 평균 차이가 표본마다 흔들리는 폭. 표준편차 × √(1/n₁ + 1/n₂).'],
+ '효과 크기':['효과 크기 (d)','검정','평균 차이를 표준편차로 나눈 값. p와 달리 표본 크기가 커진다고 커지지 않는다.'],
+ '신뢰구간':['신뢰구간','추정','같은 방법을 반복하면 정해진 비율(예: 95%)로 참값을 포함하도록 만든 범위. 차이의 크기와 불확실성을 함께 보여 준다.'],
+ '다중 비교':['다중 비교','검정','여러 개를 검정하면 효과가 없어도 적어도 하나가 “유의”할 확률이 커지는 문제.'],
+ '본페로니':['본페로니 보정','검정','검정 개수 k로 α를 나눠 기준을 좁히는 가장 단순한 다중 비교 보정.'],
+ '재현':['재현','설계','같은 방법으로 새 표본을 모아 다시 했을 때 같은 결론이 나오는지 보는 일.'],
+ '과적합':['과적합','AI','데이터의 우연한 무늬까지 배워, 새 데이터에서 성능이 떨어지는 현상.'],
+ '테스트 세트':['테스트 세트','AI','모델을 배우거나 고르는 데 쓰지 않고 마지막에 한 번 채점하는 데이터. 여러 번 쓰면 점수가 부풀려진다.'],
+ '모집단':['모집단','표본','알고 싶은 전체. 실제로 관측한 일부(표본)에서 모집단으로 건너가는 것이 통계적 추론이다.'],
+ '설명용 값':['설명용 값','표기','출처가 있는 측정값이 아니라, 계산을 보여 주기 위해 이 페이지에서 정한 숫자.'],
+ '양측':['양측 검정','검정','차이가 어느 방향으로 나든 극단적이면 센다. 이 페이지의 검정은 모두 양측이다.']
+};
+var Gloss=(function(){
+  var tip=document.getElementById('tip'),mode=1,core=['귀무가설','p값','유의수준','검정력','기저율','거짓 발견 비율','표준오차','효과 크기','신뢰구간','다중 비교','재현','테스트 세트'];
+  function show(el,key){
+    var g=GL[key];if(!g)return;
+    tip.innerHTML='<b>'+g[0]+'</b><span class="cat">'+g[1]+'</span><p style="margin:6px 0 0">'+g[2]+'</p>';
+    tip.style.display='block';
+    var r=el.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
+    var x=Math.min(Math.max(8,r.left+window.scrollX),window.innerWidth-tw-8+window.scrollX);
+    var y=r.top+window.scrollY-th-10;
+    if(y<window.scrollY+8)y=r.bottom+window.scrollY+10;
+    tip.style.left=x+'px';tip.style.top=y+'px';
+  }
+  function hide(){tip.style.display='none';}
+  function mark(){
+    var scope=document.querySelectorAll('section.level p, section.level li, section.level td, header.hero p, .first li');
+    Array.prototype.forEach.call(document.querySelectorAll('.jt[data-done]'),function(e){
+      e.replaceWith(document.createTextNode(e.textContent));});
+    if(mode===0){bind();return;}
+    var keys=Object.keys(GL).filter(function(k){return mode===1?core.indexOf(k)>=0:true;});
+    keys.sort(function(a,b){return b.length-a.length;});
+    var seenBy={};
+    Array.prototype.forEach.call(scope,function(p){
+      if(p.closest('#kg')||p.closest('#export')||p.closest('.mathbox table')||p.closest('#tip')||p.closest('.quiz')||p.closest('.prac'))return;
+      var host=p.closest('section.level')||p.closest('header.hero')||document.body;
+      var hid=host.id||'body';
+      var seen=seenBy[hid]||(seenBy[hid]={});
+      keys.forEach(function(k){
+        if(seen[k])return;
+        var walker=document.createTreeWalker(p,NodeFilter.SHOW_TEXT,null);
+        var node,hit=null,idx=-1;
+        while((node=walker.nextNode())){
+          if(node.parentElement&&node.parentElement.closest('.jt,a,button,b.name'))continue;
+          idx=node.nodeValue.indexOf(k);
+          if(idx>=0){hit=node;break;}
+        }
+        if(!hit)return;
+        var after=hit.splitText(idx);after.splitText(k.length);
+        var sp=document.createElement('span');
+        sp.className='jt';sp.dataset.g=k;sp.dataset.done='1';sp.tabIndex=0;sp.textContent=k;
+        after.replaceWith(sp);seen[k]=1;
+      });
+    });
+    bind();
+  }
+  function bind(){
+    Array.prototype.forEach.call(document.querySelectorAll('.jt'),function(e){
+      var key=e.dataset.g||e.textContent;
+      if(e.dataset.bound)return;e.dataset.bound='1';
+      if(!e.hasAttribute('tabindex'))e.tabIndex=0;
+      e.addEventListener('mouseenter',function(){show(e,key);});
+      e.addEventListener('mouseleave',hide);
+      e.addEventListener('focus',function(){show(e,key);});
+      e.addEventListener('blur',hide);
+      e.addEventListener('click',function(ev){ev.preventDefault();show(e,key);});
+    });
+  }
+  window.addEventListener('scroll',hide,{passive:true});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hide();});
+  return {mark:mark,set:function(m){mode=m;mark();},mode:function(){return mode;}};
+})();
+window.LAB.Gloss=Gloss;
+
+/* ---------- 확인 퀴즈 ---------- */
+var QUIZ={
+ act1:[
+  {q:'1막의 세 사람(시아·하루·모아) 가운데 p값을 맞게 읽은 사람은?',o:['인턴 시아','조수 하루','인턴 모아','아무도 없다'],a:3,
+   why:'셋 다 p나 α를 “가설·결론이 맞거나 틀릴 확률”로 읽었습니다. 왜 그런지는 ①~④단계에서 하나씩 확인합니다.',hint:'세 사람 모두 빨간 “오해” 표시가 붙어 있었습니다.'}
+ ],
+ act2:[
+  {q:'X팀의 말이 인턴팀보다 더 위험할 수 있는 이유로 가장 알맞은 것은?',o:['숫자를 틀리게 계산해서','통계 용어처럼 들려서 그대로 믿기 쉬워서','말이 길어서','실험을 직접 하지 않아서'],a:1,
+   why:'결과표의 숫자는 모두 맞습니다. 읽는 법이 틀렸는데 그럴듯하게 들리는 것이 문제입니다.',hint:'X팀이 계산을 틀린 적이 있었나요?'}
+ ],
+ lv1:[
+  {q:'p = 0.03이 뜻하는 것은?',o:['귀무가설이 참일 확률이 3%','효과가 없다고 칠 때 이만큼 또는 더 극단적인 결과가 나올 확률이 3%','효과가 있을 확률이 97%','실험이 틀렸을 확률이 3%'],a:1,
+   why:'p는 귀무가설을 전제로 계산한 데이터의 확률입니다. 전제가 맞을 확률이 아닙니다.',hint:'세로 막대 “|” 뒤에 무엇이 붙어 있었는지 떠올려 보세요.'},
+  {q:'평균 차이 2cm, 표준오차 0.8cm일 때 t는?',o:['1.6','2.5','2.8','0.4'],a:1,
+   why:'t = 2 ÷ 0.8 = 2.5입니다. 차이가 흔들림 폭의 2.5배라는 뜻입니다.',hint:'차이를 표준오차로 나눕니다.'}
+ ],
+ lv2:[
+  {q:'효과가 전혀 없는 실험을 2,000번 하고 α = 0.05로 판정하면, ‘유의’는 대략 몇 번 나올까?',o:['0번','50번','100번','1,900번'],a:2,
+   why:'효과가 없을 때 p는 고르게 흩어지므로 2,000 × 0.05 = 100번입니다.',hint:'효과 없는 세계에서 p &lt; 0.05가 나오는 비율이 α입니다.'},
+  {q:'α = 0.05의 바른 뜻은?',o:['유의한 결론이 틀렸을 확률','효과가 없을 때 잘못 유의로 판정하는 비율','효과가 있을 확률','검정력'],a:1,
+   why:'α = P(유의 | 효과 없음)입니다. 앞뒤를 바꾼 P(효과 없음 | 유의)는 다른 값입니다.',hint:'조건부 확률의 앞뒤를 보세요.'}
+ ],
+ lv3:[
+  {q:'기저율 20%, 검정력 80%, α = 0.05인 과제 1,000개. 유의한 결과 가운데 가짜 비율은?',o:['5%','약 20%','약 50%','약 80%'],a:1,
+   why:'효과 없음 800 × 0.05 = 40, 효과 있음 200 × 0.8 = 160, 40 ÷ 200 = 0.20입니다.',hint:'네 묶음으로 나눠 사람 수처럼 세어 보세요.'},
+  {q:'다른 조건이 같을 때 유의한 결과 중 가짜 비율이 커지는 경우는?',o:['진짜 효과가 드문 분야일 때','검정력이 높을 때','α를 0.01로 낮출 때','표본이 클 때'],a:0,
+   why:'찾는 것이 드물수록 효과 없는 과제가 많아 가짜 경보의 몫이 커집니다.',hint:'③단계 모형에서 진짜 효과 비율을 1%로 내려 보세요.'}
+ ],
+ lv4:[
+  {q:'화분 10개씩으로 한 실험에서 p = 0.23이 나왔습니다. 가장 알맞은 결론은?',o:['효과가 없음이 증명됐다','이 자료로는 효과를 확인하지 못했다','효과가 23% 있다','실험을 버려야 한다'],a:1,
+   why:'검정력이 낮은 실험의 ‘유의 아님’은 거의 정보가 없습니다. 구간이 0과 큰 효과를 함께 품고 있었습니다.',hint:'④단계에서 효과가 진짜 있는 세계를 10개씩으로 돌려 봤습니다.'},
+  {q:'검정력을 높이는 방법이 아닌 것은?',o:['표본 수를 늘린다','측정 오차를 줄인다','α를 0.01로 더 엄격하게 한다','더 큰 효과를 시험한다'],a:2,
+   why:'α를 낮추면 경보 기준이 엄격해져 같은 표본에서는 검정력이 오히려 떨어집니다.',hint:'경보를 덜 울리게 하면 진짜 불도 덜 잡습니다.'}
+ ],
+ lv5:[
+  {q:'p = 0.0004인 비료 나와 p = 0.016인 비료 가. 효과 크기에 대해 말할 수 있는 것은?',o:['나의 효과가 더 크다','가의 효과가 더 크다','p만으로는 알 수 없고, 차이와 표본 수를 봐야 한다','둘 다 효과가 없다'],a:2,
+   why:'p는 효과 크기와 표본 크기가 섞인 숫자입니다. 이 예에서는 오히려 가의 효과가 16배 컸습니다.',hint:'t ≈ d × √(n ÷ 2)를 떠올려 보세요.'},
+  {q:'같은 효과에서 화분 수를 4배로 늘리면 t는 대략?',o:['그대로','2배','4배','16배'],a:1,
+   why:'√4 = 2이므로 t가 약 2배가 됩니다.',hint:'화분 수는 제곱근으로 들어갑니다.'}
+ ],
+ lv6:[
+  {q:'p = 0.03인 결과를 같은 방법으로 다시 하면 유의할 확률은? (참 효과가 관측값과 같다고 가장 좋게 가정)',o:['97%','약 58%','3%','100%'],a:1,
+   why:'Φ(2.17 − 1.96) ≈ 0.58입니다. 1 − p는 재현 확률이 아닙니다.',hint:'⑥단계 재현 버튼의 숫자 요약을 보세요.'},
+  {q:'효과 없는 측정 10개를 각각 α = 0.05로 검정할 때, 적어도 하나가 유의할 확률은?',o:['0.05','약 0.40','0.50','약 0.95'],a:1,
+   why:'1 − 0.95¹⁰ = 1 − 0.599 = 0.401입니다.',hint:'1에서 “하나도 유의하지 않을 확률”을 빼세요.'}
+ ],
+ lv7:[
+  {q:'실력이 같은 모델 20개를 시험지 한 장으로 채점해 1등을 골랐다. 그 1등의 시험지 점수는?',o:['실력과 같다','실력보다 높게 보이기 쉽다','실력보다 낮게 보이기 쉽다','알 수 없다'],a:1,
+   why:'가장 운 좋은 점수를 고른 것이므로 부풀려집니다. 새 시험지에서는 실력 근처로 내려옵니다.',hint:'⑥단계의 다트판과 같은 구조입니다.'},
+  {q:'AI의 테스트 세트 검증과 통계의 검정이 둘 다 기대고 있는 가정은?',o:['데이터가 많을수록 좋다','표본(데이터)이 현실을 대표한다','모델이 크다','p가 0.05보다 작다'],a:1,
+   why:'데이터 출처가 바뀌면(분포 이동·표본 편향) 어느 쪽 검증도 현실을 보장하지 못합니다.',hint:'⑦단계 풀이의 마지막 항목을 보세요.'}
+ ]
+};
+var Study=(function(){
+  var total=0,got=0,answered={};
+  function render(){
+    Array.prototype.forEach.call(document.querySelectorAll('.quiz[data-quiz]'),function(box){
+      var key=box.dataset.quiz,items=QUIZ[key];if(!items)return;
+      total+=items.length;
+      var h='<h4>확인 퀴즈</h4>';
+      items.forEach(function(it,i){
+        h+='<div class="qit" data-k="'+key+'" data-i="'+i+'"><div class="qq">'+(i+1)+'. '+it.q+'</div><div class="qo">';
+        it.o.forEach(function(o,j){h+='<button type="button" data-j="'+j+'">'+o+'</button>';});
+        h+='</div><div class="fb" hidden></div></div>';
+      });
+      box.innerHTML=h;
+      box.addEventListener('click',function(e){
+        var b=e.target.closest('button[data-j]');if(!b)return;
+        var it0=b.closest('.qit'),k=it0.dataset.k,i=+it0.dataset.i,j=+b.dataset.j;
+        var item=QUIZ[k][i],id=k+'_'+i;
+        var fb=it0.querySelector('.fb');
+        if(j===item.a){
+          b.classList.add('ok');
+          fb.hidden=false;fb.innerHTML='<b style="color:var(--gfp)">맞았습니다.</b> '+item.why;
+          if(!answered[id]){answered[id]=1;got++;upd();}
+          Array.prototype.forEach.call(it0.querySelectorAll('button'),function(x){x.disabled=true;});
+        }else{
+          b.classList.add('no');
+          fb.hidden=false;fb.innerHTML='<b style="color:var(--eye)">다시 보겠습니다.</b> '+(item.hint||item.why);
+          if(!answered[id])answered[id]=0;
+        }
+      });
+    });
+    upd();
+  }
+  function upd(){var e=document.getElementById('stQuiz');if(e)e.textContent='퀴즈 '+got+'/'+total;}
+  return {render:render};
+})();
+
+/* ---------- 해석 연습장 ---------- */
+var PRAC=[
+ {s:'p = 0.03이므로, 귀무가설이 참일 확률은 3%다.',a:0,w:'p는 귀무가설을 전제로 센 확률입니다. 전제가 참일 확률이 아닙니다. → ①단계'},
+ {s:'p = 0.03은, 효과가 없다고 칠 때 이만큼 또는 더 극단적인 차이가 나올 확률이 3%라는 뜻이다.',a:1,w:'바른 정의입니다. → ①단계'},
+ {s:'유의하지 않았으므로 두 방법의 효과는 같다.',a:0,w:'“이 자료로는 차이를 확인하지 못했다”입니다. 검정력과 구간을 함께 봅니다. → ④단계'},
+ {s:'α = 0.05로 검정하면, 효과가 없는 실험에서 잘못 ‘유의’가 나오는 비율은 장기적으로 약 5%다.',a:1,w:'α의 바른 뜻입니다. → ②단계'},
+ {s:'p = 0.001인 약이 p = 0.04인 약보다 효과가 크다.',a:0,w:'표본 수가 다르면 p 순서와 효과 순서는 뒤바뀔 수 있습니다. → ⑤단계'},
+ {s:'p = 0.04인 결과를 똑같이 다시 하면 96% 확률로 다시 유의하다.',a:0,w:'가장 좋게 가정해도 약 54%입니다. 1 − p는 재현 확률이 아닙니다. → ⑥단계'},
+ {s:'측정 20개를 보고 그중 유의한 1개만 보고하면, 그 p는 액면 그대로 믿기 어렵다.',a:1,w:'효과가 없어도 64% 확률로 하나는 유의합니다. → ⑥단계'},
+ {s:'유의한 결과 가운데 가짜 비율은, 그 분야에서 진짜 효과가 얼마나 흔한지에 따라 달라진다.',a:1,w:'기저율이 낮을수록 가짜 비율이 커집니다. → ③단계'},
+ {s:'테스트 세트 점수로 모델 20개 중 하나를 고르면, 고른 모델의 테스트 점수는 실제 실력보다 높게 보이기 쉽다.',a:1,w:'고르기가 운을 끌어들입니다. 검증 세트로 고르고 시험지는 봉인합니다. → ⑦단계'},
+ {s:'표본을 아주 크게 늘리면 표본 편향도 사라진다.',a:0,w:'무작위 흔들림은 줄지만, 대표하지 못하는 치우침은 그대로입니다. → ⑦단계'}
+];
+function initPractice(){
+  var box=document.getElementById('prac');if(!box)return;
+  var got=0,done={};
+  box.innerHTML=PRAC.map(function(q,i){
+    return '<div class="pq" data-i="'+i+'"><p class="st"><b>문장 '+(i+1)+'</b>'+q.s+'</p>'+
+      '<div class="ox"><button type="button" data-v="1">O 맞게 읽었다</button><button type="button" data-v="0">X 잘못 읽었다</button></div>'+
+      '<div class="fb" hidden></div></div>';}).join('');
+  box.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-v]');if(!b)return;
+    var pq=b.closest('.pq'),i=+pq.dataset.i,q=PRAC[i],fb=pq.querySelector('.fb');
+    if(done[i])return;done[i]=1;
+    var ok=(+b.dataset.v===q.a);
+    b.classList.add(ok?'ok':'no');
+    if(!ok){var other=pq.querySelector('button[data-v="'+q.a+'"]');if(other)other.classList.add('ok');}
+    Array.prototype.forEach.call(pq.querySelectorAll('button'),function(x){x.disabled=true;});
+    fb.hidden=false;
+    fb.innerHTML=(ok?'<b style="color:var(--gfp)">맞았습니다.</b> ':'<b style="color:var(--eye)">다시 보겠습니다.</b> ')+'정답은 '+(q.a?'O':'X')+'. '+q.w;
+    if(ok)got++;
+    document.getElementById('pscore').textContent=got+' / '+PRAC.length;
+  });
+}
+
+/* ---------- 진행 막대 ---------- */
+(function(){
+  var bar=document.getElementById('prog'),rd=document.getElementById('stRead');
+  function on(){
+    var h=document.documentElement,
+        p=h.scrollHeight>h.clientHeight?(h.scrollTop||document.body.scrollTop)/(h.scrollHeight-h.clientHeight):0;
+    p=Math.max(0,Math.min(1,p));
+    bar.style.width=(p*100).toFixed(1)+'%';
+    if(rd)rd.textContent='읽은 곳 '+Math.round(p*100)+'%';
+  }
+  window.addEventListener('scroll',on,{passive:true});window.addEventListener('resize',on);on();
+})();
+
+/* ---------- 히어로 픽셀아트 (그림 파일 없이 절차적으로: 화분 두 줄과 종 모양 칠판) ---------- */
+(function(){
+  var c=document.getElementById('heroArt');if(!c)return;
+  function draw(){
+    var h=c.parentElement.offsetHeight||420,W=fit(c,h),x=c.getContext('2d');
+    x.imageSmoothingEnabled=false;
+    var px=Math.max(5,Math.round(W/150)),GW=Math.round(W/px);
+    function blk(gx,gy,gw,gh,col){x.fillStyle=col;x.fillRect(gx*px,gy*px,gw*px,gh*px);}
+    var baseY=Math.round(h/px)-10;
+    /* 창 */
+    blk(GW-34,3,26,16,'#eef4fb');blk(GW-34,3,26,1,'#cdd9e8');blk(GW-21,3,1,16,'#cdd9e8');blk(GW-34,10,26,1,'#cdd9e8');
+    /* 작업대 */
+    blk(4,baseY,GW-8,1,'#c8d2dd');
+    /* 화분 두 줄 */
+    var r=rng(11);
+    for(var i=0;i<6;i++){
+      var gx=GW-36+i*4,ht=3+Math.round(r()*4)+(i<3?2:0);
+      blk(gx,baseY-2,3,2,'#b36b3c');blk(gx+1,baseY-2-ht,1,ht,'#13733a');
+      blk(gx,baseY-2-ht,1,1,'#2e9a55');blk(gx+2,baseY-1-ht,1,1,'#2e9a55');
+    }
+    /* 칠판과 종 모양 곡선 */
+    var bx=GW-40,by=baseY-26,bw=30,bh=12;
+    blk(bx,by,bw,bh,'#ffffff');blk(bx,by,bw,1,'#c8d2dd');blk(bx,by+bh-1,bw,1,'#c8d2dd');
+    for(var k=0;k<bw-2;k++){
+      var z=(k-(bw-2)/2)/((bw-2)/6),yy=Math.round((bh-3)*Math.exp(-z*z/2));
+      blk(bx+1+k,by+bh-2-yy,1,1,'#4a6a96');
+      if(k>bw-8&&yy>0)blk(bx+1+k,by+bh-1-yy,1,yy,'rgba(201,48,44,.35)');
+    }
+  }
+  addMod(c,function(){draw();});
+})();
+
+/* ---------- 시작 ---------- */
+function speakerFaces(){
+  var WHO={'박사':'doc','조수 하루':'asst','초파리 연구원':'fly','주판봇':'robo','인턴 시아':'sia','인턴 모아':'moa'};
+  Array.prototype.forEach.call(document.querySelectorAll('p.ask'),function(p){
+    var b=p.querySelector('b');
+    if(!b||p.querySelector('.face'))return;
+    var who=WHO[b.textContent.trim()];
+    if(!who)return;
+    var mood = who==='asst' ? (p.textContent.indexOf('?')>=0 ? 'shock' : 'spark') : 'front';
+    var wrap=document.createElement('span');
+    wrap.className='askt';
+    while(p.firstChild) wrap.appendChild(p.firstChild);
+    var im=document.createElement('img');
+    im.className='face';
+    im.setAttribute('data-who',who); im.setAttribute('data-mood',mood);
+    im.setAttribute('alt','');
+    p.appendChild(im); p.appendChild(wrap);
+    p.classList.add('hasface');
+  });
+}
+function loadShots(){
+  Array.prototype.forEach.call(document.querySelectorAll('img[data-src]'),function(im){
+    var host=im.closest('figure')||im.closest('header');
+    im.addEventListener('load',function(){ if(host)host.classList.add('has-img'); });
+    im.addEventListener('error',function(){ im.remove(); });
+    im.src=im.dataset.src;
+  });
+}
+document.addEventListener('DOMContentLoaded',function(){
+  loadShots();
+  speakerFaces();
+  Cast.fill();
+  Gloss.mark();
+  Study.render();
+  initPractice();
+  var g=document.getElementById('stGloss');
+  if(g)g.addEventListener('click',function(){
+    var m=(Gloss.mode()+1)%3;Gloss.set(m);
+    g.textContent='밑줄: '+(m===0?'끄기':m===1?'핵심':'전체');
+  });
+  if(window.LAB.initPanels)window.LAB.initPanels();
+  if(window.LAB.initKG)window.LAB.initKG();
+  window.LAB.start();
+});
+})();
+</script>
