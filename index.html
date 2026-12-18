@@ -665,6 +665,7 @@ footer ol li{margin:5px 0}
 </style>
 <!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
 
+
 <link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html">
 </head>
 <body>
@@ -5091,7 +5092,7 @@ var GL={
  'p값':['p값 (유의확률)','검정','귀무가설이 참이라고 할 때, 같은 실험을 되풀이하면 관측된 결과만큼 또는 더 극단적인 결과가 나올 확률. 귀무가설이 참일 확률이 아니다.'],
  '유의수준':['유의수준 α','검정','효과가 없을 때 잘못 “유의”로 판정해도 되는 비율의 상한. 보통 0.05로 두고 자료를 보기 전에 정한다.'],
  '제1종 오류':['제1종 오류','검정','효과가 없는데 있다고 판정하는 잘못. 그 확률을 α로 묶는다.'],
- '제2종 오류':['제2종 오류','검정','효과가 있는데 없다고 판정하는 잘못. 그 확률을 β라 쓴다.'],
+ '제2종 오류':['제2종 오류','검정','효과가 있는데 없다고 판정하는 잘못. 그 확률을 β라 쓴다.'],  '자유도':['자유도','분포','평균처럼 이미 정한 값을 빼고 자유롭게 움직일 수 있는 자료의 개수. 두 집단 각 20명이면 20 + 20 − 2 = 38.'],  't 분포':['t 분포','분포','표본이 작을 때 쓰는, 정규분포보다 꼬리가 조금 더 두꺼운 종 모양 분포. 자유도가 클수록 정규분포에 가까워진다.'],
  '검정력':['검정력','검정','효과가 실제로 있을 때 그것을 유의하다고 잡아낼 확률. 1 − β. 표본 크기와 효과 크기로 정해진다.'],
  '기저율':['기저율','확률','시험하는 가설들 가운데 실제로 효과가 있는 것의 비율. 드문 것을 찾을수록 낮다.'],
  '거짓 발견 비율':['거짓 발견 비율','검정','“유의”로 나온 결과 가운데 실제로는 효과가 없던 것의 비율. 기저율·검정력·α를 함께 써야 계산된다.'],

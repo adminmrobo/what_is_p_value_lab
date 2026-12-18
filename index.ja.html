@@ -665,6 +665,7 @@ footer ol li{margin:5px 0}
 </style>
 <!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
 
+
 <link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
 <style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
@@ -3207,7 +3208,7 @@ var GL={
  'p値':['p値（有意確率）','検定','帰無仮説が真だとしたとき、同じ実験を繰り返して観測結果以上に極端な結果が出る確率。帰無仮説が真である確率ではない。'],
  '有意水準':['有意水準 α','検定','効果がないときに誤って「有意」と判定してもよい割合の上限。通常0.05とし、データを見る前に決める。'],
  '第1種の誤り':['第1種の誤り','検定','効果がないのにあると判定する誤り。その確率をαで抑える。'],
- '第2種の誤り':['第2種の誤り','検定','効果があるのにないと判定する誤り。その確率をβと書く。'],
+ '第2種の誤り':['第2種の誤り','検定','効果があるのにないと判定する誤り。その確率をβと書く。'],  '자유도':['自由度','分布','平均などあらかじめ決めた値を除き、自由に変動できるデータの個数。2つの集団が各20人なら 20 + 20 − 2 = 38。'],  't 분포':['t分布','分布','標本が小さいときに使う、正規分布よりも裾がやや厚いベル型の分布。自由度が大きくなるほど正規分布に近づく。'],
  '検出力':['検出力','検定','効果が実際にあるとき、それを有意として捉えられる確率。1 − β。標本サイズと効果量で決まる。'],
  '基底率':['基底率','確率','検定される仮説のうち、実際に効果があるものの割合。珍しいものを探すほど低くなる。'],
  '偽発見率':['偽発見率','検定','「有意」と出た結果のうち、実際には効果がなかったものの割合。基底率・検定力・αを一緒に使って計算する。'],
